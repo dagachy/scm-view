@@ -1,0 +1,440 @@
+<main class="relative pt-14 w-full px-8 bg-surface"><div class="flex flex-col w-full pb-8">
+<!-- Top Conflict Alert Banner -->
+<div class="bg-diff-modify-bg border border-diff-modify-border rounded-lg p-space-md mb-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-start md:items-center gap-space-md">
+<span class="material-symbols-outlined text-diff-modify-text text-[22px] shrink-0">warning</span>
+<div class="flex flex-col sm:flex-row sm:items-center gap-x-space-md gap-y-space-xs">
+<span class="font-headline-sm text-headline-sm text-fg-default font-semibold">
+          3-Way 교차 병합 충돌 발생
+        </span>
+<div class="flex items-center gap-space-xs text-body-compact font-body-compact text-fg-muted">
+<span class="inline-flex items-center px-space-xs py-[2px] rounded bg-error-container text-diff-delete-text font-code-compact font-medium text-code-compact">3개 파일 중 1개 미해결</span>
+<span>•</span>
+<span class="inline-flex items-center px-space-xs py-[2px] rounded bg-diff-add-bg text-diff-add-text font-code-compact font-medium text-code-compact">2개 해결 완료</span>
+<span>•</span>
+<span class="font-code-compact text-code-compact text-fg-subtle">Base: r10440 (공통 조상)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm self-end md:self-auto shrink-0">
+<button class="h-7 px-space-sm bg-canvas-default hover:bg-canvas-inset border border-border-default rounded flex items-center gap-space-xs text-fg-default font-label-sm text-label-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px] text-fg-muted">history</span>
+<span>병합 이력 검사</span>
+</button>
+<button class="h-7 px-space-sm bg-canvas-default hover:bg-canvas-inset border border-border-default rounded flex items-center gap-space-xs text-diff-delete-text hover:bg-diff-delete-bg transition-colors font-label-sm text-label-sm" type="button">
+<span class="material-symbols-outlined text-[15px]">close</span>
+<span>병합 중단 (Abort)</span>
+</button>
+</div>
+</div>
+<!-- Conflicted Files Bar & Viewport Controls -->
+<div class="bg-canvas-subtle border border-border-default rounded-t-lg flex flex-col md:flex-row items-stretch md:items-center justify-between px-space-md py-space-xs gap-space-sm">
+<!-- File Tabs -->
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-space-xs">
+<span class="font-section-title text-section-title uppercase text-fg-muted mr-space-xs shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">rule</span>
+        파일 목록:
+      </span>
+<!-- Tab 1: Unresolved Active -->
+<button class="flex items-center gap-space-sm px-space-md py-space-xs rounded bg-canvas-default border border-border-default shadow-sm text-fg-default font-body-compact text-body-compact shrink-0 font-medium" type="button">
+<span class="w-2 h-2 rounded-full bg-diff-delete-text shrink-0 animate-pulse"></span>
+<span class="font-code-body text-code-body">src/core/auth_synchronizer.ts</span>
+<span class="px-space-xs py-[1px] bg-diff-delete-bg text-diff-delete-text text-[10px] font-code-compact rounded border border-diff-delete-border">충돌 1건</span>
+</button>
+<!-- Tab 2: Resolved -->
+<button class="flex items-center gap-space-sm px-space-md py-space-xs rounded hover:bg-canvas-inset border border-transparent text-fg-muted font-body-compact text-body-compact shrink-0 transition-colors" type="button">
+<span class="material-symbols-outlined text-diff-add-text text-[16px]">check_circle</span>
+<span class="font-code-body text-code-body">config/subversion_daemon.json</span>
+<span class="px-space-xs py-[1px] bg-diff-add-bg text-diff-add-text text-[10px] font-code-compact rounded">해결됨</span>
+</button>
+<!-- Tab 3: Resolved -->
+<button class="flex items-center gap-space-sm px-space-md py-space-xs rounded hover:bg-canvas-inset border border-transparent text-fg-muted font-body-compact text-body-compact shrink-0 transition-colors" type="button">
+<span class="material-symbols-outlined text-diff-add-text text-[16px]">check_circle</span>
+<span class="font-code-body text-code-body">lib/bridge/stream_pipeline.go</span>
+<span class="px-space-xs py-[1px] bg-diff-add-bg text-diff-add-text text-[10px] font-code-compact rounded">해결됨</span>
+</button>
+</div>
+<!-- Quick Tools -->
+<div class="flex items-center gap-space-sm self-end md:self-auto shrink-0">
+<div class="flex items-center bg-canvas-default border border-border-default rounded p-[2px]">
+<button class="px-space-sm py-[2px] bg-canvas-inset text-fg-default font-label-sm text-label-sm rounded font-medium shadow-xs" type="button">3-Way Split</button>
+<button class="px-space-sm py-[2px] text-fg-muted hover:text-fg-default font-label-sm text-label-sm transition-colors" type="button">Unified Diff</button>
+</div>
+<button class="p-1 hover:bg-canvas-inset rounded text-fg-muted hover:text-fg-default" title="화면 확대/축소" type="button">
+<span class="material-symbols-outlined text-[18px]">fullscreen</span>
+</button>
+</div>
+</div>
+<!-- Main 3-Way Grid Editor -->
+<div class="grid grid-cols-1 xl:grid-cols-12 border-x border-b border-border-default bg-canvas-default divide-y xl:divide-y-0 xl:divide-x divide-border-default">
+<!-- LEFT PANE: THEIRS (Git: feature/svn-sync) -->
+<section class="xl:col-span-4 flex flex-col bg-git-accent-subtle">
+<!-- Header -->
+<div class="h-10 px-space-md bg-git-accent-subtle border-b border-border-default flex items-center justify-between shrink-0">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-primary-container text-[18px] shrink-0">fork_right</span>
+<span class="font-headline-sm text-headline-sm text-primary-container font-semibold truncate">THEIRS (원격 Git 변경분)</span>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="px-space-xs py-[2px] bg-primary-fixed text-primary font-code-compact text-code-compact rounded border border-primary-fixed-dim">
+            branch: feature/svn-sync
+          </span>
+<button class="p-1 hover:bg-canvas-inset rounded text-fg-muted hover:text-fg-default" title="Git 커밋 세부 정보" type="button">
+<span class="material-symbols-outlined text-[16px]">info</span>
+</button>
+</div>
+</div>
+<!-- Branch Info Sub-bar -->
+<div class="px-space-md py-space-xs bg-git-accent-subtle border-b border-border-muted flex items-center justify-between text-code-compact font-code-compact text-fg-muted">
+<span>commit <strong class="text-fg-default font-semibold">9fa821c</strong> (Kim Developer)</span>
+<span class="text-diff-add-text font-medium">+14줄 변경</span>
+</div>
+<!-- Code Surface -->
+<div class="overflow-x-auto font-code-body text-code-body leading-[20px] select-text">
+<!-- Neutral context line -->
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">118</span>
+<span class="px-space-md text-fg-muted whitespace-pre">import { SCMConnector, BridgeSession } from "./types";</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">119</span>
+<span class="px-space-md text-fg-muted whitespace-pre">import { SubversionClient } from "@svn/core-engine";</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">120</span>
+<span class="px-space-md text-fg-default whitespace-pre"></span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">121</span>
+<span class="px-space-md text-fg-default whitespace-pre">export class AuthSynchronizer implements SCMConnector {</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">122</span>
+<span class="px-space-md text-fg-default whitespace-pre">  private svnClient: SubversionClient;</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">123</span>
+<span class="px-space-md text-fg-default whitespace-pre">  private cacheTTL: number = 3600;</span>
+</div>
+<!-- Conflicting Section Start (Theirs) -->
+<div class="bg-git-accent-subtle border-y border-git-accent-border my-1">
+<div class="flex bg-git-accent-subtle text-primary-container px-space-md py-[2px] font-label-sm text-label-sm font-semibold justify-between items-center">
+<span>&lt;&lt;&lt;&lt;&lt;&lt;&lt; THEIRS (Git 비동기 토큰 파이프라인)</span>
+<button class="text-[11px] underline font-medium hover:text-primary" type="button">이 블록 선택</button>
+</div>
+<div class="flex bg-git-accent-subtle hover:bg-git-accent-subtle">
+<span class="w-10 px-1 text-right text-primary select-none bg-git-accent-subtle border-r border-git-accent-border">124</span>
+<span class="px-space-md text-fg-default whitespace-pre"><span class="bg-git-accent-subtle font-semibold text-primary">async</span> validateSessionCredentials(token: string): Promise&lt;boolean&gt; {</span>
+</div>
+<div class="flex bg-git-accent-subtle hover:bg-git-accent-subtle">
+<span class="w-10 px-1 text-right text-primary select-none bg-git-accent-subtle border-r border-git-accent-border">125</span>
+<span class="px-space-md text-fg-default whitespace-pre">    const payload = await this.jwtService.decode(token);</span>
+</div>
+<div class="flex bg-git-accent-subtle hover:bg-git-accent-subtle">
+<span class="w-10 px-1 text-right text-primary select-none bg-git-accent-subtle border-r border-git-accent-border">126</span>
+<span class="px-space-md text-fg-default whitespace-pre">    if (!payload.svnPrincipal) throw new SecurityError("No SVN link");</span>
+</div>
+<div class="flex bg-git-accent-subtle hover:bg-git-accent-subtle">
+<span class="w-10 px-1 text-right text-primary select-none bg-git-accent-subtle border-r border-git-accent-border">127</span>
+<span class="px-space-md text-fg-default whitespace-pre">    return this.svnClient.verifyTicket(payload.svnPrincipal, token);</span>
+</div>
+<div class="flex bg-git-accent-subtle hover:bg-git-accent-subtle">
+<span class="w-10 px-1 text-right text-primary select-none bg-git-accent-subtle border-r border-git-accent-border">128</span>
+<span class="px-space-md text-fg-default whitespace-pre">  }</span>
+</div>
+</div>
+<!-- Following lines -->
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">129</span>
+<span class="px-space-md text-fg-default whitespace-pre"></span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">130</span>
+<span class="px-space-md text-fg-default whitespace-pre">  public purgeStaleHandles(): void {</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">131</span>
+<span class="px-space-md text-fg-default whitespace-pre">    this.activeLocks.clear();</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">132</span>
+<span class="px-space-md text-fg-default whitespace-pre">  }</span>
+</div>
+</div>
+</section>
+<!-- CENTER PANE: MERGED RESULT (Working File + Action Gutter) -->
+<section class="xl:col-span-4 flex flex-col bg-canvas-default relative">
+<!-- Header -->
+<div class="h-10 px-space-md bg-canvas-subtle border-b border-border-default flex items-center justify-between shrink-0">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-diff-modify-text text-[18px] shrink-0">edit_document</span>
+<span class="font-headline-sm text-headline-sm text-fg-default font-semibold truncate">병합 대상 (Working Result)</span>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="w-2 h-2 rounded-full bg-diff-modify-text"></span>
+<span class="font-label-sm text-label-sm text-fg-muted font-medium">편집 가능</span>
+</div>
+</div>
+<!-- Action Resolution Quick Toolbar for current active conflict -->
+<div class="px-space-md py-space-xs bg-diff-modify-bg border-b border-diff-modify-border flex flex-wrap items-center justify-between gap-space-xs">
+<span class="font-label-sm text-label-sm text-diff-modify-text font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">call_split</span>
+          충돌 구간 #1:
+        </span>
+<div class="flex items-center gap-space-xs">
+<button class="h-6 px-space-xs bg-canvas-default hover:bg-git-accent-subtle border border-border-default rounded font-label-sm text-label-sm text-primary flex items-center gap-1 transition-colors" type="button">
+<span>Theirs 수락</span>
+</button>
+<button class="h-6 px-space-xs bg-canvas-default hover:bg-svn-accent-subtle border border-border-default rounded font-label-sm text-label-sm text-svn-accent flex items-center gap-1 transition-colors" type="button">
+<span>Ours 수락</span>
+</button>
+<button class="h-6 px-space-xs bg-canvas-default hover:bg-canvas-inset border border-border-default rounded font-label-sm text-label-sm text-fg-default flex items-center gap-1 transition-colors" type="button">
+<span>양쪽 모두 반영</span>
+</button>
+</div>
+</div>
+<!-- Working Result Code Editor Surface -->
+<div class="overflow-x-auto font-code-body text-code-body leading-[20px] select-text">
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">118</span>
+<span class="px-space-md text-fg-muted whitespace-pre">import { SCMConnector, BridgeSession } from "./types";</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">119</span>
+<span class="px-space-md text-fg-muted whitespace-pre">import { SubversionClient } from "@svn/core-engine";</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">120</span>
+<span class="px-space-md text-fg-default whitespace-pre"></span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">121</span>
+<span class="px-space-md text-fg-default whitespace-pre">export class AuthSynchronizer implements SCMConnector {</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">122</span>
+<span class="px-space-md text-fg-default whitespace-pre">  private svnClient: SubversionClient;</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">123</span>
+<span class="px-space-md text-fg-default whitespace-pre">  private cacheTTL: number = 3600;</span>
+</div>
+<!-- ACTIVE CONFLICT MARKERS IN WORKING FILE -->
+<div class="border-y-2 border-diff-modify-text bg-diff-modify-bg/30 relative">
+<!-- Marker Top -->
+<div class="flex bg-diff-modify-bg text-diff-modify-text px-space-md py-[2px] font-label-sm text-label-sm font-semibold border-b border-diff-modify-border">
+            &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (THEIRS: feature/svn-sync)
+          </div>
+<div class="flex bg-git-accent-subtle opacity-90">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">124</span>
+<span class="px-space-md text-fg-default whitespace-pre">  async validateSessionCredentials(token: string): Promise&lt;boolean&gt; {</span>
+</div>
+<div class="flex bg-git-accent-subtle opacity-90">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">125</span>
+<span class="px-space-md text-fg-default whitespace-pre">    const payload = await this.jwtService.decode(token);</span>
+</div>
+<!-- Divider -->
+<div class="flex bg-diff-modify-border text-diff-modify-text px-space-md py-[1px] font-label-sm text-label-sm font-bold">
+            ======= (양자 충돌 분기점)
+          </div>
+<div class="flex bg-svn-accent-subtle opacity-90">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">126</span>
+<span class="px-space-md text-fg-default whitespace-pre">  public validateSessionCredentials(session: BridgeSession): boolean {</span>
+</div>
+<div class="flex bg-svn-accent-subtle opacity-90">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">127</span>
+<span class="px-space-md text-fg-default whitespace-pre">    if (!session.isValid) return false;</span>
+</div>
+<!-- Marker Bottom -->
+<div class="flex bg-svn-accent-subtle text-svn-accent px-space-md py-[2px] font-label-sm text-label-sm font-semibold border-t border-svn-accent-border">
+            &gt;&gt;&gt;&gt;&gt;&gt;&gt; svn/trunk:r10482 (OURS)
+          </div>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">128</span>
+<span class="px-space-md text-fg-default whitespace-pre"></span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">129</span>
+<span class="px-space-md text-fg-default whitespace-pre">  public purgeStaleHandles(): void {</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">130</span>
+<span class="px-space-md text-fg-default whitespace-pre">    this.activeLocks.clear();</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">131</span>
+<span class="px-space-md text-fg-default whitespace-pre">  }</span>
+</div>
+</div>
+</section>
+<!-- RIGHT PANE: OURS (SVN: trunk r10482) -->
+<section class="xl:col-span-4 flex flex-col bg-svn-accent-subtle">
+<!-- Header -->
+<div class="h-10 px-space-md bg-svn-accent-subtle border-b border-border-default flex items-center justify-between shrink-0">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-svn-accent text-[18px] shrink-0">history_edu</span>
+<span class="font-headline-sm text-headline-sm text-svn-accent font-semibold truncate">OURS (로컬 SVN 작업 트리)</span>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="px-space-xs py-[2px] bg-canvas-default text-svn-accent font-code-compact text-code-compact rounded border border-svn-accent-border">
+            svn: /trunk r10482
+          </span>
+<span class="material-symbols-outlined text-svn-accent text-[16px]" title="SVN Lock 상태">lock</span>
+</div>
+</div>
+<!-- Revision Sub-bar -->
+<div class="px-space-md py-space-xs bg-svn-accent-subtle border-b border-border-muted flex items-center justify-between text-code-compact font-code-compact text-fg-muted">
+<span>rev <strong class="text-svn-accent font-semibold">r10482</strong> (Park Lead-Dev)</span>
+<span class="text-diff-modify-text font-medium">동기 동기화 락 보유</span>
+</div>
+<!-- Code Surface -->
+<div class="overflow-x-auto font-code-body text-code-body leading-[20px] select-text">
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">118</span>
+<span class="px-space-md text-fg-muted whitespace-pre">import { SCMConnector, BridgeSession } from "./types";</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">119</span>
+<span class="px-space-md text-fg-muted whitespace-pre">import { SubversionClient } from "@svn/core-engine";</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">120</span>
+<span class="px-space-md text-fg-default whitespace-pre"></span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">121</span>
+<span class="px-space-md text-fg-default whitespace-pre">export class AuthSynchronizer implements SCMConnector {</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">122</span>
+<span class="px-space-md text-fg-default whitespace-pre">  private svnClient: SubversionClient;</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">123</span>
+<span class="px-space-md text-fg-default whitespace-pre">  private cacheTTL: number = 3600;</span>
+</div>
+<!-- Conflicting Section Start (Ours) -->
+<div class="bg-svn-accent-subtle/40 border-y border-svn-accent-border my-1">
+<div class="flex bg-svn-accent-subtle text-svn-accent px-space-md py-[2px] font-label-sm text-label-sm font-semibold justify-between items-center">
+<span>&gt;&gt;&gt;&gt;&gt;&gt;&gt; OURS (SVN 동기식 세션 검증)</span>
+<button class="text-[11px] underline font-medium hover:text-svn-accent" type="button">이 블록 선택</button>
+</div>
+<div class="flex bg-svn-accent-subtle hover:bg-svn-accent-subtle">
+<span class="w-10 px-1 text-right text-svn-accent select-none bg-svn-accent-subtle border-r border-svn-accent-border">124</span>
+<span class="px-space-md text-fg-default whitespace-pre">  public <span class="bg-svn-accent-subtle font-semibold text-svn-accent">validateSessionCredentials</span>(session: BridgeSession): boolean {</span>
+</div>
+<div class="flex bg-svn-accent-subtle hover:bg-svn-accent-subtle">
+<span class="w-10 px-1 text-right text-svn-accent select-none bg-svn-accent-subtle border-r border-svn-accent-border">125</span>
+<span class="px-space-md text-fg-default whitespace-pre">    if (!session.isValid) return false;</span>
+</div>
+<div class="flex bg-svn-accent-subtle hover:bg-svn-accent-subtle">
+<span class="w-10 px-1 text-right text-svn-accent select-none bg-svn-accent-subtle border-r border-svn-accent-border">126</span>
+<span class="px-space-md text-fg-default whitespace-pre">    const ticket = this.svnClient.acquireLockTicket(session.user);</span>
+</div>
+<div class="flex bg-svn-accent-subtle hover:bg-svn-accent-subtle">
+<span class="w-10 px-1 text-right text-svn-accent select-none bg-svn-accent-subtle border-r border-svn-accent-border">127</span>
+<span class="px-space-md text-fg-default whitespace-pre">    return ticket !== null &amp;&amp; ticket.expiresIn &gt; 0;</span>
+</div>
+<div class="flex bg-svn-accent-subtle hover:bg-svn-accent-subtle">
+<span class="w-10 px-1 text-right text-svn-accent select-none bg-svn-accent-subtle border-r border-svn-accent-border">128</span>
+<span class="px-space-md text-fg-default whitespace-pre">  }</span>
+</div>
+</div>
+<!-- Following lines -->
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">129</span>
+<span class="px-space-md text-fg-default whitespace-pre"></span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">130</span>
+<span class="px-space-md text-fg-default whitespace-pre">  public purgeStaleHandles(): void {</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">131</span>
+<span class="px-space-md text-fg-default whitespace-pre">    this.activeLocks.clear();</span>
+</div>
+<div class="flex hover:bg-canvas-inset">
+<span class="w-10 px-1 text-right text-fg-subtle select-none bg-canvas-subtle border-r border-border-muted">132</span>
+<span class="px-space-md text-fg-default whitespace-pre">  }</span>
+</div>
+</div>
+</section>
+</div>
+<!-- BOTTOM RESOLUTION DOCK (FIXED WORKSPACE FOOTER) -->
+<div class="mt-space-md bg-canvas-subtle border border-border-default rounded-lg p-space-md flex flex-col lg:flex-row items-center justify-between gap-space-md shadow-sm">
+<!-- Left: Conflict Stats & Progress -->
+<div class="flex flex-col sm:flex-row items-center gap-space-lg w-full lg:w-auto">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-full bg-diff-modify-bg border border-diff-modify-border flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-diff-modify-text text-[20px]">merge_type</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-fg-default font-semibold">전체 해결 진척도</span>
+<span class="font-code-compact text-code-compact text-primary font-bold">66.6% (2/3 파일)</span>
+</div>
+<span class="font-body-compact text-body-compact text-fg-muted">남은 충돌 마커: 1개 블록 미해결</span>
+</div>
+</div>
+<!-- Mini Progress bar -->
+<div class="w-full sm:w-48 bg-border-default h-2 rounded-full overflow-hidden shrink-0">
+<div class="bg-primary-container h-full rounded-full transition-all duration-300" style="width: 66.6%"></div>
+</div>
+</div>
+<!-- Center: Conflict Navigation Hotkeys -->
+<div class="flex items-center gap-space-xs">
+<button class="h-8 px-space-md bg-canvas-default hover:bg-canvas-inset border border-border-default rounded text-fg-default font-label-sm text-label-sm flex items-center gap-space-xs transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+<span>이전 충돌 (Alt+[)</span>
+</button>
+<button class="h-8 px-space-md bg-canvas-default hover:bg-canvas-inset border border-border-default rounded text-fg-default font-label-sm text-label-sm flex items-center gap-space-xs transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+<span class="font-semibold text-primary">다음 충돌 (Alt+N)</span>
+</button>
+</div>
+<!-- Right: Final Commit & Dual Sync Trigger -->
+<div class="flex flex-col sm:flex-row items-center gap-space-md w-full lg:w-auto justify-end">
+<!-- SCM Dual-Write Checkbox -->
+<label class="flex items-center gap-space-sm cursor-pointer select-none">
+<input checked="" class="w-3.5 h-3.5 text-primary rounded border-border-default focus:ring-0 cursor-pointer" type="checkbox"/>
+<span class="font-body-compact text-body-compact text-fg-default">
+          Git &amp; SVN 듀얼 원자적 커밋 (Atomic Dual-Commit)
+        </span>
+</label>
+<!-- Primary Action Button -->
+<button class="h-8 px-space-lg bg-primary-container hover:bg-primary text-on-primary font-label-sm text-label-sm font-semibold rounded flex items-center gap-space-xs shadow-sm transition-colors shrink-0" type="button">
+<span class="material-symbols-outlined text-[16px]">done_all</span>
+<span>모든 충돌 해결 완료 및 커밋 생성</span>
+</button>
+</div>
+</div>
+<!-- SCM Sync Diagnostic Telemetry (Developer Drawer) -->
+<div class="mt-space-md grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="p-space-md bg-canvas-default border border-border-default rounded flex items-start gap-space-md">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">terminal</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-fg-default">Git 리베이스 헤드</span>
+<span class="font-code-compact text-code-compact text-fg-muted mt-space-xs">ref: refs/heads/feature/svn-sync</span>
+<span class="font-code-compact text-code-compact text-fg-subtle mt-0.5">SHA: c0981a...d9e102 (Fast-Forward 대기)</span>
+</div>
+</div>
+<div class="p-space-md bg-canvas-default border border-border-default rounded flex items-start gap-space-md">
+<span class="material-symbols-outlined text-svn-accent text-[20px] shrink-0 mt-0.5">lock_clock</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-fg-default">SVN 파일 잠금 소유권</span>
+<span class="font-code-compact text-code-compact text-fg-muted mt-space-xs">Lock Token: opaquelocktoken:a83b...</span>
+<span class="font-code-compact text-code-compact text-svn-accent mt-0.5">Lock-Owner: park_dev@svn-bridge</span>
+</div>
+</div>
+<div class="p-space-md bg-canvas-default border border-border-default rounded flex items-start gap-space-md">
+<span class="material-symbols-outlined text-diff-add-text text-[20px] shrink-0 mt-0.5">verified</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-fg-default">자동 병합 엔진 (3-Way Engine)</span>
+<span class="font-code-compact text-code-compact text-fg-muted mt-space-xs">Driver: git-merge-recursive --subversion</span>
+<span class="font-code-compact text-code-compact text-diff-add-text mt-0.5">구문 트리 구조 일치 확인됨</span>
+</div>
+</div>
+</div>
+</div>
+</main>

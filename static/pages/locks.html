@@ -1,0 +1,562 @@
+<main class="relative pt-14 w-full px-8 bg-surface"><div class="flex flex-col w-full pb-12">
+<!-- Top Command & Metrics Strip -->
+<div class="flex flex-col gap-space-lg mb-space-lg">
+<!-- Breadcrumb & Workspace Title row -->
+<div class="flex items-center justify-between pt-space-md">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs font-code-meta text-code-meta text-fg-muted">
+<span class="hover:text-primary cursor-pointer">svn://svn.internal.corp/core-assets</span>
+<span>/</span>
+<span class="text-svn-accent font-semibold">trunk/binary_assets</span>
+</div>
+<span class="px-space-xs py-0.5 bg-svn-accent-subtle text-svn-accent font-code-compact text-code-compact rounded">SVN FSFS v1.14</span>
+</div>
+<div class="flex items-center gap-space-md">
+<button class="h-7 px-space-md flex items-center gap-space-xs bg-canvas-default hover:bg-canvas-inset text-diff-delete-text rounded shadow-sm text-label-sm font-label-sm transition-all" id="btn-release-mine">
+<span class="material-symbols-outlined text-[15px]">lock_open</span>
+<span>내 잠금 일괄 해제 (3)</span>
+</button>
+<button class="h-7 px-space-md flex items-center gap-space-xs bg-primary-container hover:bg-primary text-on-primary rounded shadow-sm text-label-sm font-label-sm transition-all" id="btn-acquire-lock">
+<span class="material-symbols-outlined text-[15px]">add_moderator</span>
+<span>새 잠금 획득 (Lock File)</span>
+</button>
+</div>
+</div>
+<!-- Metric Counter Bento Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="bg-canvas-default p-space-md rounded-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-fg-muted">
+<span class="font-section-title text-section-title uppercase">전체 잠긴 파일</span>
+<span class="material-symbols-outlined text-fg-subtle text-[18px]">lock</span>
+</div>
+<div class="flex items-baseline gap-space-sm mt-space-sm">
+<span class="font-headline-lg text-[22px] font-semibold text-fg-default leading-none">14</span>
+<span class="font-code-compact text-code-compact text-fg-muted">/ 1,482 바이너리 리소스</span>
+</div>
+<div class="mt-space-sm flex items-center gap-space-xs text-label-sm font-label-sm text-diff-add-text">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>정상 모니터링 중</span>
+</div>
+</div>
+<div class="bg-canvas-default p-space-md rounded-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-fg-muted">
+<span class="font-section-title text-section-title uppercase">내 소유 잠금</span>
+<span class="material-symbols-outlined text-primary text-[18px]">person_check</span>
+</div>
+<div class="flex items-baseline gap-space-sm mt-space-sm">
+<span class="font-headline-lg text-[22px] font-semibold text-primary leading-none">3</span>
+<span class="font-code-compact text-code-compact text-fg-muted">파일 체크아웃 중</span>
+</div>
+<div class="mt-space-sm flex items-center gap-space-xs text-label-sm font-label-sm text-fg-muted">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>최근 갱신: 18분 전 (commit 준비)</span>
+</div>
+</div>
+<div class="bg-canvas-default p-space-md rounded-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-fg-muted">
+<span class="font-section-title text-section-title uppercase">타 사용자 점유</span>
+<span class="material-symbols-outlined text-svn-accent text-[18px]">group</span>
+</div>
+<div class="flex items-baseline gap-space-sm mt-space-sm">
+<span class="font-headline-lg text-[22px] font-semibold text-svn-accent leading-none">11</span>
+<span class="font-code-compact text-code-compact text-fg-muted">5개 작업 브랜치</span>
+</div>
+<div class="mt-space-sm flex items-center gap-space-xs text-label-sm font-label-sm text-fg-muted">
+<span class="w-1.5 h-1.5 rounded-full bg-svn-accent"></span>
+<span>아트/기획팀 독점 점유</span>
+</div>
+</div>
+<div class="bg-diff-delete-bg p-space-md rounded-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-diff-delete-text">
+<span class="font-section-title text-section-title uppercase font-semibold">24시간 초과 경고</span>
+<span class="material-symbols-outlined text-diff-delete-text text-[18px]">warning</span>
+</div>
+<div class="flex items-baseline gap-space-sm mt-space-sm">
+<span class="font-headline-lg text-[22px] font-semibold text-diff-delete-text leading-none">2</span>
+<span class="font-code-compact text-code-compact text-diff-delete-text">장기 유휴 점유건</span>
+</div>
+<div class="mt-space-sm flex items-center gap-space-xs text-label-sm font-label-sm text-diff-delete-text font-medium">
+<span class="material-symbols-outlined text-[14px]">timer_off</span>
+<span>잠금 탈취(Break Lock) 권장</span>
+</div>
+</div>
+</div>
+<!-- Filter & Toolbar Bar -->
+<div class="bg-canvas-default p-space-sm rounded-lg shadow-sm flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex flex-1 min-w-[280px] items-center gap-space-xs bg-canvas-subtle px-space-md py-1 rounded">
+<span class="material-symbols-outlined text-fg-muted text-[16px]">filter_list</span>
+<input class="w-full bg-transparent font-body-compact text-body-compact text-fg-default placeholder-fg-subtle focus:outline-none" id="filter-input" placeholder="경로 (/assets/..), 소유자 (lead_artist), 또는 토큰 검색..." type="text"/>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center bg-canvas-subtle p-0.5 rounded">
+<button class="px-space-md py-1 text-label-sm font-label-sm bg-canvas-default text-fg-default rounded shadow-sm">전체 (14)</button>
+<button class="px-space-md py-1 text-label-sm font-label-sm text-fg-muted hover:text-fg-default">내 잠금 (3)</button>
+<button class="px-space-md py-1 text-label-sm font-label-sm text-fg-muted hover:text-fg-default">위험/장기 (2)</button>
+</div>
+<div class="h-4 w-[1px] bg-canvas-inset mx-space-xs"></div>
+<button class="h-7 px-space-sm flex items-center gap-space-xs bg-canvas-subtle hover:bg-canvas-inset text-fg-default rounded text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[15px]">refresh</span>
+<span>SVN 상태 동기화</span>
+</button>
+<button class="h-7 w-7 flex items-center justify-center bg-canvas-subtle hover:bg-canvas-inset text-fg-default rounded">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Workspace Grid: Main Lock Inspector + Side Detail Drawer -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- Left Main Table Pane (8 cols on XL) -->
+<div class="xl:col-span-8 flex flex-col bg-canvas-default rounded-lg shadow-sm overflow-hidden">
+<!-- Table Header Bar -->
+<div class="bg-canvas-subtle px-space-md py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm font-section-title text-section-title uppercase text-fg-muted">
+<span class="material-symbols-outlined text-[16px]">table_rows</span>
+<span>저장소 잠금 테이블 (Repository Lock Table)</span>
+</div>
+<div class="flex items-center gap-space-md font-code-compact text-code-compact text-fg-subtle">
+<span>SVN UUID: a3f8-88cd-11ea-9002</span>
+<span>•</span>
+<span class="text-svn-accent">r4291 HEAD</span>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse" id="lock-table">
+<thead>
+<tr class="bg-canvas-subtle/50 text-fg-muted font-label-sm text-label-sm">
+<th class="py-space-sm px-space-md w-8">
+<input class="rounded w-3.5 h-3.5 text-primary focus:ring-0" type="checkbox"/>
+</th>
+<th class="py-space-sm px-space-md">파일 경로 (File Path)</th>
+<th class="py-space-sm px-space-md">소유자 (Owner)</th>
+<th class="py-space-sm px-space-md">토큰 (Token)</th>
+<th class="py-space-sm px-space-md">잠금 시각</th>
+<th class="py-space-sm px-space-md">사유 (Comment)</th>
+<th class="py-space-sm px-space-md">상태</th>
+<th class="py-space-sm px-space-md text-right">작업</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-body-compact font-body-compact">
+<!-- Row 1: Selected / User's Lock -->
+<tr class="group bg-canvas-inset/60 hover:bg-canvas-inset transition-colors cursor-pointer lock-row active-row" data-comment="4분기 인게임 경제 밸런스 수치 조정 작업 중" data-file="data/tables/economy_balance_v3.xlsx" data-owner="me (dev.kwon@corp.com)" data-status="배타적 락" data-time="18분 전" data-token="opaquelocktoken:8b13d2f9-7f12">
+<td class="py-space-sm px-space-md">
+<input checked="" class="rounded w-3.5 h-3.5 text-primary focus:ring-0" type="checkbox"/>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-tertiary-container text-[16px] shrink-0">table_chart</span>
+<div class="flex flex-col min-w-0">
+<span class="font-medium text-fg-default truncate">economy_balance_v3.xlsx</span>
+<span class="font-code-compact text-code-compact text-fg-subtle truncate">/trunk/assets/data/tables</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<div class="flex items-center gap-space-xs">
+<div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center text-on-primary font-label-sm text-[10px]">권</div>
+<span class="text-primary font-medium">나 (dev.kwon)</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md font-code-compact text-code-compact text-fg-muted whitespace-nowrap">
+<span class="bg-canvas-subtle px-1 rounded">8b13d2f9...</span>
+</td>
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-fg-default">18분 전</span>
+<span class="font-code-compact text-code-compact text-fg-subtle">오늘 14:12</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md max-w-[180px]">
+<p class="truncate text-fg-muted" title="4분기 인게임 경제 밸런스 수치 조정 작업 중">4분기 인게임 경제 밸런스 수치 조정 작업 중</p>
+</td>
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-diff-add-bg text-diff-add-text">
+<span class="w-1.5 h-1.5 rounded-full bg-diff-add-text"></span>
+                  정상 배타적 락
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="h-6 px-space-sm bg-canvas-default hover:bg-diff-delete-bg text-diff-delete-text rounded text-label-sm font-label-sm transition-colors" title="잠금 해제">
+                    해제
+                  </button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Warning Lock (>24h) -->
+<tr class="group hover:bg-canvas-subtle transition-colors cursor-pointer lock-row bg-error-container/20" data-comment="텍스처 하이폴리 맵 리베이킹 중 - 수정 금지" data-file="textures/characters/hero_base_mesh.psd" data-owner="artist_park (park.art@corp.com)" data-status="장기 미사용 경고" data-time="31시간 전" data-token="opaquelocktoken:c4e098a1-19bc">
+<td class="py-space-sm px-space-md">
+<input class="rounded w-3.5 h-3.5 text-primary focus:ring-0" type="checkbox"/>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-primary-container text-[16px] shrink-0">image</span>
+<div class="flex flex-col min-w-0">
+<span class="font-medium text-fg-default truncate">hero_base_mesh.psd</span>
+<span class="font-code-compact text-code-compact text-fg-subtle truncate">/trunk/assets/textures/characters</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<div class="flex items-center gap-space-xs">
+<div class="w-5 h-5 rounded-full bg-svn-accent flex items-center justify-center text-on-primary font-label-sm text-[10px]">박</div>
+<span class="text-fg-default">artist_park</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md font-code-compact text-code-compact text-fg-muted whitespace-nowrap">
+<span class="bg-canvas-subtle px-1 rounded">c4e098a1...</span>
+</td>
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-diff-delete-text font-semibold">31시간 전</span>
+<span class="font-code-compact text-code-compact text-fg-subtle">어제 07:40</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md max-w-[180px]">
+<p class="truncate text-fg-muted" title="텍스처 하이폴리 맵 리베이킹 중 - 수정 금지">텍스처 하이폴리 맵 리베이킹 중 - 수정 금지</p>
+</td>
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-diff-delete-bg text-diff-delete-text font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-diff-delete-text"></span>
+                  장기 미사용 경고
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="h-6 px-space-sm bg-canvas-default hover:bg-canvas-inset text-fg-default rounded text-label-sm font-label-sm transition-colors" title="소유자에게 Slack 멘션 전송">
+<span class="material-symbols-outlined text-[13px] align-middle">notifications</span>
+</button>
+<button class="h-6 px-space-sm bg-canvas-default hover:bg-diff-delete-bg text-diff-delete-text rounded text-label-sm font-label-sm transition-colors" title="관리자 권한 강제 잠금 해제 (Break Lock)">
+                    탈취
+                  </button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Binary library (.dll) -->
+<tr class="group hover:bg-canvas-subtle transition-colors cursor-pointer lock-row" data-comment="PhysX 5.2 커스텀 패치 바이너리 배포 교체" data-file="plugins/physics_engine_x64.dll" data-owner="engine_choi (choi.sys@corp.com)" data-status="충돌 의심" data-time="2시간 전" data-token="opaquelocktoken:fe9120ba-4401">
+<td class="py-space-sm px-space-md">
+<input class="rounded w-3.5 h-3.5 text-primary focus:ring-0" type="checkbox"/>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-secondary text-[16px] shrink-0">extension</span>
+<div class="flex flex-col min-w-0">
+<span class="font-medium text-fg-default truncate">physics_engine_x64.dll</span>
+<span class="font-code-compact text-code-compact text-fg-subtle truncate">/trunk/bin/plugins</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<div class="flex items-center gap-space-xs">
+<div class="w-5 h-5 rounded-full bg-secondary flex items-center justify-center text-on-secondary font-label-sm text-[10px]">최</div>
+<span class="text-fg-default">engine_choi</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md font-code-compact text-code-compact text-fg-muted whitespace-nowrap">
+<span class="bg-canvas-subtle px-1 rounded">fe9120ba...</span>
+</td>
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-fg-default">2시간 전</span>
+<span class="font-code-compact text-code-compact text-fg-subtle">오늘 12:20</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md max-w-[180px]">
+<p class="truncate text-fg-muted" title="PhysX 5.2 커스텀 패치 바이너리 배포 교체">PhysX 5.2 커스텀 패치 바이너리 배포 교체</p>
+</td>
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-diff-modify-bg text-diff-modify-text font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-diff-modify-text"></span>
+                  충돌 의심
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="h-6 px-space-sm bg-canvas-default hover:bg-canvas-inset text-fg-default rounded text-label-sm font-label-sm transition-colors">
+                    알림
+                  </button>
+<button class="h-6 px-space-sm bg-canvas-default hover:bg-diff-delete-bg text-diff-delete-text rounded text-label-sm font-label-sm transition-colors">
+                    탈취
+                  </button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Source cpp with exclusive lock -->
+<tr class="group hover:bg-canvas-subtle transition-colors cursor-pointer lock-row" data-comment="UDP 브로드캐스트 멀티스레드 패킷 직렬화 버그 수정" data-file="network/packet_dispatcher.cpp" data-owner="me (dev.kwon@corp.com)" data-status="배타적 락" data-time="4시간 전" data-token="opaquelocktoken:a004ef92-005d">
+<td class="py-space-sm px-space-md">
+<input checked="" class="rounded w-3.5 h-3.5 text-primary focus:ring-0" type="checkbox"/>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-svn-accent text-[16px] shrink-0">code</span>
+<div class="flex flex-col min-w-0">
+<span class="font-medium text-fg-default truncate">packet_dispatcher.cpp</span>
+<span class="font-code-compact text-code-compact text-fg-subtle truncate">/trunk/src/network</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<div class="flex items-center gap-space-xs">
+<div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center text-on-primary font-label-sm text-[10px]">권</div>
+<span class="text-primary font-medium">나 (dev.kwon)</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md font-code-compact text-code-compact text-fg-muted whitespace-nowrap">
+<span class="bg-canvas-subtle px-1 rounded">a004ef92...</span>
+</td>
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-fg-default">4시간 전</span>
+<span class="font-code-compact text-code-compact text-fg-subtle">오늘 10:35</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md max-w-[180px]">
+<p class="truncate text-fg-muted" title="UDP 브로드캐스트 멀티스레드 패킷 직렬화 버그 수정">UDP 브로드캐스트 직렬화 수정</p>
+</td>
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-diff-add-bg text-diff-add-text">
+<span class="w-1.5 h-1.5 rounded-full bg-diff-add-text"></span>
+                  정상 배타적 락
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="h-6 px-space-sm bg-canvas-default hover:bg-diff-delete-bg text-diff-delete-text rounded text-label-sm font-label-sm transition-colors">
+                    해제
+                  </button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Another Warning Lock -->
+<tr class="group hover:bg-canvas-subtle transition-colors cursor-pointer lock-row bg-error-container/20" data-comment="마스터링 리샘플링 음원 교체 대기" data-file="audio/bgm/battle_theme_stage4.wav" data-owner="sound_kim (kim.sound@corp.com)" data-status="장기 미사용 경고" data-time="48시간 전" data-token="opaquelocktoken:ee1187d2-781c">
+<td class="py-space-sm px-space-md">
+<input class="rounded w-3.5 h-3.5 text-primary focus:ring-0" type="checkbox"/>
+</td>
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-secondary text-[16px] shrink-0">audio_file</span>
+<div class="flex flex-col min-w-0">
+<span class="font-medium text-fg-default truncate">battle_theme_stage4.wav</span>
+<span class="font-code-compact text-code-compact text-fg-subtle truncate">/trunk/assets/audio/bgm</span>
+</div>
+</div>
+</td>
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<div class="flex items-center gap-space-xs">
+<div class="w-5 h-5 rounded-full bg-fg-muted flex items-center justify-center text-on-primary font-label-sm text-[10px]">김</div>
+<span class="text-fg-default">sound_kim</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md font-code-compact text-code-compact text-fg-muted whitespace-nowrap">
+<span class="bg-canvas-subtle px-1 rounded">ee1187d2...</span>
+</td>
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="text-diff-delete-text font-semibold">48시간 전</span>
+<span class="font-code-compact text-code-compact text-fg-subtle">2일 전 14:00</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md max-w-[180px]">
+<p class="truncate text-fg-muted" title="마스터링 리샘플링 음원 교체 대기">마스터링 음원 교체 대기</p>
+</td>
+<td class="py-space-sm px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-diff-delete-bg text-diff-delete-text font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-diff-delete-text"></span>
+                  장기 미사용 경고
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="h-6 px-space-sm bg-canvas-default hover:bg-canvas-inset text-fg-default rounded text-label-sm font-label-sm transition-colors">
+                    알림
+                  </button>
+<button class="h-6 px-space-sm bg-canvas-default hover:bg-diff-delete-bg text-diff-delete-text rounded text-label-sm font-label-sm transition-colors">
+                    탈취
+                  </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Status Summary -->
+<div class="bg-canvas-subtle px-space-md py-space-xs flex items-center justify-between text-code-compact font-code-compact text-fg-subtle">
+<span>선택됨: 2건 (내 소유 2건)</span>
+<div class="flex items-center gap-space-md">
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-diff-add-text"></span>
+            정상 11건
+          </span>
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-diff-modify-text"></span>
+            충돌 의심 1건
+          </span>
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-diff-delete-text"></span>
+            장기 경고 2건
+          </span>
+</div>
+</div>
+</div>
+<!-- Right Side Detail Drawer (4 cols on XL) -->
+<div class="xl:col-span-4 flex flex-col gap-space-md">
+<!-- File Detail & Lock Spec Card -->
+<div class="bg-canvas-default rounded-lg shadow-sm overflow-hidden">
+<div class="bg-canvas-subtle px-space-md py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<span class="font-headline-sm text-headline-sm text-fg-default">잠금 인스펙터 상세</span>
+</div>
+<span class="px-space-xs py-0.5 bg-diff-add-bg text-diff-add-text rounded font-code-compact text-code-compact">STATUS: LOCKED</span>
+</div>
+<div class="p-space-md flex flex-col gap-space-md">
+<!-- Active Target Target Card -->
+<div class="flex items-start gap-space-md p-space-sm bg-canvas-subtle rounded">
+<span class="material-symbols-outlined text-tertiary-container text-[24px] shrink-0 mt-0.5">table_chart</span>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-fg-default truncate" id="detail-filename">economy_balance_v3.xlsx</span>
+<span class="font-code-compact text-code-compact text-fg-muted truncate" id="detail-filepath">/trunk/assets/data/tables/economy_balance_v3.xlsx</span>
+<div class="flex items-center gap-space-xs mt-1 text-code-compact font-code-compact text-fg-subtle">
+<span>MIME: application/vnd.ms-excel</span>
+<span>•</span>
+<span>4.8 MB</span>
+</div>
+</div>
+</div>
+<!-- Working Copy vs Repository Lock Comparison -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-section-title text-section-title uppercase text-fg-muted">작업 사본 vs 저장소 동기화 상태</span>
+<div class="grid grid-cols-2 gap-space-xs bg-canvas-subtle p-space-sm rounded">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-fg-muted">내 로컬 작업 사본 (WC)</span>
+<div class="flex items-center gap-1 font-code-body text-code-body text-fg-default">
+<span class="material-symbols-outlined text-diff-add-text text-[15px]">lock</span>
+<span class="font-semibold">잠금 토큰 보유</span>
+</div>
+<span class="font-code-compact text-code-compact text-fg-subtle">리비전: r4288 (체크아웃됨)</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-fg-muted">원격 중앙 저장소 (Repo)</span>
+<div class="flex items-center gap-1 font-code-body text-code-body text-fg-default">
+<span class="material-symbols-outlined text-svn-accent text-[15px]">vpn_key</span>
+<span class="font-semibold text-svn-accent">배타적 점유 중</span>
+</div>
+<span class="font-code-compact text-code-compact text-fg-subtle">소유자 일치: dev.kwon</span>
+</div>
+</div>
+</div>
+<!-- Metadata Field-Value Grid -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-section-title text-section-title uppercase text-fg-muted">잠금 메타데이터 사양</span>
+<div class="flex flex-col divide-y divide-border-default/20 text-body-compact font-body-compact">
+<div class="py-space-xs flex justify-between items-center">
+<span class="text-fg-muted">소유자 ID</span>
+<span class="font-code-compact text-code-compact text-fg-default font-semibold" id="detail-owner">dev.kwon (나)</span>
+</div>
+<div class="py-space-xs flex justify-between items-center">
+<span class="text-fg-muted">잠금 토큰 (UUID)</span>
+<div class="flex items-center gap-1">
+<span class="font-code-compact text-code-compact bg-canvas-subtle px-1.5 py-0.5 rounded text-fg-default" id="detail-token">opaquelocktoken:8b13d2f9-7f12</span>
+<button class="material-symbols-outlined text-[14px] text-fg-muted hover:text-fg-default" title="토큰 복사">content_copy</button>
+</div>
+</div>
+<div class="py-space-xs flex justify-between items-center">
+<span class="text-fg-muted">잠금 생성 일시</span>
+<span class="font-code-compact text-code-compact text-fg-default" id="detail-created">2025-02-28 14:12:09 KST</span>
+</div>
+<div class="py-space-xs flex justify-between items-center">
+<span class="text-fg-muted">만료 정책 (Policy)</span>
+<span class="font-code-compact text-code-compact text-fg-default">무제한 (Explicit Unlock Only)</span>
+</div>
+<div class="py-space-xs flex flex-col gap-1">
+<span class="text-fg-muted">체크아웃 주석/사유</span>
+<div class="p-space-sm bg-canvas-subtle rounded text-body-compact font-body-compact text-fg-default" id="detail-comment-box">
+                  4분기 인게임 경제 밸런스 수치 조정 작업 중 (캐시 아이템 및 보상 테이블 재정의)
+                </div>
+</div>
+</div>
+</div>
+<!-- Contextual Action Buttons in Drawer -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<button class="w-full h-8 flex items-center justify-center gap-space-xs bg-canvas-default hover:bg-canvas-inset text-diff-delete-text rounded text-label-sm font-label-sm transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">lock_open</span>
+<span>선택 파일 잠금 해제 (svn unlock)</span>
+</button>
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="h-8 flex items-center justify-center gap-space-xs bg-canvas-default hover:bg-canvas-inset text-fg-default rounded text-label-sm font-label-sm transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[15px]">send</span>
+<span>슬랙 멘션 전송</span>
+</button>
+<button class="h-8 flex items-center justify-center gap-space-xs bg-canvas-default hover:bg-canvas-inset text-svn-accent rounded text-label-sm font-label-sm transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[15px]">security_update_warning</span>
+<span>잠금 탈취 (Steal)</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Lock History & Audit Log Card -->
+<div class="bg-canvas-default rounded-lg shadow-sm overflow-hidden">
+<div class="bg-canvas-subtle px-space-md py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm font-section-title text-section-title uppercase text-fg-muted">
+<span class="material-symbols-outlined text-[16px]">history</span>
+<span>최근 잠금 변경 감사 로그 (Audit Log)</span>
+</div>
+<span class="material-symbols-outlined text-[15px] text-fg-muted cursor-pointer hover:text-fg-default">more_horiz</span>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start gap-space-sm text-body-compact font-body-compact">
+<span class="material-symbols-outlined text-diff-add-text text-[15px] shrink-0 mt-0.5">lock</span>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-semibold text-fg-default">dev.kwon</span>
+<span class="text-fg-muted">이(가)</span>
+<span class="font-code-compact text-code-compact text-primary truncate">economy_balance_v3.xlsx</span>
+<span class="text-fg-muted">잠금 획득</span>
+</div>
+<span class="font-code-compact text-code-compact text-fg-subtle">오늘 14:12 (18분 전)</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm text-body-compact font-body-compact">
+<span class="material-symbols-outlined text-diff-delete-text text-[15px] shrink-0 mt-0.5">lock_open</span>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-semibold text-fg-default">lead_lee</span>
+<span class="text-fg-muted">이(가)</span>
+<span class="font-code-compact text-code-compact text-fg-default truncate">stage3_boss.fbx</span>
+<span class="text-fg-muted">잠금 해제 후 커밋 (r4290)</span>
+</div>
+<span class="font-code-compact text-code-compact text-fg-subtle">오늘 11:45 (2시간 전)</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm text-body-compact font-body-compact">
+<span class="material-symbols-outlined text-diff-delete-text text-[15px] shrink-0 mt-0.5">key_off</span>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-semibold text-fg-default">admin_cho</span>
+<span class="text-fg-muted">이(가)</span>
+<span class="font-code-compact text-code-compact text-diff-delete-text truncate">global_vars.dll</span>
+<span class="text-fg-muted">강제 잠금 해제 (Break Lock)</span>
+</div>
+<span class="font-code-compact text-code-compact text-fg-subtle">어제 19:30 • 사유: 핫픽스 빌드 차단 해제</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm text-body-compact font-body-compact">
+<span class="material-symbols-outlined text-diff-modify-text text-[15px] shrink-0 mt-0.5">sync_problem</span>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-semibold text-fg-default">artist_park</span>
+<span class="text-fg-muted">이(가)</span>
+<span class="font-code-compact text-code-compact text-fg-default truncate">hero_base_mesh.psd</span>
+<span class="text-fg-muted">잠금 갱신 누락 (경고 발송)</span>
+</div>
+<span class="font-code-compact text-code-compact text-fg-subtle">어제 07:40</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>

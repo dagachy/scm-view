@@ -1,0 +1,454 @@
+<main class="relative pt-12 bg-canvas-default min-h-screen w-full"><div class="flex flex-col w-full">
+<div class="px-space-lg py-space-md bg-canvas-subtle flex flex-col gap-space-sm">
+<div class="flex items-center justify-between flex-wrap gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="flex items-center gap-1.5 text-body-compact font-body-compact text-fg-muted">
+<span class="hover:text-fg-default cursor-pointer">리포지토리</span>
+<span class="text-fg-subtle">/</span>
+<span class="hover:text-fg-default cursor-pointer">service-core</span>
+<span class="text-fg-subtle">/</span>
+<span class="text-fg-default font-headline-sm text-headline-sm">통계 &amp; 분석 대시보드</span>
+</div>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-code-meta text-code-meta font-medium bg-diff-add-bg text-diff-add-text">
+<span class="w-1.5 h-1.5 rounded-full bg-diff-add-text"></span> 실시간 집계중
+        </span>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="inline-flex bg-canvas-default p-0.5 rounded-lg shadow-sm">
+<button class="px-2.5 py-1 rounded text-body-compact font-body-compact text-fg-muted hover:text-fg-default transition-colors" type="button">최근 7일</button>
+<button class="px-2.5 py-1 rounded text-body-compact font-body-compact bg-primary-container text-on-primary font-medium shadow-xs" type="button">최근 30일</button>
+<button class="px-2.5 py-1 rounded text-body-compact font-body-compact text-fg-muted hover:text-fg-default transition-colors" type="button">3개월</button>
+<button class="px-2.5 py-1 rounded text-body-compact font-body-compact text-fg-muted hover:text-fg-default transition-colors" type="button">1년</button>
+<button class="px-2.5 py-1 rounded text-body-compact font-body-compact text-fg-muted hover:text-fg-default transition-colors" type="button">전체 이력</button>
+</div>
+<button class="inline-flex items-center gap-1.5 h-7 px-2.5 bg-canvas-default hover:bg-canvas-inset rounded text-fg-default text-label-sm font-label-sm shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px] text-fg-muted">download</span>
+<span>보고서 내보내기</span>
+</button>
+</div>
+</div>
+</div>
+<div class="p-space-lg flex flex-col gap-space-lg bg-surface">
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="bg-canvas-default p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="text-section-title font-section-title text-fg-muted uppercase tracking-wider">총 커밋 &amp; 리비전 처리량</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-[26px] leading-[30px] font-semibold text-fg-default tracking-tight">1,428<span class="text-[13px] font-normal text-fg-muted ml-0.5">건</span></span>
+<span class="text-label-sm font-label-sm text-diff-add-text flex items-center font-medium bg-diff-add-bg px-1.5 py-0.2 rounded">
+                +18.4%
+              </span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-lg bg-canvas-subtle flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]">stacked_bar_chart</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs bg-canvas-subtle px-space-sm py-1.5 rounded-lg flex items-center justify-between text-code-compact font-code-compact">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="text-fg-muted">Git:</span>
+<span class="text-fg-default font-medium">1,180건</span>
+</div>
+<span class="text-fg-subtle">|</span>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-svn-accent"></span>
+<span class="text-fg-muted">SVN:</span>
+<span class="text-fg-default font-medium">248건</span>
+</div>
+</div>
+</div>
+<div class="bg-canvas-default p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="text-section-title font-section-title text-fg-muted uppercase tracking-wider">활성 기여자 (Contributors)</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-[26px] leading-[30px] font-semibold text-fg-default tracking-tight">38<span class="text-[13px] font-normal text-fg-muted ml-0.5">명</span></span>
+<span class="text-label-sm font-label-sm text-diff-add-text flex items-center font-medium bg-diff-add-bg px-1.5 py-0.2 rounded">
+                +4명 신규
+              </span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-lg bg-canvas-subtle flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">group</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs bg-canvas-subtle px-space-sm py-1.5 rounded-lg flex items-center justify-between text-code-compact font-code-compact">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[13px] text-primary">code</span>
+<span class="text-fg-muted">코어:</span>
+<span class="text-fg-default font-medium">24명</span>
+</div>
+<span class="text-fg-subtle">|</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[13px] text-svn-accent">palette</span>
+<span class="text-fg-muted">3D/아티스트:</span>
+<span class="text-fg-default font-medium">14명</span>
+</div>
+</div>
+</div>
+<div class="bg-canvas-default p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="text-section-title font-section-title text-fg-muted uppercase tracking-wider">브리지 동기화 성공률</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-[26px] leading-[30px] font-semibold text-fg-default tracking-tight">99.94<span class="text-[13px] font-normal text-fg-muted ml-0.5">%</span></span>
+<span class="text-label-sm font-label-sm text-diff-add-text flex items-center font-medium bg-diff-add-bg px-1.5 py-0.2 rounded">
+                정상 가동
+              </span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-lg bg-canvas-subtle flex items-center justify-center text-diff-add-text">
+<span class="material-symbols-outlined text-[18px]">sync_saved_locally</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs bg-canvas-subtle px-space-sm py-1.5 rounded-lg flex items-center justify-between text-code-compact font-code-compact">
+<div class="flex items-center gap-1">
+<span class="text-fg-muted">지연:</span>
+<span class="text-diff-add-text font-medium">0.22s</span>
+</div>
+<span class="text-fg-subtle">·</span>
+<div class="flex items-center gap-1">
+<span class="text-fg-muted">충돌률:</span>
+<span class="text-diff-modify-text font-medium">0.8%</span>
+</div>
+<span class="text-fg-subtle">·</span>
+<div class="flex items-center gap-1">
+<span class="text-fg-muted">유실:</span>
+<span class="text-fg-default font-medium">0</span>
+</div>
+</div>
+</div>
+<div class="bg-canvas-default p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="text-section-title font-section-title text-fg-muted uppercase tracking-wider">SVN 바이너리 잠금 빈도</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-[26px] leading-[30px] font-semibold text-fg-default tracking-tight">42<span class="text-[13px] font-normal text-fg-muted ml-0.5">건/일</span></span>
+<span class="text-label-sm font-label-sm text-svn-accent flex items-center font-medium bg-svn-accent-subtle px-1.5 py-0.2 rounded">
+                분쟁 0건
+              </span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-lg bg-svn-accent-subtle flex items-center justify-center text-svn-accent">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs bg-canvas-subtle px-space-sm py-1.5 rounded-lg flex items-center justify-between text-code-compact font-code-compact">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[13px] text-fg-subtle">timer</span>
+<span class="text-fg-muted">평균 점유:</span>
+<span class="text-fg-default font-medium">1.8시간</span>
+</div>
+<span class="text-fg-subtle">|</span>
+<div class="flex items-center gap-1 text-diff-add-text">
+<span>자동 반환:</span>
+<span class="font-medium">100%</span>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<div class="lg:col-span-8 bg-canvas-default rounded-xl shadow-sm p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between flex-wrap gap-2 pb-space-sm">
+<div>
+<h2 class="text-headline-md font-headline-md text-fg-default">Dual-VCS 커밋 &amp; 리비전 주간 추이</h2>
+<p class="text-body-compact font-body-compact text-fg-muted">Git 분기 푸시 횟수와 SVN 바이너리 체크인 추세를 겹쳐서 확인합니다.</p>
+</div>
+<div class="flex items-center gap-space-md text-label-sm font-label-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-xs bg-primary-container inline-block"></span>
+<span class="text-fg-default">Git Commit (일별)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3.5 h-1 rounded-full bg-svn-accent inline-block"></span>
+<span class="text-fg-default">SVN Revision (추세선)</span>
+</div>
+</div>
+</div>
+<div class="w-full h-64 my-space-xs relative">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 680 200">
+<line stroke="#f2f4f6" stroke-width="1" x1="0" x2="680" y1="20" y2="20"></line>
+<line stroke="#f2f4f6" stroke-width="1" x1="0" x2="680" y1="70" y2="70"></line>
+<line stroke="#f2f4f6" stroke-width="1" x1="0" x2="680" y1="120" y2="120"></line>
+<line stroke="#f2f4f6" stroke-width="1" x1="0" x2="680" y1="170" y2="170"></line>
+<g class="fill-primary-container/85 hover:fill-primary-container transition-colors">
+<rect height="105" rx="3" width="28" x="35" y="65"></rect>
+<rect height="125" rx="3" width="28" x="130" y="45"></rect>
+<rect height="140" rx="3" width="28" x="225" y="30"></rect>
+<rect height="115" rx="3" width="28" x="320" y="55"></rect>
+<rect height="145" rx="3" width="28" x="415" y="25"></rect>
+<rect height="60" rx="3" width="28" x="510" y="110"></rect>
+<rect height="45" rx="3" width="28" x="605" y="125"></rect>
+</g>
+<path d="M 49 130 Q 95 105, 144 112 T 239 90 T 334 100 T 429 80 T 524 140 T 619 148" fill="none" stroke="#8250df" stroke-linecap="round" stroke-width="3"></path>
+<circle cx="49" cy="130" fill="#ffffff" r="4" stroke="#8250df" stroke-width="2.5"></circle>
+<circle cx="144" cy="112" fill="#ffffff" r="4" stroke="#8250df" stroke-width="2.5"></circle>
+<circle cx="239" cy="90" fill="#ffffff" r="4" stroke="#8250df" stroke-width="2.5"></circle>
+<circle cx="334" cy="100" fill="#ffffff" r="4" stroke="#8250df" stroke-width="2.5"></circle>
+<circle cx="429" cy="80" fill="#ffffff" r="4" stroke="#8250df" stroke-width="2.5"></circle>
+<circle cx="524" cy="140" fill="#ffffff" r="4" stroke="#8250df" stroke-width="2.5"></circle>
+<circle cx="619" cy="148" fill="#ffffff" r="4" stroke="#8250df" stroke-width="2.5"></circle>
+<text class="fill-fg-muted font-code-compact text-[11px]" text-anchor="middle" x="49" y="190">04.22 (월)</text>
+<text class="fill-fg-muted font-code-compact text-[11px]" text-anchor="middle" x="144" y="190">04.23 (화)</text>
+<text class="fill-fg-muted font-code-compact text-[11px]" text-anchor="middle" x="239" y="190">04.24 (수)</text>
+<text class="fill-fg-muted font-code-compact text-[11px]" text-anchor="middle" x="334" y="190">04.25 (목)</text>
+<text class="fill-fg-default font-code-compact text-[11px] font-semibold" text-anchor="middle" x="429" y="190">04.26 (금)</text>
+<text class="fill-fg-subtle font-code-compact text-[11px]" text-anchor="middle" x="524" y="190">04.27 (토)</text>
+<text class="fill-fg-subtle font-code-compact text-[11px]" text-anchor="middle" x="619" y="190">04.28 (일)</text>
+</svg>
+</div>
+<div class="grid grid-cols-3 gap-space-sm pt-space-xs text-center">
+<div class="bg-canvas-subtle p-space-sm rounded-lg">
+<span class="text-label-sm font-label-sm text-fg-muted block">최다 커밋 요일</span>
+<span class="text-body-default font-body-default font-semibold text-fg-default">금요일 (214건)</span>
+</div>
+<div class="bg-canvas-subtle p-space-sm rounded-lg">
+<span class="text-label-sm font-label-sm text-fg-muted block">SVN 피크 점유</span>
+<span class="text-body-default font-body-default font-semibold text-svn-accent">수요일 오후 2시</span>
+</div>
+<div class="bg-canvas-subtle p-space-sm rounded-lg">
+<span class="text-label-sm font-label-sm text-fg-muted block">주말 자동 동기화</span>
+<span class="text-body-default font-body-default font-semibold text-diff-add-text">100% 무결성</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-4 bg-canvas-default rounded-xl shadow-sm p-space-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm">
+<h2 class="text-headline-md font-headline-md text-fg-default">저장소 용량 점유 분석</h2>
+<span class="text-code-compact font-code-compact text-fg-muted">총 3.42 TB</span>
+</div>
+<p class="text-body-compact font-body-compact text-fg-muted">Git LFS 및 SVN FSFS에 분산 저장된 자산 비율입니다.</p>
+<div class="flex items-center justify-center py-4">
+<div class="relative w-44 h-44 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="38" stroke="#eceef0" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="none" r="38" stroke="#0969da" stroke-dasharray="238.76" stroke-dashoffset="138.48" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="none" r="38" stroke="#8250df" stroke-dasharray="238.76" stroke-dashoffset="148.03" stroke-width="12" transform="rotate(151.2 50 50)"></circle>
+<circle cx="50" cy="50" fill="none" r="38" stroke="#565f69" stroke-dasharray="238.76" stroke-dashoffset="191.0" stroke-width="12" transform="rotate(288 50 50)"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-[11px] font-code-meta text-fg-muted uppercase">Primary</span>
+<span class="text-headline-lg font-headline-lg font-semibold text-fg-default">Git/SVN</span>
+<span class="text-[10px] font-code-compact text-diff-add-text">Hybrid Sync</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 pt-2">
+<div class="p-2 bg-canvas-subtle rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<div>
+<div class="text-body-compact font-body-compact font-medium text-fg-default">소스 코드 (.go, .ts, .rs)</div>
+<div class="text-code-compact font-code-compact text-fg-muted">Git 관리 · 1.44 TB</div>
+</div>
+</div>
+<span class="text-body-compact font-body-compact font-semibold text-fg-default">42%</span>
+</div>
+<div class="p-2 bg-canvas-subtle rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-svn-accent"></span>
+<div>
+<div class="text-body-compact font-body-compact font-medium text-fg-default">3D 에셋 (.fbx, .psd, .blend)</div>
+<div class="text-code-compact font-code-compact text-fg-muted">SVN LFS/FSFS · 1.30 TB</div>
+</div>
+</div>
+<span class="text-body-compact font-body-compact font-semibold text-fg-default">38%</span>
+</div>
+<div class="p-2 bg-canvas-subtle rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<div>
+<div class="text-body-compact font-body-compact font-medium text-fg-default">빌드 바이너리 (.dll, .whl, .apk)</div>
+<div class="text-code-compact font-code-compact text-fg-muted">SVN 리비전 아카이브 · 0.68 TB</div>
+</div>
+</div>
+<span class="text-body-compact font-body-compact font-semibold text-fg-default">20%</span>
+</div>
+</div>
+</div>
+<div class="mt-3 pt-2 flex items-center justify-between text-body-compact font-body-compact">
+<span class="text-fg-muted">스토리지 정리 권고</span>
+<button class="text-primary hover:underline font-medium" type="button">LFS 가지치기 분석 &gt;</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<div class="lg:col-span-8 bg-canvas-default rounded-xl shadow-sm p-space-md">
+<div class="flex items-center justify-between pb-space-md">
+<div>
+<h2 class="text-headline-md font-headline-md text-fg-default">상위 기여자 기여도 및 변경 현황</h2>
+<p class="text-body-compact font-body-compact text-fg-muted">커밋 수, 코드 추가/삭제량, SVN 바이너리 독점 잠금 빈도 종합 순위입니다.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-label-sm bg-canvas-subtle text-fg-muted">전체 38명 기여</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-canvas-subtle text-section-title font-section-title text-fg-muted uppercase">
+<th class="py-2 px-3 rounded-l-lg">엔지니어 / 아티스트</th>
+<th class="py-2 px-3">역할군</th>
+<th class="py-2 px-3 text-right">커밋 / 리비전</th>
+<th class="py-2 px-3 text-right">코드 추가 (+)</th>
+<th class="py-2 px-3 text-right">코드 삭제 (-)</th>
+<th class="py-2 px-3 text-right rounded-r-lg">SVN 잠금 수</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-body-compact font-body-compact">
+<tr class="hover:bg-canvas-subtle transition-colors">
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2.5">
+<img class="w-7 h-7 rounded-full object-cover" data-alt="Close up software engineer headshot in clean tech office with glasses soft lighting subtle blue background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgswBUVbh45hvklsXjWoe1PnpVDwC24tL8QB_oaKiTMxltyQfK7JesetUSnv0UvSKI0XRM8BS59NOGO9op2Gp1npfagQ18GvQmHKSFsa0PSL-TzEuxxmd79o8fQwD7w9ghE1r4wFAk1Z0bcHT-0KSWzD8DomqNebfnp0S-k3sKn0KKKPJ_h5rwuxQvk-dlQfc8hPkQmcEjXr37rAySZLQUc0rYNZNIK0PGu7Ky57o"/>
+<div class="flex flex-col">
+<span class="font-medium text-fg-default">강민서 (Minseo Kang)</span>
+<span class="text-[11px] font-code-meta text-fg-subtle">minseo@coreteam.dev</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-3">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-code-meta bg-git-accent-subtle text-primary-container">Git 코어</span>
+</td>
+<td class="py-2.5 px-3 text-right font-code-compact font-medium text-fg-default">242건</td>
+<td class="py-2.5 px-3 text-right font-code-compact text-diff-add-text">+14,920</td>
+<td class="py-2.5 px-3 text-right font-code-compact text-diff-delete-text">-3,840</td>
+<td class="py-2.5 px-3 text-right font-code-compact text-fg-subtle">0건</td>
+</tr>
+<tr class="hover:bg-canvas-subtle transition-colors">
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2.5">
+<img class="w-7 h-7 rounded-full object-cover" data-alt="Portrait of 3D game asset technical designer with headset warm ambient light natural skin tone" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdg0S36hEv9BhS16ABLtSgaXZu517PnBBEnJ5xKIhP23N-z_nwy4EJ9Zbr3Vln87AZj3go7vfQrC0KvqsfkuvyWbCDMqqvNqtRTIE60hfvg2Igd7Gmruhjbe1OKFb03Kf4Gqj0GpOlnCMVupiAxpAajZXWPRWZ9k2gQSflET4v7ErWLYHNVHAkBYOm1em8xDPOHtMRoLt3nREyRCETEXJ6jbgfHsJ54kCl6UH5f-8"/>
+<div class="flex flex-col">
+<span class="font-medium text-fg-default">박태준 (Taejun Park)</span>
+<span class="text-[11px] font-code-meta text-fg-subtle">taejun.park@vfx.io</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-3">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-code-meta bg-svn-accent-subtle text-svn-accent">3D 테크니컬</span>
+</td>
+<td class="py-2.5 px-3 text-right font-code-compact font-medium text-fg-default">118건</td>
+<td class="py-2.5 px-3 text-right font-code-compact text-diff-add-text">+820</td>
+<td class="py-2.5 px-3 text-right font-code-compact text-diff-delete-text">-142</td>
+<td class="py-2.5 px-3 text-right font-code-compact font-medium text-svn-accent">34회</td>
+</tr>
+<tr class="hover:bg-canvas-subtle transition-colors">
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2.5">
+<img class="w-7 h-7 rounded-full object-cover" data-alt="Portrait of senior backend developer smiling in minimalist modern software company bright daytime" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUvZL3dnlXkGln70DTE8NkXnmEPBKEFCtlnvO_5VdxSV1sqGfu_KPQxle6PkBHlp0WFMpMFzOY3XkMjND-pjJpSW1zxIGFa-Jx0aBrkPBh2BgIQfM-xtrVo2Ou9dqv4Pkz-9r5mXJdNcnGybiGUU3kv947VvuiR7v0JRbqwvYwLDquTREod023fEiEVs6SWb0Pr3qho13XxWTG7DeUHZwmOArB_nGe43n_OOyI0CM"/>
+<div class="flex flex-col">
+<span class="font-medium text-fg-default">이서윤 (Seoyun Lee)</span>
+<span class="text-[11px] font-code-meta text-fg-subtle">seoyun@platform.org</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-3">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-code-meta bg-git-accent-subtle text-primary-container">인프라/브리지</span>
+</td>
+<td class="py-2.5 px-3 text-right font-code-compact font-medium text-fg-default">196건</td>
+<td class="py-2.5 px-3 text-right font-code-compact text-diff-add-text">+9,430</td>
+<td class="py-2.5 px-3 text-right font-code-compact text-diff-delete-text">-6,120</td>
+<td class="py-2.5 px-3 text-right font-code-compact text-svn-accent">5회</td>
+</tr>
+<tr class="hover:bg-canvas-subtle transition-colors">
+<td class="py-2.5 px-3">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-headline-sm text-[11px]">
+                      JH
+                    </div>
+<div class="flex flex-col">
+<span class="font-medium text-fg-default">정진혁 (Jinhyuk Jung)</span>
+<span class="text-[11px] font-code-meta text-fg-subtle">jhjung@render.kr</span>
+</div>
+</div>
+</td>
+<td class="py-2.5 px-3">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-code-meta bg-svn-accent-subtle text-svn-accent">에셋 디자이너</span>
+</td>
+<td class="py-2.5 px-3 text-right font-code-compact font-medium text-fg-default">84건</td>
+<td class="py-2.5 px-3 text-right font-code-compact text-diff-add-text">+120</td>
+<td class="py-2.5 px-3 text-right font-code-compact text-diff-delete-text">-35</td>
+<td class="py-2.5 px-3 text-right font-code-compact font-medium text-svn-accent">28회</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="text-body-compact font-body-compact text-fg-muted">기여도 기준: 주간 코드 변경 라인 수 + 리비전 태그 가중합</span>
+<button class="text-primary hover:underline text-body-compact font-body-compact font-medium" type="button">전체 기여자 명단 (38) 보기 &gt;</button>
+</div>
+</div>
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<div class="bg-canvas-default rounded-xl shadow-sm p-space-md">
+<div class="flex items-center justify-between pb-space-sm">
+<h2 class="text-headline-md font-headline-md text-fg-default">브리지 트랜잭션 헬스 체크</h2>
+<span class="w-2.5 h-2.5 rounded-full bg-diff-add-text animate-pulse" title="상태 정상"></span>
+</div>
+<p class="text-body-compact font-body-compact text-fg-muted pb-space-sm">Git 서브트리와 SVN Trunk 상호 반영 데몬의 실시간 큐 상태입니다.</p>
+<div class="flex flex-col gap-2">
+<div class="p-2.5 bg-canvas-subtle rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary-container">sync_alt</span>
+<span class="text-body-compact font-body-compact text-fg-default font-medium">대기 큐 (Sync Queue)</span>
+</div>
+<span class="text-code-compact font-code-compact font-semibold text-diff-add-text">0건 (Idle)</span>
+</div>
+<div class="p-2.5 bg-canvas-subtle rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary">speed</span>
+<span class="text-body-compact font-body-compact text-fg-default font-medium">평균 왕복 지연시간</span>
+</div>
+<span class="text-code-compact font-code-compact font-semibold text-fg-default">218 ms</span>
+</div>
+<div class="p-2.5 bg-canvas-subtle rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-svn-accent">lock_clock</span>
+<span class="text-body-compact font-body-compact text-fg-default font-medium">최장 잠금 유지 파일</span>
+</div>
+<span class="text-code-compact font-code-compact text-fg-muted truncate max-w-[110px]" title="world_boss_anim.fbx">world_boss_...</span>
+</div>
+<div class="p-2.5 bg-canvas-subtle rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-diff-modify-text">rule</span>
+<span class="text-body-compact font-body-compact text-fg-default font-medium">경합 해결 데몬</span>
+</div>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-code-meta bg-diff-add-bg text-diff-add-text font-medium">Auto-Resolve 활성</span>
+</div>
+</div>
+</div>
+<div class="bg-canvas-default rounded-xl shadow-sm p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between pb-space-sm">
+<h2 class="text-headline-md font-headline-md text-fg-default">병목 진단 및 자동 권장</h2>
+<span class="material-symbols-outlined text-[18px] text-diff-modify-text">lightbulb</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="p-2.5 bg-diff-modify-bg/40 rounded-lg">
+<div class="flex items-center gap-1.5 text-diff-modify-text font-medium text-body-compact font-body-compact">
+<span class="material-symbols-outlined text-[15px]">warning</span>
+<span>SVN .fbx 락 경합 가능성 감지</span>
+</div>
+<p class="text-code-compact font-code-compact text-fg-muted mt-1">
+                3명의 아티스트가 동일 릴리즈 브랜치 에셋 폴더를 연속 조회 중입니다. 자동 락 예약 큐를 활성화하십시오.
+              </p>
+</div>
+<div class="p-2.5 bg-canvas-subtle rounded-lg">
+<div class="flex items-center gap-1.5 text-primary-container font-medium text-body-compact font-body-compact">
+<span class="material-symbols-outlined text-[15px]">info</span>
+<span>Git 가비지 컬렉션(GC) 주기 도래</span>
+</div>
+<p class="text-code-compact font-code-compact text-fg-muted mt-1">
+                느슨한 객체(loose objects) 12,400개 발견. 야간 03:00에 자동 `git prune` 배치가 예약되어 있습니다.
+              </p>
+</div>
+</div>
+<button class="mt-space-md w-full py-1.5 bg-canvas-subtle hover:bg-canvas-inset rounded-lg text-body-compact font-body-compact text-fg-default font-medium transition-colors" type="button">
+            진단 보고서 전체 실행
+          </button>
+</div>
+</div>
+</div>
+</div>
+</div></main>

@@ -1,0 +1,579 @@
+<main class="relative pt-12 bg-canvas-default min-h-screen w-full"><div class="flex flex-col w-full">
+<!-- Top Context Sub-Bar (Workspace Metadata & Quick Status) -->
+<div class="w-full bg-canvas-subtle border-b border-border-default px-space-md py-space-sm flex flex-wrap items-center justify-between gap-space-sm text-body-compact">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="flex items-center gap-1.5 font-code-meta text-code-meta text-fg-muted">
+<span class="material-symbols-outlined text-[15px] text-primary">inventory_2</span>
+<span class="text-fg-default font-semibold">service-core</span>
+<span class="text-fg-subtle">/</span>
+<span class="px-1.5 py-0.5 rounded bg-canvas-default border border-border-default text-fg-default font-code-compact text-code-compact">feature/svn-sync</span>
+</div>
+<span class="text-fg-subtle">|</span>
+<div class="flex items-center gap-1 text-code-compact text-fg-muted">
+<span class="material-symbols-outlined text-[14px] text-svn-accent">lock_clock</span>
+<span>SVN Base: <strong class="text-fg-default font-mono">r10482</strong></span>
+</div>
+<span class="text-fg-subtle">|</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-label-sm text-diff-add-text bg-diff-add-bg border border-diff-add-border px-1.5 py-0.2 rounded">
+<span class="w-1.5 h-1.5 rounded-full bg-diff-add-text animate-pulse"></span>
+        스태시 스택 정상 동기화
+      </span>
+</div>
+<!-- Quick global stats -->
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-2 text-[11px] font-code-meta text-fg-muted">
+<span>총 보관 항목: <strong class="text-fg-default font-semibold">8개</strong> (스태시 5, 셸프 3)</span>
+<span class="text-fg-subtle">•</span>
+<span>디스크 점유: <span class="font-mono text-fg-default">1.42 MB</span></span>
+</div>
+<button class="flex items-center gap-1 px-2 py-0.5 rounded bg-canvas-default hover:bg-canvas-inset border border-border-default text-fg-default text-label-sm font-label-sm transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[14px] text-fg-muted">sync</span>
+<span>스택 갱신</span>
+</button>
+</div>
+</div>
+<!-- Master-Detail 2-Column Split Workspace -->
+<div class="w-full grid grid-cols-12 min-h-[calc(100vh-80px)] bg-canvas-default divide-x divide-border-default">
+<!-- LEFT PANEL: Master Stash & Shelf Registry (4 cols / ~33%) -->
+<section class="col-span-12 xl:col-span-4 lg:col-span-5 flex flex-col bg-canvas-subtle">
+<!-- Panel Header & Primary Actions -->
+<div class="p-space-md border-b border-border-default bg-canvas-subtle flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">archive</span>
+<h1 class="font-headline-md text-headline-md text-fg-default tracking-tight">패치 &amp; 스태시 관리자</h1>
+</div>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-code-meta bg-canvas-inset text-fg-muted border border-border-default">Dual-VCS</span>
+</div>
+<!-- Segmented Tab Selector -->
+<div class="flex rounded border border-border-default bg-canvas-default p-0.5 text-body-compact font-body-compact">
+<button class="flex-1 py-1 px-2 rounded text-center font-medium bg-canvas-inset text-fg-default shadow-xs flex items-center justify-center gap-1.5 transition-all" id="tab-stash" type="button">
+<span class="material-symbols-outlined text-[14px] text-primary">layers</span>
+<span>Git 스태시</span>
+<span class="px-1.5 py-0.2 rounded-full text-[10px] font-code-meta bg-primary text-on-primary">5</span>
+</button>
+<button class="flex-1 py-1 px-2 rounded text-center text-fg-muted hover:text-fg-default flex items-center justify-center gap-1.5 transition-all" id="tab-shelf" type="button">
+<span class="material-symbols-outlined text-[14px] text-svn-accent">folder_special</span>
+<span>SVN 패치 &amp; 셸프</span>
+<span class="px-1.5 py-0.2 rounded-full text-[10px] font-code-meta bg-canvas-inset text-fg-muted">3</span>
+</button>
+</div>
+<!-- Action Buttons Row -->
+<div class="grid grid-cols-2 gap-space-sm pt-1">
+<button class="h-7 px-2.5 rounded bg-[#1f883d] hover:bg-[#1a7f37] text-on-primary font-label-sm text-label-sm flex items-center justify-center gap-1 shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">add</span>
+<span>새 스태시 저장</span>
+</button>
+<button class="h-7 px-2 rounded bg-canvas-default hover:bg-canvas-inset border border-border-default text-fg-default font-label-sm text-label-sm flex items-center justify-center gap-1 transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[15px] text-fg-muted">file_upload</span>
+<span>패치 임포트 (.patch)</span>
+</button>
+</div>
+<!-- Search & Filter Bar -->
+<div class="relative mt-0.5">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle text-[15px]">search</span>
+<input class="w-full h-7 pl-8 pr-7 bg-canvas-default border border-border-default rounded text-body-compact font-body-compact text-fg-default placeholder:text-fg-subtle focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="stash-search" placeholder="스태시 메시지, 브랜치, 리비전 검색 (Ctrl+F)" type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 text-fg-subtle hover:text-fg-default" title="필터 옵션" type="button">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+</button>
+</div>
+</div>
+<!-- Item List Container -->
+<div class="flex-1 overflow-y-auto divide-y divide-border-default bg-canvas-default" id="stash-list-items">
+<!-- Stash 0: SELECTED -->
+<div class="p-space-md bg-canvas-inset border-l-[3px] border-primary-container cursor-pointer transition-colors relative group" id="item-stash-0">
+<div class="flex items-start justify-between gap-1 mb-1">
+<div class="flex items-center gap-1.5 flex-wrap min-w-0">
+<span class="font-code-meta text-code-meta px-1.5 py-0.2 rounded bg-primary-fixed text-primary font-semibold border border-primary-container/30">stash@{0}</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-code-compact bg-git-accent-subtle text-primary-container border border-git-accent-border">feature/svn-sync</span>
+<span class="text-[10px] text-fg-subtle">·</span>
+<span class="text-[11px] font-code-meta text-fg-muted">2시간 전</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[16px] shrink-0">check_circle</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-fg-default group-hover:text-primary-container transition-colors truncate">
+            [WIP] auth-broker SASL 핸들러 리팩토링
+          </h2>
+<div class="flex items-center justify-between mt-2 pt-1.5 border-t border-border-muted/60 text-[11px] font-code-meta text-fg-muted">
+<div class="flex items-center gap-2">
+<span class="flex items-center gap-0.5 text-diff-add-text font-medium"><span class="font-mono">+48</span></span>
+<span class="flex items-center gap-0.5 text-diff-delete-text font-medium"><span class="font-mono">-12</span></span>
+<span class="text-fg-subtle">/ 3 파일</span>
+</div>
+<span class="font-mono text-[10px] text-fg-subtle">hash: 7f3a9b2</span>
+</div>
+</div>
+<!-- Stash 1 -->
+<div class="p-space-md hover:bg-canvas-subtle cursor-pointer transition-colors border-l-[3px] border-transparent group" id="item-stash-1">
+<div class="flex items-start justify-between gap-1 mb-1">
+<div class="flex items-center gap-1.5 flex-wrap min-w-0">
+<span class="font-code-meta text-code-meta px-1.5 py-0.2 rounded bg-canvas-subtle text-fg-muted border border-border-default">stash@{1}</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-code-compact bg-canvas-subtle text-fg-default border border-border-default">main</span>
+<span class="text-[10px] text-fg-subtle">·</span>
+<span class="text-[11px] font-code-meta text-fg-muted">어제 (18:42)</span>
+</div>
+<span class="font-mono text-[10px] text-fg-subtle">e41c09a</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-fg-default group-hover:text-primary transition-colors truncate">
+            quickfix: temp logger on bridge queue
+          </h2>
+<div class="flex items-center justify-between mt-2 text-[11px] font-code-meta text-fg-muted">
+<div class="flex items-center gap-2">
+<span class="text-diff-add-text font-medium font-mono">+9</span>
+<span class="text-diff-delete-text font-medium font-mono">-2</span>
+<span class="text-fg-subtle">/ 1 파일</span>
+</div>
+<span class="text-fg-subtle font-sans">인덱스 비포함</span>
+</div>
+</div>
+<!-- Stash 2 -->
+<div class="p-space-md hover:bg-canvas-subtle cursor-pointer transition-colors border-l-[3px] border-transparent group" id="item-stash-2">
+<div class="flex items-start justify-between gap-1 mb-1">
+<div class="flex items-center gap-1.5 flex-wrap min-w-0">
+<span class="font-code-meta text-code-meta px-1.5 py-0.2 rounded bg-canvas-subtle text-fg-muted border border-border-default">stash@{2}</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-code-compact bg-git-accent-subtle text-primary-container border border-git-accent-border">feature/merge-resolver</span>
+<span class="text-[10px] text-fg-subtle">·</span>
+<span class="text-[11px] font-code-meta text-fg-muted">3일 전</span>
+</div>
+<span class="font-mono text-[10px] text-fg-subtle">99a14de</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-fg-default group-hover:text-primary transition-colors truncate">
+            experimental 3-way conflict resolver UI
+          </h2>
+<div class="flex items-center justify-between mt-2 text-[11px] font-code-meta text-fg-muted">
+<div class="flex items-center gap-2">
+<span class="text-diff-add-text font-medium font-mono">+184</span>
+<span class="text-diff-delete-text font-medium font-mono">-67</span>
+<span class="text-fg-subtle">/ 8 파일</span>
+</div>
+<span class="text-fg-subtle font-sans">Untracked 포함</span>
+</div>
+</div>
+<!-- Shelf 01 (SVN Native Shelf Item) -->
+<div class="p-space-md hover:bg-canvas-subtle cursor-pointer transition-colors border-l-[3px] border-transparent group bg-svn-accent-subtle" id="item-shelf-1">
+<div class="flex items-start justify-between gap-1 mb-1">
+<div class="flex items-center gap-1.5 flex-wrap min-w-0">
+<span class="font-code-meta text-code-meta px-1.5 py-0.2 rounded bg-svn-accent-subtle text-svn-accent font-semibold border border-svn-accent-border">shelf-01</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-code-compact bg-svn-accent-subtle text-svn-accent border border-svn-accent-border/50">SVN r10480</span>
+<span class="text-[10px] text-fg-subtle">·</span>
+<span class="text-[11px] font-code-meta text-fg-muted">5일 전</span>
+</div>
+<span class="inline-flex items-center gap-0.5 text-[10px] font-code-meta text-svn-accent">
+<span class="material-symbols-outlined text-[12px]">lock</span> 락 포함
+            </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-fg-default group-hover:text-svn-accent transition-colors truncate">
+            SVN r10480 대응 로컬 바이너리 락 패치
+          </h2>
+<div class="flex items-center justify-between mt-2 text-[11px] font-code-meta text-fg-muted">
+<div class="flex items-center gap-2">
+<span class="text-diff-add-text font-medium font-mono">+24</span>
+<span class="text-diff-delete-text font-medium font-mono">-4</span>
+<span class="text-fg-subtle">/ 2 파일</span>
+</div>
+<span class="text-fg-muted font-sans flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-svn-accent"></span>
+              작성자: 김민수 책임
+            </span>
+</div>
+</div>
+<!-- Stash 3 -->
+<div class="p-space-md hover:bg-canvas-subtle cursor-pointer transition-colors border-l-[3px] border-transparent group opacity-85" id="item-stash-3">
+<div class="flex items-start justify-between gap-1 mb-1">
+<div class="flex items-center gap-1.5 flex-wrap min-w-0">
+<span class="font-code-meta text-code-meta px-1.5 py-0.2 rounded bg-canvas-subtle text-fg-muted border border-border-default">stash@{3}</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-code-compact bg-canvas-subtle text-fg-default border border-border-default">release/v2.4</span>
+<span class="text-[10px] text-fg-subtle">·</span>
+<span class="text-[11px] font-code-meta text-fg-muted">1주 전</span>
+</div>
+<span class="font-mono text-[10px] text-fg-subtle">3b8112c</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-fg-default group-hover:text-primary transition-colors truncate">
+            hotfix: pipeline timeout backoff tuning
+          </h2>
+<div class="flex items-center justify-between mt-2 text-[11px] font-code-meta text-fg-muted">
+<span class="text-diff-add-text font-medium font-mono">+5 <span class="text-diff-delete-text">-1</span></span>
+<span class="text-fg-subtle font-sans">자동 스태시 보관</span>
+</div>
+</div>
+<!-- Stash 4 -->
+<div class="p-space-md hover:bg-canvas-subtle cursor-pointer transition-colors border-l-[3px] border-transparent group opacity-75" id="item-stash-4">
+<div class="flex items-start justify-between gap-1 mb-1">
+<div class="flex items-center gap-1.5">
+<span class="font-code-meta text-code-meta px-1.5 py-0.2 rounded bg-canvas-subtle text-fg-muted border border-border-default">stash@{4}</span>
+<span class="text-[11px] font-code-meta text-fg-muted">2주 전</span>
+</div>
+<span class="font-mono text-[10px] text-fg-subtle">10c8541</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-fg-default group-hover:text-primary transition-colors truncate">
+            legacy SVN bridge cert renewal dummy test
+          </h2>
+<div class="flex items-center justify-between mt-2 text-[11px] font-code-meta text-fg-muted">
+<span class="text-diff-modify-text font-medium font-mono">+12 -12</span>
+<span class="text-fg-subtle font-sans">인증서 갱신</span>
+</div>
+</div>
+</div>
+<!-- Left Panel Footer (Batch Management) -->
+<div class="p-space-sm border-t border-border-default bg-canvas-subtle flex items-center justify-between text-body-compact text-fg-muted">
+<span class="text-[11px] font-code-meta">스택 상태: Clean</span>
+<div class="flex items-center gap-1">
+<button class="px-2 py-1 rounded hover:bg-canvas-inset text-[11px] text-fg-default font-label-sm" type="button">모두 백업</button>
+<button class="px-2 py-1 rounded hover:bg-diff-delete-bg text-[11px] text-diff-delete-text font-label-sm" type="button">스택 정리 (Clear)</button>
+</div>
+</div>
+</section>
+<!-- RIGHT PANEL: Stash Details & Diff Viewer (8 cols / ~67%) -->
+<section class="col-span-12 xl:col-span-8 lg:col-span-7 flex flex-col bg-canvas-default">
+<!-- Stash Header & Metadata Bar -->
+<div class="p-space-md border-b border-border-default bg-canvas-default">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm pb-space-sm">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-code-meta text-code-meta px-2 py-0.5 rounded bg-primary-fixed text-primary font-bold border border-primary-container/30">stash@{0}</span>
+<h2 class="font-headline-lg text-headline-lg text-fg-default tracking-tight truncate">
+                WIP on feature/svn-sync: 7f3a9b2 auth-broker SASL
+              </h2>
+</div>
+<div class="flex items-center gap-2 text-body-compact font-body-compact text-fg-muted flex-wrap">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-fg-subtle">schedule</span>
+                2025-05-14 14:12:08 (2시간 전 생성)
+              </span>
+<span class="text-fg-subtle">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-fg-subtle">account_circle</span>
+                작업자: <strong>홍길동 (lead-dev@corp.internal)</strong>
+</span>
+<span class="text-fg-subtle">•</span>
+<span class="font-code-meta text-code-meta text-fg-default">기준 커밋: 7f3a9b2c8</span>
+</div>
+</div>
+<!-- Diff / Stash Stats Badges -->
+<div class="flex items-center gap-1.5 self-start lg:self-center shrink-0">
+<span class="px-2 py-1 rounded font-code-meta text-code-meta font-medium bg-canvas-subtle border border-border-default text-fg-default">
+              총 3개 파일 변경
+            </span>
+<span class="px-2 py-1 rounded font-code-meta text-code-meta font-semibold bg-diff-add-bg text-diff-add-text border border-diff-add-border">
+              +48 줄
+            </span>
+<span class="px-2 py-1 rounded font-code-meta text-code-meta font-semibold bg-diff-delete-bg text-diff-delete-text border border-diff-delete-border">
+              -12 줄
+            </span>
+</div>
+</div>
+<!-- Action Bar: Primary Git/SVN Stash Manipulations -->
+<div class="pt-space-sm border-t border-border-default/80 flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-1.5 flex-wrap">
+<!-- Pop -->
+<button class="h-7 px-3 rounded bg-[#1f883d] hover:bg-[#1a7f37] text-on-primary font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">unarchive</span>
+<span>스태시 적용 (Pop)</span>
+</button>
+<!-- Apply -->
+<button class="h-7 px-2.5 rounded bg-canvas-default hover:bg-canvas-inset border border-border-default text-fg-default font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+<span>스태시 적용만 (Apply)</span>
+</button>
+<!-- Branch out -->
+<button class="h-7 px-2.5 rounded bg-canvas-default hover:bg-canvas-inset border border-border-default text-fg-default font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-fg-muted">call_split</span>
+<span>브랜치로 추출 (Branch)</span>
+</button>
+<!-- Export patch -->
+<button class="h-7 px-2.5 rounded bg-canvas-default hover:bg-canvas-inset border border-border-default text-fg-default font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-fg-muted">download</span>
+<span>패치로 내보내기</span>
+</button>
+</div>
+<!-- Drop / Destructive -->
+<div>
+<button class="h-7 px-2.5 rounded bg-canvas-default hover:bg-diff-delete-bg border border-border-default hover:border-diff-delete-border text-diff-delete-text font-label-sm text-label-sm flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">delete</span>
+<span>스태시 삭제 (Drop)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- File Change Navigator Pill Ribbon -->
+<div class="px-space-md py-space-sm bg-canvas-subtle border-b border-border-default flex flex-col md:flex-row md:items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 overflow-x-auto text-body-compact font-body-compact">
+<span class="font-section-title text-section-title text-fg-muted uppercase mr-1">변경 파일:</span>
+<button class="flex items-center gap-1.5 px-2 py-1 rounded bg-canvas-default border border-primary-container text-fg-default font-code-compact text-code-compact shadow-xs font-medium" type="button">
+<span class="font-bold text-diff-modify-text">M</span>
+<span>internal/auth/sasl_broker.go</span>
+<span class="ml-1 text-[10px] text-diff-add-text font-semibold">+32</span>
+<span class="text-[10px] text-diff-delete-text font-semibold">-4</span>
+</button>
+<button class="flex items-center gap-1.5 px-2 py-1 rounded bg-canvas-subtle hover:bg-canvas-inset border border-border-default text-fg-muted hover:text-fg-default font-code-compact text-code-compact transition-colors" type="button">
+<span class="font-bold text-diff-modify-text">M</span>
+<span>pkg/bridge/subversion.go</span>
+<span class="ml-1 text-[10px] text-diff-add-text font-semibold">+16</span>
+<span class="text-[10px] text-diff-delete-text font-semibold">-8</span>
+</button>
+<button class="flex items-center gap-1.5 px-2 py-1 rounded bg-canvas-subtle hover:bg-canvas-inset border border-border-default text-fg-muted hover:text-fg-default font-code-compact text-code-compact transition-colors" type="button">
+<span class="font-bold text-diff-modify-text">M</span>
+<span>config/bridge.json</span>
+<span class="ml-1 text-[10px] text-fg-subtle">(수정됨)</span>
+</button>
+</div>
+<div class="flex items-center gap-2 self-end md:self-auto shrink-0">
+<div class="flex items-center border border-border-default rounded bg-canvas-default text-code-compact font-code-compact">
+<button class="px-2 py-0.5 bg-canvas-inset font-semibold text-fg-default" title="통합 뷰" type="button">Unified</button>
+<button class="px-2 py-0.5 text-fg-muted hover:text-fg-default" title="양측 분할 뷰" type="button">Split</button>
+</div>
+<button class="p-1 rounded text-fg-muted hover:text-fg-default hover:bg-canvas-inset border border-border-default" title="공백 무시" type="button">
+<span class="material-symbols-outlined text-[15px]">space_bar</span>
+</button>
+</div>
+</div>
+<!-- Main Diff Canvas Area -->
+<div class="flex-1 overflow-y-auto p-space-md flex flex-col gap-space-lg bg-surface">
+<!-- Diff Container 1: internal/auth/sasl_broker.go -->
+<div class="border border-border-default rounded-md bg-canvas-default shadow-xs overflow-hidden">
+<!-- Diff File Header -->
+<div class="px-space-md py-2 bg-canvas-subtle border-b border-border-default flex items-center justify-between">
+<div class="flex items-center gap-2 font-code-meta text-code-meta">
+<span class="material-symbols-outlined text-[16px] text-fg-muted">description</span>
+<span class="font-semibold text-fg-default">internal/auth/sasl_broker.go</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] bg-diff-modify-bg text-diff-modify-text border border-diff-modify-border font-mono font-medium">MODIFIED</span>
+</div>
+<div class="flex items-center gap-space-md text-[11px] font-code-meta">
+<span class="text-diff-add-text font-medium">+32 줄 추가</span>
+<span class="text-diff-delete-text font-medium">-4 줄 삭제</span>
+<button class="text-primary hover:underline" type="button">경로 복사</button>
+</div>
+</div>
+<!-- Code Diff Table (Primer Style) -->
+<div class="w-full overflow-x-auto text-[12px] font-code-body leading-5">
+<table class="w-full border-collapse">
+<colgroup>
+<col class="w-11"/>
+<col class="w-11"/>
+<col class="w-6"/>
+<col class="w-full"/>
+</colgroup>
+<tbody>
+<!-- Chunk Header -->
+<tr class="bg-git-accent-subtle/40 text-fg-muted border-b border-border-default/50 font-code-meta text-[11px]">
+<td class="text-center py-1 select-none font-mono text-fg-subtle">...</td>
+<td class="text-center py-1 select-none font-mono text-fg-subtle">...</td>
+<td class="text-center py-1 select-none"></td>
+<td class="px-3 py-1 font-mono text-primary font-medium">@@ -42,12 +42,20 @@ func (b *SASLBroker) AuthenticateClient(ctx context.Context, cred *Credentials) error {</td>
+</tr>
+<!-- Context line 42 -->
+<tr class="hover:bg-canvas-subtle/70">
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-canvas-subtle/50 border-r border-border-default">42</td>
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-canvas-subtle/50 border-r border-border-default">42</td>
+<td class="text-center select-none text-fg-subtle"></td>
+<td class="pl-3 pr-2 whitespace-pre font-mono text-fg-default">	b.mu.RLock()</td>
+</tr>
+<!-- Context line 43 -->
+<tr class="hover:bg-canvas-subtle/70">
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-canvas-subtle/50 border-r border-border-default">43</td>
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-canvas-subtle/50 border-r border-border-default">43</td>
+<td class="text-center select-none text-fg-subtle"></td>
+<td class="pl-3 pr-2 whitespace-pre font-mono text-fg-default">	defer b.mu.RUnlock()</td>
+</tr>
+<!-- Deletion line 44 -->
+<tr class="bg-diff-delete-bg border-y border-diff-delete-border/40">
+<td class="text-right pr-2 text-diff-delete-text select-none font-mono bg-diff-delete-bg border-r border-diff-delete-border/60">44</td>
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-diff-delete-bg border-r border-diff-delete-border/60"></td>
+<td class="text-center select-none text-diff-delete-text font-bold">-</td>
+<td class="pl-3 pr-2 whitespace-pre font-mono text-fg-default">	if cred == nil || cred.Mechanism == "" {</td>
+</tr>
+<!-- Deletion line 45 -->
+<tr class="bg-diff-delete-bg border-b border-diff-delete-border/40">
+<td class="text-right pr-2 text-diff-delete-text select-none font-mono bg-diff-delete-bg border-r border-diff-delete-border/60">45</td>
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-diff-delete-bg border-r border-diff-delete-border/60"></td>
+<td class="text-center select-none text-diff-delete-text font-bold">-</td>
+<td class="pl-3 pr-2 whitespace-pre font-mono text-fg-default">		return errors.New("invalid sasl credential: empty mechanism")</td>
+</tr>
+<!-- Addition line 44 -->
+<tr class="bg-diff-add-bg border-b border-diff-add-border/40">
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60"></td>
+<td class="text-right pr-2 text-diff-add-text select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60">44</td>
+<td class="text-center select-none text-diff-add-text font-bold">+</td>
+<td class="pl-3 pr-2 whitespace-pre font-mono text-fg-default">	// SVN &amp; Git 상호 세션 인증을 위한 다중 메커니즘 검증 핸들러</td>
+</tr>
+<!-- Addition line 45 with intra-line emphasis -->
+<tr class="bg-diff-add-bg border-b border-diff-add-border/40">
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60"></td>
+<td class="text-right pr-2 text-diff-add-text select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60">45</td>
+<td class="text-center select-none text-diff-add-text font-bold">+</td>
+<td class="pl-3 pr-2 whitespace-pre font-mono text-fg-default">	if cred == nil || !<span class="bg-diff-add-border px-1 rounded-xs font-semibold">b.isSupportedMech(cred.Mechanism)</span> {</td>
+</tr>
+<!-- Addition line 46 -->
+<tr class="bg-diff-add-bg border-b border-diff-add-border/40">
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60"></td>
+<td class="text-right pr-2 text-diff-add-text select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60">46</td>
+<td class="text-center select-none text-diff-add-text font-bold">+</td>
+<td class="pl-3 pr-2 whitespace-pre font-mono text-fg-default">		log.Warnf("[SASL] unsupported or null mechanism: %v", cred)</td>
+</tr>
+<!-- Addition line 47 -->
+<tr class="bg-diff-add-bg border-b border-diff-add-border/40">
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60"></td>
+<td class="text-right pr-2 text-diff-add-text select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60">47</td>
+<td class="text-center select-none text-diff-add-text font-bold">+</td>
+<td class="pl-3 pr-2 whitespace-pre font-mono text-fg-default">		return fmt.Errorf("sasl: %w (%s)", ErrInvalidAuthMechanism, cred.Mechanism)</td>
+</tr>
+<!-- Addition line 48 -->
+<tr class="bg-diff-add-bg border-b border-diff-add-border/40">
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60"></td>
+<td class="text-right pr-2 text-diff-add-text select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60">48</td>
+<td class="text-center select-none text-diff-add-text font-bold">+</td>
+<td class="pl-3 pr-2 whitespace-pre font-mono text-fg-default">	}</td>
+</tr>
+<!-- Addition line 49 -->
+<tr class="bg-diff-add-bg border-b border-diff-add-border/40">
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60"></td>
+<td class="text-right pr-2 text-diff-add-text select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60">49</td>
+<td class="text-center select-none text-diff-add-text font-bold">+</td>
+<td class="pl-3 pr-2 whitespace-pre font-mono text-fg-default">	if err := b.negotiateSVNTunnel(ctx, cred); err != nil {</td>
+</tr>
+<!-- Addition line 50 -->
+<tr class="bg-diff-add-bg border-b border-diff-add-border/40">
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60"></td>
+<td class="text-right pr-2 text-diff-add-text select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60">50</td>
+<td class="text-center select-none text-diff-add-text font-bold">+</td>
+<td class="pl-3 pr-2 whitespace-pre font-mono text-fg-default">		return fmt.Errorf("sasl: svn tunnel handshake failed: %w", err)</td>
+</tr>
+<!-- Context line 51 -->
+<tr class="hover:bg-canvas-subtle/70">
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-canvas-subtle/50 border-r border-border-default">46</td>
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-canvas-subtle/50 border-r border-border-default">51</td>
+<td class="text-center select-none text-fg-subtle"></td>
+<td class="pl-3 pr-2 whitespace-pre font-mono text-fg-default">	}</td>
+</tr>
+<!-- Context line 52 -->
+<tr class="hover:bg-canvas-subtle/70">
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-canvas-subtle/50 border-r border-border-default">47</td>
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-canvas-subtle/50 border-r border-border-default">52</td>
+<td class="text-center select-none text-fg-subtle"></td>
+<td class="pl-3 pr-2 whitespace-pre font-mono text-fg-default">	return b.sessionStore.RegisterActiveSession(cred.Username, time.Now())</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Diff Container 2: pkg/bridge/subversion.go (Compact Summary View) -->
+<div class="border border-border-default rounded-md bg-canvas-default shadow-xs overflow-hidden">
+<div class="px-space-md py-2 bg-canvas-subtle border-b border-border-default flex items-center justify-between">
+<div class="flex items-center gap-2 font-code-meta text-code-meta">
+<span class="material-symbols-outlined text-[16px] text-fg-muted">account_tree</span>
+<span class="font-semibold text-fg-default">pkg/bridge/subversion.go</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] bg-diff-modify-bg text-diff-modify-text border border-diff-modify-border font-mono font-medium">MODIFIED</span>
+</div>
+<div class="flex items-center gap-space-md text-[11px] font-code-meta">
+<span class="text-diff-add-text font-medium">+16 줄</span>
+<span class="text-diff-delete-text font-medium">-8 줄</span>
+<button class="text-fg-muted hover:text-fg-default" title="접기/펼치기" type="button">
+<span class="material-symbols-outlined text-[16px]">unfold_less</span>
+</button>
+</div>
+</div>
+<div class="w-full overflow-x-auto text-[12px] font-code-body leading-5">
+<table class="w-full border-collapse">
+<colgroup>
+<col class="w-11"/>
+<col class="w-11"/>
+<col class="w-6"/>
+<col class="w-full"/>
+</colgroup>
+<tbody>
+<tr class="bg-git-accent-subtle/40 text-fg-muted font-code-meta text-[11px]">
+<td class="text-center py-1 select-none font-mono text-fg-subtle">...</td>
+<td class="text-center py-1 select-none font-mono text-fg-subtle">...</td>
+<td class="text-center py-1 select-none"></td>
+<td class="px-3 py-1 font-mono text-primary font-medium">@@ -118,6 +118,10 @@ func SyncSubversionLockState(repoPath string) (*SVNLockRegistry, error) {</td>
+</tr>
+<tr class="bg-diff-delete-bg border-y border-diff-delete-border/40">
+<td class="text-right pr-2 text-diff-delete-text select-none font-mono bg-diff-delete-bg border-r border-diff-delete-border/60">118</td>
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-diff-delete-bg border-r border-diff-delete-border/60"></td>
+<td class="text-center select-none text-diff-delete-text font-bold">-</td>
+<td class="pl-3 pr-2 whitespace-pre font-mono text-fg-default">	cmd := exec.Command("svn", "status", "-u", repoPath)</td>
+</tr>
+<tr class="bg-diff-add-bg border-b border-diff-add-border/40">
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60"></td>
+<td class="text-right pr-2 text-diff-add-text select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60">118</td>
+<td class="text-center select-none text-diff-add-text font-bold">+</td>
+<td class="pl-3 pr-2 whitespace-pre font-mono text-fg-default">	// svn lock 토큰 충돌 검사를 위한 --xml 인자 및 타임아웃 세이프티 추가</td>
+</tr>
+<tr class="bg-diff-add-bg border-b border-diff-add-border/40">
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60"></td>
+<td class="text-right pr-2 text-diff-add-text select-none font-mono bg-diff-add-bg border-r border-diff-add-border/60">119</td>
+<td class="text-center select-none text-diff-add-text font-bold">+</td>
+<td class="pl-3 pr-2 whitespace-pre font-mono text-fg-default">	cmd := exec.CommandContext(ctx, "svn", "status", "-u", "--xml", repoPath)</td>
+</tr>
+<tr class="hover:bg-canvas-subtle/70">
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-canvas-subtle/50 border-r border-border-default">119</td>
+<td class="text-right pr-2 text-fg-subtle select-none font-mono bg-canvas-subtle/50 border-r border-border-default">120</td>
+<td class="text-center select-none text-fg-subtle"></td>
+<td class="pl-3 pr-2 whitespace-pre font-mono text-fg-default">	output, err := cmd.Output()</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Diff Container 3: config/bridge.json -->
+<div class="border border-border-default rounded-md bg-canvas-default shadow-xs overflow-hidden">
+<div class="px-space-md py-2 bg-canvas-subtle border-b border-border-default flex items-center justify-between">
+<div class="flex items-center gap-2 font-code-meta text-code-meta">
+<span class="material-symbols-outlined text-[16px] text-fg-muted">settings</span>
+<span class="font-semibold text-fg-default">config/bridge.json</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] bg-diff-modify-bg text-diff-modify-text border border-diff-modify-border font-mono font-medium">MODIFIED</span>
+</div>
+<span class="text-[11px] font-code-meta text-fg-muted">+2 -1 줄</span>
+</div>
+<div class="p-3 font-code-body text-[12px] bg-canvas-subtle/30 text-fg-muted">
+<span class="font-mono text-fg-default">"auth_retry_timeout_ms": 3500</span> → <span class="font-mono text-diff-add-text font-semibold">"auth_retry_timeout_ms": 5000</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Modal Dialog: Create New Stash (Hidden by default) -->
+<div class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 hidden" id="stash-modal">
+<div class="bg-canvas-default border border-border-default rounded-lg shadow-xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-100">
+<div class="px-space-lg py-space-md bg-canvas-subtle border-b border-border-default flex items-center justify-between">
+<div class="flex items-center gap-2 font-headline-md text-headline-md text-fg-default">
+<span class="material-symbols-outlined text-primary text-[20px]">archive</span>
+<span>새 Git 스태시 저장 (git stash push)</span>
+</div>
+<button class="text-fg-muted hover:text-fg-default" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md text-body-default">
+<div>
+<label class="block font-label-sm text-label-sm text-fg-default mb-1 font-semibold">스태시 메시지 (선택 사항)</label>
+<input class="w-full h-8 px-2.5 bg-canvas-default border border-border-default rounded text-body-default font-body-default text-fg-default placeholder:text-fg-subtle focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="stash-msg-input" placeholder="예: [WIP] 리팩토링 중단 커밋 전 임시 저장" type="text"/>
+<p class="mt-1 text-[11px] text-fg-muted">지정하지 않을 경우 최근 커밋 헤더 메시지가 자동으로 첨부됩니다.</p>
+</div>
+<div class="flex flex-col gap-2 pt-1 border-t border-border-default">
+<label class="flex items-center gap-2 text-body-compact text-fg-default cursor-pointer">
+<input checked="" class="w-3.5 h-3.5 rounded border-border-default text-primary focus:ring-0" type="checkbox"/>
+<span>스테이징되지 않은(Unstaged) 작업 트리 변경 사항 포함</span>
+</label>
+<label class="flex items-center gap-2 text-body-compact text-fg-default cursor-pointer">
+<input class="w-3.5 h-3.5 rounded border-border-default text-primary focus:ring-0" type="checkbox"/>
+<span>추적되지 않는 파일 포함 (--include-untracked)</span>
+</label>
+<label class="flex items-center gap-2 text-body-compact text-fg-default cursor-pointer">
+<input class="w-3.5 h-3.5 rounded border-border-default text-primary focus:ring-0" type="checkbox"/>
+<span>인덱스 상태 유지 (--keep-index)</span>
+</label>
+</div>
+</div>
+<div class="px-space-lg py-space-md bg-canvas-subtle border-t border-border-default flex items-center justify-end gap-space-sm">
+<button class="h-8 px-3 rounded bg-canvas-default hover:bg-canvas-inset border border-border-default text-fg-default font-label-sm text-label-sm" type="button">
+          취소
+        </button>
+<button class="h-8 px-3.5 rounded bg-[#1f883d] hover:bg-[#1a7f37] text-on-primary font-label-sm text-label-sm shadow-sm" type="button">
+          스태시 생성
+        </button>
+</div>
+</div>
+</div>
+</div>
+</main>

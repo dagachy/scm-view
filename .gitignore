@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+.swarm/
+.claude-flow/
+.claude/
+HANDOFF.md
+dist/
+build/

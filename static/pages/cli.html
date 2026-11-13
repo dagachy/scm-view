@@ -1,0 +1,345 @@
+<main class="relative pt-12 bg-canvas-default min-h-screen w-full"><div class="flex flex-col w-full">
+<!-- Top Workspace Context & Status Ribbon -->
+<div class="bg-canvas-subtle px-space-xl py-space-sm shadow-sm flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="flex items-center gap-1.5 font-body-compact text-body-compact text-fg-muted">
+<span class="material-symbols-outlined text-[15px] text-fg-subtle">lan</span>
+<span class="font-medium text-fg-default">통합 콘솔</span>
+<span class="text-fg-subtle">/</span>
+<span class="font-code-compact text-code-compact px-1.5 py-0.5 rounded bg-canvas-inset text-fg-default">CLI 인터랙티브 &amp; 명령 팔레트</span>
+</div>
+<div class="h-3 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-2 px-2 py-0.5 rounded bg-diff-add-bg text-diff-add-text font-code-meta text-code-meta font-medium">
+<span class="w-2 h-2 rounded-full bg-diff-add-text animate-pulse"></span>
+<span>SCM Daemon v3.8.1-rc (정상)</span>
+</div>
+<div class="hidden xl:flex items-center gap-1.5 text-fg-muted font-code-compact text-code-compact">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+<span>지연율: 12ms</span>
+<span class="text-fg-subtle">•</span>
+<span>소켓: /run/user/scm-daemon.sock</span>
+</div>
+</div>
+<!-- Quick Tool Action Shortcuts -->
+<div class="flex items-center gap-space-xs font-code-compact text-code-compact">
+<span class="text-fg-subtle px-2">단축키:</span>
+<kbd class="px-1.5 py-0.5 bg-canvas-default shadow-sm rounded text-fg-default font-code-compact">Ctrl+`</kbd>
+<span class="text-fg-muted text-[11px]">터미널 포커스</span>
+<kbd class="ml-2 px-1.5 py-0.5 bg-canvas-default shadow-sm rounded text-fg-default font-code-compact">Ctrl+P</kbd>
+<span class="text-fg-muted text-[11px]">명령 검색</span>
+</div>
+</div>
+<!-- Main Body Content Area -->
+<div class="p-space-lg flex flex-col gap-space-md max-w-full">
+<!-- Floating / Top Docked Command Palette Card -->
+<div class="bg-canvas-default rounded-xl shadow-md p-space-md flex flex-col gap-space-sm relative overflow-hidden">
+<!-- Glow Accent -->
+<div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary-container via-svn-accent to-diff-add-text"></div>
+<!-- Palette Header & Input Line -->
+<div class="flex items-center justify-between gap-space-md pt-1">
+<div class="flex items-center gap-2 text-fg-muted font-section-title text-section-title uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px] text-primary-container">terminal</span>
+<span>SCM 하이브리드 명령 팔레트</span>
+<span class="px-1.5 py-0.2 rounded font-code-meta text-code-meta bg-secondary-fixed text-on-secondary-fixed">전역 디스패처</span>
+</div>
+<div class="flex items-center gap-2 font-code-compact text-code-compact text-fg-subtle">
+<span class="material-symbols-outlined text-[14px]">keyboard</span>
+<span>(Ctrl+P / ⌘K)</span>
+</div>
+</div>
+<!-- Command Input Field -->
+<div class="relative flex items-center bg-canvas-subtle rounded-lg px-space-md py-1.5 shadow-sm focus-within:bg-canvas-default focus-within:shadow-md transition-all">
+<span class="font-code-meta text-code-meta font-bold text-primary-container mr-2">&gt;</span>
+<input class="w-full bg-transparent font-code-body text-code-body text-fg-default placeholder-fg-subtle focus:outline-none" id="cmd-palette-input" placeholder="실행할 Git/SVN/SCM Bridge 명령어를 입력하세요..." type="text" value="git svn dcommit --dry-run"/>
+<div class="flex items-center gap-1.5">
+<button class="px-2 py-1 rounded bg-primary-container hover:bg-primary text-on-primary font-label-sm text-label-sm font-medium shadow-sm transition-colors flex items-center gap-1">
+<span>실행</span>
+<kbd class="px-1 py-0.2 rounded bg-on-primary/20 text-[10px] font-code-compact">↵</kbd>
+</button>
+</div>
+</div>
+<!-- Recommended Action Chips -->
+<div class="flex items-center gap-1.5 flex-wrap pt-0.5">
+<span class="text-fg-subtle font-section-title text-section-title mr-1 uppercase">추천 작업:</span>
+<button class="flex items-center gap-1 px-2 py-1 rounded-full bg-canvas-subtle hover:bg-canvas-inset text-fg-default font-code-compact text-code-compact transition-colors shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>git svn rebase</span>
+</button>
+<button class="flex items-center gap-1 px-2 py-1 rounded-full bg-svn-accent-subtle hover:bg-secondary-fixed text-svn-accent font-code-compact text-code-compact transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[12px]">lock</span>
+<span>svn lock trunk/assets/balance.xlsx --force</span>
+</button>
+<button class="flex items-center gap-1 px-2 py-1 rounded-full bg-diff-add-bg hover:bg-tertiary-fixed text-diff-add-text font-code-compact text-code-compact transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[12px]">sync_alt</span>
+<span>scm bridge sync --full</span>
+</button>
+<button class="flex items-center gap-1 px-2 py-1 rounded-full bg-canvas-subtle hover:bg-canvas-inset text-fg-default font-code-compact text-code-compact transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[12px]">inventory_2</span>
+<span>git stash pop</span>
+</button>
+<button class="flex items-center gap-1 px-2 py-1 rounded-full bg-diff-modify-bg hover:bg-diff-modify-border/30 text-diff-modify-text font-code-compact text-code-compact transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[12px]">cloud_sync</span>
+<span>svn status -u (원격 변경 검사)</span>
+</button>
+</div>
+</div>
+<!-- Developer Light Interactive CLI Terminal Component -->
+<div class="bg-canvas-default rounded-xl shadow-md flex flex-col overflow-hidden">
+<!-- Terminal Control Header / Session Toolbar -->
+<div class="bg-canvas-subtle px-space-md py-1.5 flex flex-wrap items-center justify-between gap-space-sm select-none">
+<!-- Session Tabs -->
+<div class="flex items-center gap-1">
+<div class="flex items-center gap-1 mr-3">
+<span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+</div>
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded-t-md bg-canvas-default text-primary-container font-headline-sm text-headline-sm font-semibold shadow-sm">
+<span class="material-symbols-outlined text-[15px] text-primary-container">hub</span>
+<span>scm-bridge-daemon</span>
+<span class="w-1.5 h-1.5 rounded-full bg-diff-add-text ml-1"></span>
+</button>
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded-t-md text-fg-muted hover:text-fg-default hover:bg-canvas-inset font-headline-sm text-headline-sm transition-colors">
+<span class="material-symbols-outlined text-[15px] text-fg-subtle">terminal</span>
+<span>git-bash</span>
+</button>
+<button class="flex items-center gap-1.5 px-2.5 py-1 rounded-t-md text-fg-muted hover:text-fg-default hover:bg-canvas-inset font-headline-sm text-headline-sm transition-colors">
+<span class="material-symbols-outlined text-[15px] text-svn-accent">database</span>
+<span>svn-cli-session</span>
+</button>
+<button class="p-1 text-fg-subtle hover:text-fg-default hover:bg-canvas-inset rounded ml-0.5" title="새 탭 추가">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<!-- Terminal Actions -->
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm">
+<!-- Auto-scroll indicator toggle -->
+<button class="flex items-center gap-1 px-2 py-0.5 rounded bg-canvas-inset text-fg-default hover:bg-secondary-fixed transition-colors" id="autoscroll-btn">
+<span class="w-1.5 h-1.5 rounded-full bg-diff-add-text"></span>
+<span>자동 스크롤: 켜짐</span>
+</button>
+<button class="flex items-center gap-1 px-2 py-0.5 rounded bg-canvas-default hover:bg-canvas-inset text-fg-muted hover:text-fg-default shadow-sm transition-colors" title="버퍼 복사">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+<span>복사</span>
+</button>
+<button class="flex items-center gap-1 px-2 py-0.5 rounded bg-canvas-default hover:bg-canvas-inset text-fg-muted hover:text-fg-default shadow-sm transition-colors" title="화면 비우기">
+<span class="material-symbols-outlined text-[14px]">delete_sweep</span>
+<span>비우기</span>
+</button>
+<div class="h-3 w-px bg-outline-variant"></div>
+<button class="p-1 text-fg-muted hover:text-fg-default rounded hover:bg-canvas-inset" title="전체 화면 확대">
+<span class="material-symbols-outlined text-[15px]">fullscreen</span>
+</button>
+</div>
+</div>
+<!-- Terminal Output Canvas -->
+<div class="bg-surface font-code-body text-code-body text-fg-default p-space-md overflow-y-auto max-h-[580px] leading-relaxed selection:bg-primary-container selection:text-on-primary" id="terminal-body">
+<!-- Welcome Banner in Terminal -->
+<div class="mb-4 text-fg-muted">
+<div class="flex items-center gap-2 text-primary-container font-semibold">
+<span>[SCM View Hybrid Daemon Engine v3.8.1-rc]</span>
+<span class="text-fg-subtle">|</span>
+<span class="font-normal text-fg-default">Repository Bridge Active</span>
+</div>
+<div class="text-[11px] text-fg-subtle mt-0.5 font-code-compact">
+            로컬 Git 저장소: /works/project/service-core (main) &lt;--&gt; SVN 서버: svn://svn.internal.net/repos/core/trunk (r10482)
+          </div>
+</div>
+<!-- Command 1: scm bridge status --verbose -->
+<div class="mb-4 group">
+<div class="flex items-baseline flex-wrap gap-x-1.5 text-fg-muted">
+<span class="text-tertiary font-semibold">service-core</span>
+<span class="text-fg-subtle">[</span>
+<span class="text-primary-container font-medium">git:feature/svn-sync</span>
+<span class="text-fg-subtle">|</span>
+<span class="text-svn-accent font-medium">svn:^/trunk@r10482</span>
+<span class="text-fg-subtle">]</span>
+<span class="text-fg-default font-bold">$</span>
+<span class="text-fg-default font-semibold ml-1">scm bridge status --verbose</span>
+<span class="ml-auto text-fg-subtle text-[10px]">14:31:02</span>
+</div>
+<div class="mt-1 pl-3 bg-canvas-default/60 rounded py-1.5 flex flex-col gap-0.5 text-fg-default">
+<div class="flex items-center gap-2">
+<span class="text-diff-add-text font-bold">●</span>
+<span class="font-medium">SCM Local Proxy Daemon:</span>
+<span class="text-diff-add-text font-semibold">ACTIVE</span>
+<span class="text-fg-subtle text-[11px]">(PID 49204, Memory: 38.4MB)</span>
+</div>
+<div class="text-fg-muted text-[11px] pl-4">
+              ├─ 양방향 소켓 통신 지연율: <span class="text-fg-default font-semibold">0.18s</span> (SVN HTTP keep-alive)
+            </div>
+<div class="text-fg-muted text-[11px] pl-4">
+              ├─ 잠금 동기화 상태: <span class="text-svn-accent font-semibold">2개 파일 잠김 (L2 유지 중)</span>
+</div>
+<div class="text-fg-muted text-[11px] pl-4">
+              └─ 직전 동기화 리비전: <span class="font-code-meta text-primary-container">r10482</span> == git:<span class="font-code-meta text-primary-container">9a7c3b2</span> (0 conflicts pending)
+            </div>
+</div>
+</div>
+<!-- Command 2: git log --graph --oneline -n 3 -->
+<div class="mb-4 group">
+<div class="flex items-baseline flex-wrap gap-x-1.5 text-fg-muted">
+<span class="text-tertiary font-semibold">service-core</span>
+<span class="text-fg-subtle">[</span>
+<span class="text-primary-container font-medium">git:feature/svn-sync</span>
+<span class="text-fg-subtle">|</span>
+<span class="text-svn-accent font-medium">svn:^/trunk@r10482</span>
+<span class="text-fg-subtle">]</span>
+<span class="text-fg-default font-bold">$</span>
+<span class="text-fg-default font-semibold ml-1">git log --graph --oneline -n 3</span>
+<span class="ml-auto text-fg-subtle text-[10px]">14:31:45</span>
+</div>
+<div class="mt-1 pl-3 bg-canvas-default/60 rounded py-1.5 font-code-compact text-code-compact flex flex-col gap-1 text-fg-default">
+<div class="flex items-center gap-2">
+<span class="text-diff-delete-text font-bold">*</span>
+<span class="text-diff-modify-text font-semibold">f42e18d</span>
+<span class="px-1 py-0.2 rounded bg-git-accent-subtle text-primary-container text-[10px] font-medium">HEAD -&gt; feature/svn-sync</span>
+<span class="text-fg-default">fix(router): 하이브리드 세션 토큰 SVN 브릿지 유효성 검사 추가</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-primary-container font-bold">*</span>
+<span class="text-diff-modify-text font-semibold">9a7c3b2</span>
+<span class="px-1 py-0.2 rounded bg-svn-accent-subtle text-svn-accent text-[10px] font-medium">git-svn (r10482)</span>
+<span class="text-fg-default">chore(core): DB 커넥션 풀 기본 타임아웃 30초로 조정</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-diff-add-text font-bold">*</span>
+<span class="text-diff-modify-text font-semibold">b10c921</span>
+<span class="px-1 py-0.2 rounded bg-canvas-inset text-fg-muted text-[10px] font-medium">r10481</span>
+<span class="text-fg-default">feat(auth): 단일 사인온 SSO 콜백 핸들러 등록</span>
+</div>
+</div>
+</div>
+<!-- Command 3: svn info ^/trunk/binary_assets -->
+<div class="mb-4 group">
+<div class="flex items-baseline flex-wrap gap-x-1.5 text-fg-muted">
+<span class="text-tertiary font-semibold">service-core</span>
+<span class="text-fg-subtle">[</span>
+<span class="text-primary-container font-medium">git:feature/svn-sync</span>
+<span class="text-fg-subtle">|</span>
+<span class="text-svn-accent font-medium">svn:^/trunk@r10482</span>
+<span class="text-fg-subtle">]</span>
+<span class="text-fg-default font-bold">$</span>
+<span class="text-fg-default font-semibold ml-1">svn info ^/trunk/binary_assets</span>
+<span class="ml-auto text-fg-subtle text-[10px]">14:32:00</span>
+</div>
+<div class="mt-1 pl-3 bg-canvas-default/60 rounded py-1.5 font-code-compact text-code-compact grid grid-cols-1 md:grid-cols-2 gap-y-0.5 gap-x-4 text-fg-default">
+<div><span class="text-fg-muted">Path:</span> <span class="font-medium text-fg-default">binary_assets</span></div>
+<div><span class="text-fg-muted">Repository Root:</span> <span class="text-primary-container">svn://svn.internal.net/repos/core</span></div>
+<div><span class="text-fg-muted">Repository UUID:</span> <span class="text-fg-muted">e91b5821-4830-41fa-8a19-8d195c2b0412</span></div>
+<div><span class="text-fg-muted">Revision:</span> <span class="text-svn-accent font-semibold">10482</span></div>
+<div><span class="text-fg-muted">Node Kind:</span> <span class="text-fg-default">directory</span></div>
+<div><span class="text-fg-muted">Last Changed Author:</span> <span class="text-fg-default font-medium">minho.kim</span></div>
+<div><span class="text-fg-muted">Last Changed Rev:</span> <span class="text-svn-accent font-semibold">10478</span></div>
+<div><span class="text-fg-muted">Last Changed Date:</span> <span class="text-fg-muted">2025-05-18 11:24:19 +0900 (일)</span></div>
+</div>
+</div>
+<!-- Command 4: git svn dcommit --dry-run (Simulated dual atomic push) -->
+<div class="mb-2 group">
+<div class="flex items-baseline flex-wrap gap-x-1.5 text-fg-muted">
+<span class="text-tertiary font-semibold">service-core</span>
+<span class="text-fg-subtle">[</span>
+<span class="text-primary-container font-medium">git:feature/svn-sync</span>
+<span class="text-fg-subtle">|</span>
+<span class="text-svn-accent font-medium">svn:^/trunk@r10482</span>
+<span class="text-fg-subtle">]</span>
+<span class="text-fg-default font-bold">$</span>
+<span class="text-fg-default font-semibold ml-1">git svn dcommit --dry-run</span>
+<span class="ml-auto text-fg-subtle text-[10px]">14:32:05</span>
+</div>
+<div class="mt-1 pl-3 bg-canvas-default/60 rounded py-1.5 font-code-compact text-code-compact flex flex-col gap-1">
+<div class="text-diff-modify-text font-medium flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">info</span>
+<span>[DRY-RUN] 실제 SVN 커밋을 수행하지 않고 전송 시뮬레이션을 실행합니다.</span>
+</div>
+<div class="text-fg-muted pl-4">
+              1개 로컬 Git 커밋이 원격 SVN trunk로 전달될 예정입니다:
+            </div>
+<div class="pl-4 flex items-center gap-2">
+<span class="text-primary-container font-semibold">&gt;&gt;</span>
+<span class="text-primary font-medium">diff-tree f42e18d~1 f42e18d</span>
+<span class="text-diff-add-text">(+4 lines, -1 line)</span>
+</div>
+<div class="pl-4 text-fg-muted">
+              동기화 대상: <span class="text-svn-accent font-mono">svn://svn.internal.net/repos/core/trunk</span>
+</div>
+<div class="mt-1 pl-4 flex items-center gap-2 text-diff-add-text font-semibold">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+<span>검증 완료: 충돌 없음 (Conflict Clean), 잠금 파일 영향 없음. dcommit 가능 상태.</span>
+</div>
+</div>
+</div>
+<!-- Dynamic Output Container for user executions -->
+<div id="dynamic-terminal-log"></div>
+</div>
+<!-- Bottom Interactive Command Input Area with Autocomplete Popover -->
+<div class="bg-canvas-subtle p-space-md flex flex-col gap-2 relative">
+<!-- Autocomplete Suggestions Popover (Floating above input) -->
+<div class="hidden absolute bottom-full left-4 right-4 mb-2 bg-canvas-default rounded-lg shadow-xl p-2 z-20 flex flex-col gap-1 max-w-xl" id="autocomplete-popover">
+<div class="text-[10px] font-section-title uppercase text-fg-subtle px-2 py-0.5">자동 완성 제안 (Tab 또는 ↵ 선택)</div>
+<div class="suggestion-item flex items-center justify-between px-2 py-1 rounded bg-canvas-inset text-fg-default font-code-compact text-code-compact cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="text-primary-container font-semibold">git svn dcommit</span>
+<span class="text-fg-muted text-[11px]">- Git 커밋을 원격 SVN에 반영</span>
+</div>
+<kbd class="text-[10px] text-fg-subtle">Tab</kbd>
+</div>
+<div class="suggestion-item flex items-center justify-between px-2 py-1 rounded hover:bg-canvas-inset text-fg-muted hover:text-fg-default font-code-compact text-code-compact cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="text-primary-container font-semibold">git svn rebase</span>
+<span class="text-fg-muted text-[11px]">- SVN 최신 리비전을 Git 브랜치로 가져오기</span>
+</div>
+<span class="text-[10px] text-fg-subtle">선택</span>
+</div>
+<div class="suggestion-item flex items-center justify-between px-2 py-1 rounded hover:bg-canvas-inset text-fg-muted hover:text-fg-default font-code-compact text-code-compact cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="text-svn-accent font-semibold">svn lock &lt;path&gt;</span>
+<span class="text-fg-muted text-[11px]">- SVN 바이너리 리소스 배타적 락 획득</span>
+</div>
+<span class="text-[10px] text-fg-subtle">선택</span>
+</div>
+</div>
+<!-- Terminal Input Bar -->
+<div class="flex items-center gap-2 bg-canvas-default rounded-lg px-space-md py-1.5 shadow-sm focus-within:shadow-md transition-shadow">
+<!-- Shell Prompt Label -->
+<div class="flex items-center gap-1 font-code-compact text-code-compact select-none whitespace-nowrap">
+<span class="text-tertiary font-bold">service-core</span>
+<span class="text-fg-subtle">$</span>
+</div>
+<!-- Real Interactive Command Input -->
+<input autocomplete="off" class="w-full bg-transparent font-code-body text-code-body text-fg-default placeholder-fg-subtle focus:outline-none" id="cli-input-box" placeholder="명령어 입력 (예: git status, svn lock, scm bridge help)..." spellcheck="false" type="text"/>
+<!-- Controls at right side of input -->
+<div class="flex items-center gap-2 select-none">
+<div class="flex items-center gap-1 font-code-compact text-[10px] text-fg-subtle">
+<kbd class="px-1 py-0.5 rounded bg-canvas-inset">↑</kbd>
+<kbd class="px-1 py-0.5 rounded bg-canvas-inset">↓</kbd>
+<span>히스토리</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-diff-add-bg text-diff-add-text font-code-meta text-code-meta font-semibold">
+              READY
+            </span>
+</div>
+</div>
+<!-- Input Status & Shortcuts Legend Bar -->
+<div class="flex items-center justify-between font-label-sm text-label-sm text-fg-muted px-1">
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>Git v2.43.0</span>
+</span>
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-svn-accent"></span>
+<span>SVN v1.14.3</span>
+</span>
+<span class="text-fg-subtle">|</span>
+<span class="text-fg-subtle font-code-compact text-[11px]">터미널 버퍼: 1,024 라인</span>
+</div>
+<div class="flex items-center gap-2 text-fg-subtle">
+<span>'help' 입력 시 전체 브릿지 커맨드 확인</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>

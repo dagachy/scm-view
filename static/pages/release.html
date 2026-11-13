@@ -1,0 +1,522 @@
+<main class="relative pt-12 bg-canvas-default min-h-screen w-full"><div class="flex flex-col w-full">
+<!-- Active Navigation Script to sync shell sidebar -->
+
+<!-- Sub-Header / Breadcrumb Toolbar -->
+<div class="h-10 px-space-xl bg-canvas-subtle flex items-center justify-between border-b border-border-default shrink-0">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="flex items-center gap-1.5 font-body-compact text-body-compact text-fg-muted">
+<span class="hover:text-fg-default cursor-pointer">리포지토리</span>
+<span class="text-fg-subtle">/</span>
+<span class="hover:text-fg-default cursor-pointer font-medium text-fg-default">service-core</span>
+<span class="text-fg-subtle">/</span>
+<span class="text-fg-default font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary">rocket_launch</span>
+          릴리즈 &amp; 태그 관리
+        </span>
+</div>
+<div class="hidden md:flex items-center gap-1.5 ml-2 pl-2 border-l border-border-default">
+<span class="px-2 py-0.5 rounded font-code-compact text-code-compact bg-diff-add-bg text-diff-add-text font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-diff-add-text"></span>
+          Git ↔ SVN 양방향 태그 미러 가동 중
+        </span>
+</div>
+</div>
+<!-- Right mini-tools -->
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2 top-1.5 text-fg-subtle text-[15px]">search</span>
+<input class="h-7 pl-7 pr-3 bg-canvas-default text-fg-default font-body-compact text-body-compact rounded border border-border-default focus:border-primary-container focus:outline-none w-56 focus:w-64 transition-all" placeholder="태그, 릴리즈 버전 검색 (예: v2.4.*)..." type="text"/>
+</div>
+<button class="h-7 px-3 bg-primary-container hover:bg-primary text-on-primary font-headline-sm text-headline-sm rounded flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[15px]">add_circle</span>
+<span>새 릴리즈 드래프트 작성</span>
+</button>
+</div>
+</div>
+<!-- Workspace Container: Main Grid Layout with High Information Density -->
+<div class="p-space-xl flex flex-col xl:flex-row gap-space-xl max-w-[1680px] w-full mx-auto">
+<!-- LEFT & CENTER: Release Feed & Artifacts (Fluid main stream) -->
+<div class="flex-1 min-w-0 flex flex-col gap-space-xl">
+<!-- Top Metrics Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md bg-canvas-subtle p-space-md rounded-lg border border-border-default">
+<div class="flex items-center gap-space-md px-space-md py-space-xs bg-canvas-default rounded border border-border-muted shadow-sm">
+<div class="w-8 h-8 rounded bg-diff-add-bg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-diff-add-text text-[18px]">verified</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-section-title text-section-title text-fg-muted uppercase">최신 프로덕션 릴리즈</span>
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-headline-md text-headline-md font-semibold text-fg-default">v2.4.0</span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-code-meta text-code-meta bg-diff-add-bg text-diff-add-text border border-diff-add-border">Latest</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md px-space-md py-space-xs bg-canvas-default rounded border border-border-muted shadow-sm">
+<div class="w-8 h-8 rounded bg-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container text-[18px]">sell</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-section-title text-section-title text-fg-muted uppercase">등록된 태그 및 릴리즈</span>
+<div class="flex items-baseline gap-1.5">
+<span class="font-headline-md text-headline-md font-semibold text-fg-default">18개</span>
+<span class="font-code-compact text-code-compact text-fg-muted">(안정 14 · 프리릴리즈 4)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md px-space-md py-space-xs bg-canvas-default rounded border border-border-muted shadow-sm">
+<div class="w-8 h-8 rounded bg-svn-accent-subtle flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-svn-accent text-[18px]">sync_alt</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-section-title text-section-title text-fg-muted uppercase">SVN 태그 동기화율</span>
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-semibold text-svn-accent">100% 동기화됨</span>
+<span class="font-code-compact text-code-compact text-fg-subtle">tags/v2.4.0 (r10482)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Release Timeline Container -->
+<div class="flex flex-col gap-space-lg">
+<!-- CARD 1: PRIMARY EXPANDED RELEASE (v2.4.0 Latest) -->
+<article class="bg-canvas-default rounded-lg border border-border-default shadow-sm overflow-hidden transition-all">
+<!-- Card Header & Metadata Bar -->
+<header class="p-space-lg bg-canvas-subtle border-b border-border-default flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex flex-wrap items-center gap-2">
+<h2 class="font-headline-lg text-headline-lg font-bold text-fg-default flex items-center gap-2">
+<span>Engine Dual-VCS Bridge 최적화 및 바이너리 락 검사 강화</span>
+</h2>
+<span class="px-2 py-0.5 rounded-full font-code-compact text-code-compact bg-diff-add-bg text-diff-add-text border border-diff-add-border font-semibold">
+                  v2.4.0
+                </span>
+<span class="px-2 py-0.5 rounded-full font-code-compact text-code-compact bg-primary-fixed text-primary-container border border-primary-fixed-dim font-medium">
+                  Latest Release
+                </span>
+</div>
+<!-- VCS Metadata & Attribution -->
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-body-compact text-body-compact text-fg-muted pt-1">
+<div class="flex items-center gap-1.5">
+<div class="w-4 h-4 rounded-full bg-primary flex items-center justify-center text-on-primary text-[10px] font-bold">
+                    H
+                  </div>
+<span class="font-medium text-fg-default">hyunsik-dev</span>
+<span>릴리즈 발행함</span>
+</div>
+<span class="text-fg-subtle">·</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-fg-subtle">schedule</span>
+<span title="2025-05-14 14:15:22 KST">2시간 전 (2025-05-14)</span>
+</div>
+<span class="text-fg-subtle">·</span>
+<div class="flex items-center gap-1 font-code-compact text-code-compact">
+<span class="material-symbols-outlined text-[14px] text-primary">sell</span>
+<a class="text-primary-container hover:underline font-medium" href="#">v2.4.0</a>
+</div>
+<span class="text-fg-subtle">·</span>
+<div class="flex items-center gap-1 font-code-compact text-code-compact">
+<span class="material-symbols-outlined text-[14px] text-svn-accent">folder_special</span>
+<span class="text-svn-accent font-medium">tags/v2.4.0</span>
+</div>
+<span class="text-fg-subtle">·</span>
+<div class="flex items-center gap-1 font-code-compact text-code-compact bg-canvas-inset px-1.5 py-0.5 rounded border border-border-default">
+<span class="material-symbols-outlined text-[13px] text-fg-muted">commit</span>
+<span class="text-fg-default font-mono select-all">9f84bc1</span>
+</div>
+<span class="text-fg-subtle">·</span>
+<div class="flex items-center gap-1 font-code-compact text-code-compact bg-svn-accent-subtle px-1.5 py-0.5 rounded border border-svn-accent-border text-svn-accent">
+<span class="material-symbols-outlined text-[13px]">tag</span>
+<span>r10482</span>
+</div>
+</div>
+</div>
+<!-- Header Quick Action Group -->
+<div class="flex items-center gap-2 self-start lg:self-center shrink-0">
+<button class="h-7 px-2.5 bg-canvas-default hover:bg-canvas-inset border border-border-default rounded text-fg-default font-label-sm text-label-sm flex items-center gap-1 transition-colors" title="릴리즈 노트 수정" type="button">
+<span class="material-symbols-outlined text-[14px] text-fg-muted">edit</span>
+<span>편집</span>
+</button>
+<button class="h-7 px-2.5 bg-canvas-default hover:bg-canvas-inset border border-border-default rounded text-fg-default font-label-sm text-label-sm flex items-center gap-1 transition-colors" title="Git &amp; SVN 태그 비교 뷰" type="button">
+<span class="material-symbols-outlined text-[14px] text-fg-muted">compare_arrows</span>
+<span>v2.3.9 대비 변경점</span>
+</button>
+<button class="h-7 w-7 bg-canvas-default hover:bg-canvas-inset border border-border-default rounded text-fg-muted hover:text-fg-default flex items-center justify-center transition-colors" title="더 많은 메뉴" type="button">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Card Body: Release Notes & Markdown Spec -->
+<div class="p-space-lg flex flex-col gap-space-lg text-body-default font-body-default">
+<!-- Description intro -->
+<p class="text-fg-default leading-relaxed">
+              본 릴리즈는 대규모 하이브리드 리포지토리 환경에서 <strong>Git 분기 그래프 탐색 엔진</strong>과 <strong>SVN 중앙 락 레지스트리</strong> 간의 트랜잭션 충돌을 사전에 방지하도록 파이프라인 동기화 계층을 전면 리팩토링한 정식 버전입니다.
+            </p>
+<!-- Markdown Section: Release Highlights & Checklist -->
+<div class="flex flex-col gap-space-md bg-canvas-subtle/60 p-space-md rounded border border-border-muted">
+<!-- Feature 1: New Features -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-section-title uppercase bg-diff-add-bg text-diff-add-text font-bold">New</span>
+<span class="font-headline-sm text-headline-sm font-semibold text-fg-default">핵심 신규 기능 (Highlights)</span>
+</div>
+<ul class="list-disc list-inside space-y-1 pl-1 text-body-compact font-body-compact text-fg-default">
+<li>
+<code class="px-1 py-0.5 rounded bg-canvas-inset font-code-compact text-code-compact">scm-bridge-worker</code>: SVN 저장소의 배타적 잠금(Lock Token) 획득 상태를 실시간 웹소켓으로 자동 중계하는 백그라운드 데몬 탑재.
+                  </li>
+<li>
+<code class="px-1 py-0.5 rounded bg-canvas-inset font-code-compact text-code-compact">vcs-diff-viewer</code>: 대용량 바이너리 에셋(PSD, FBX, DLL) 충돌 검출 시 바이너리 메타데이터 및 SHA256 불일치 검증 카드 제공.
+                  </li>
+<li>
+                    CLI 콘솔에서 <code class="px-1 py-0.5 rounded bg-canvas-inset font-code-compact text-code-compact">scm-view release verify --gpg</code> 단일 커맨드로 서명 검증 가능.
+                  </li>
+</ul>
+</div>
+<!-- Feature 2: Fixes & Performance -->
+<div class="flex flex-col gap-1.5 pt-2 border-t border-border-muted">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-section-title uppercase bg-diff-modify-bg text-diff-modify-text font-bold">Improvement</span>
+<span class="font-headline-sm text-headline-sm font-semibold text-fg-default">성능 개선 및 버그 패치</span>
+</div>
+<ul class="list-disc list-inside space-y-1 pl-1 text-body-compact font-body-compact text-fg-default">
+<li>
+                    SVN 5만 개 이상 리비전 히스토리 탐색 시 발생하던 메모리 누수 방지 (RSS 메모리 62% 절감).
+                  </li>
+<li>
+                    macOS Apple Silicon (M1/M2/M3) 환경에서 네이티브 Mach-O 릴리즈 바이너리 배포 및 유니버설 링크 구성.
+                  </li>
+<li>
+                    충돌 해결기 3-Way 병합 도중 스테이징 영역 캐시가 리셋되던 결함 수정 (<a class="text-primary-container hover:underline font-code-compact text-code-compact" href="#">#1402</a>, <a class="text-primary-container hover:underline font-code-compact text-code-compact" href="#">#1418</a>).
+                  </li>
+</ul>
+</div>
+</div>
+<!-- Artifacts & Binary Distribution Section -->
+<div class="flex flex-col gap-space-sm mt-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-fg-default">package_2</span>
+<h3 class="font-headline-md text-headline-md font-semibold text-fg-default">빌드 아티팩트 및 설치 파일</h3>
+<span class="px-1.5 py-0.2 rounded-full font-code-compact text-code-compact bg-canvas-inset text-fg-muted border border-border-default">
+                    총 5개 파일
+                  </span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-code-compact text-code-compact text-fg-subtle flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-diff-add-text">verified_user</span>
+                    All Binaries Digitally Signed
+                  </span>
+</div>
+</div>
+<!-- Distribution Artifacts Table -->
+<div class="rounded border border-border-default overflow-hidden bg-canvas-default">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-canvas-subtle border-b border-border-default font-section-title text-section-title text-fg-muted uppercase">
+<th class="py-2 px-space-md font-semibold w-7/12">아티팩트 파일명 (Asset Name)</th>
+<th class="py-2 px-space-md font-semibold w-2/12">아키텍처 / 서명</th>
+<th class="py-2 px-space-md font-semibold w-1/12 text-right">용량</th>
+<th class="py-2 px-space-md font-semibold w-2/12 text-right">체크섬 / 통계</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-default font-body-compact text-body-compact">
+<!-- Row 1: Linux -->
+<tr class="hover:bg-canvas-subtle/80 transition-colors group">
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[17px] text-primary">archive</span>
+<a class="font-code-compact text-code-compact font-semibold text-primary-container hover:underline flex items-center gap-1" href="#">
+                            scm-view-linux-amd64.tar.gz
+                          </a>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded font-code-compact text-code-compact bg-canvas-inset text-fg-default border border-border-default">
+                            linux/x86_64
+                          </span>
+<span class="material-symbols-outlined text-[15px] text-diff-add-text" title="GPG 서명 완료">check_circle</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md text-right font-code-compact text-code-compact text-fg-muted">
+                        42.5 MB
+                      </td>
+<td class="py-2.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="px-1.5 py-0.5 rounded font-code-compact text-[10px] bg-canvas-inset hover:bg-canvas-subtle text-fg-muted border border-border-default transition-colors" title="SHA-256 해시값 복사" type="button">
+                            SHA256
+                          </button>
+<span class="font-code-compact text-code-compact text-fg-subtle flex items-center gap-0.5" title="다운로드 카운트">
+<span class="material-symbols-outlined text-[13px]">download</span>
+                            1,240
+                          </span>
+</div>
+</td>
+</tr>
+<!-- Row 2: macOS -->
+<tr class="hover:bg-canvas-subtle/80 transition-colors group">
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[17px] text-primary">archive</span>
+<a class="font-code-compact text-code-compact font-semibold text-primary-container hover:underline flex items-center gap-1" href="#">
+                            scm-view-darwin-arm64.zip
+                          </a>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded font-code-compact text-code-compact bg-canvas-inset text-fg-default border border-border-default">
+                            darwin/aarch64
+                          </span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-label-sm bg-diff-add-bg text-diff-add-text">Notarized</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md text-right font-code-compact text-code-compact text-fg-muted">
+                        38.1 MB
+                      </td>
+<td class="py-2.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="px-1.5 py-0.5 rounded font-code-compact text-[10px] bg-canvas-inset hover:bg-canvas-subtle text-fg-muted border border-border-default transition-colors" title="SHA-256 해시값 확인" type="button">
+                            SHA256
+                          </button>
+<span class="font-code-compact text-code-compact text-fg-subtle flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">download</span>
+                            986
+                          </span>
+</div>
+</td>
+</tr>
+<!-- Row 3: Windows -->
+<tr class="hover:bg-canvas-subtle/80 transition-colors group">
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[17px] text-primary-container">file_present</span>
+<a class="font-code-compact text-code-compact font-semibold text-primary-container hover:underline flex items-center gap-1" href="#">
+                            scm-view-windows-x64.exe
+                          </a>
+</div>
+</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded font-code-compact text-code-compact bg-canvas-inset text-fg-default border border-border-default">
+                            win32/x64
+                          </span>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-label-sm bg-git-accent-subtle text-primary-container border border-git-accent-border">
+                            Authenticode
+                          </span>
+</div>
+</td>
+<td class="py-2.5 px-space-md text-right font-code-compact text-code-compact text-fg-muted">
+                        45.8 MB
+                      </td>
+<td class="py-2.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="px-1.5 py-0.5 rounded font-code-compact text-[10px] bg-canvas-inset hover:bg-canvas-subtle text-fg-muted border border-border-default transition-colors" title="SHA-256 해시값 확인" type="button">
+                            SHA256
+                          </button>
+<span class="font-code-compact text-code-compact text-fg-subtle flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">download</span>
+                            2,410
+                          </span>
+</div>
+</td>
+</tr>
+<!-- Row 4: Source zip -->
+<tr class="hover:bg-canvas-subtle/80 transition-colors">
+<td class="py-2 px-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[17px] text-fg-subtle">code</span>
+<a class="font-body-compact text-body-compact text-primary-container hover:underline flex items-center gap-1" href="#">
+                            Source code (zip)
+                          </a>
+</div>
+</td>
+<td class="py-2 px-space-md font-code-compact text-code-compact text-fg-subtle">
+                        Git Tag Mirror
+                      </td>
+<td class="py-2 px-space-md text-right font-code-compact text-code-compact text-fg-muted">
+                        12.3 MB
+                      </td>
+<td class="py-2 px-space-md text-right font-code-compact text-code-compact text-fg-subtle">
+                        auto-archived
+                      </td>
+</tr>
+<!-- Row 5: Source tar.gz -->
+<tr class="hover:bg-canvas-subtle/80 transition-colors">
+<td class="py-2 px-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[17px] text-fg-subtle">code</span>
+<a class="font-body-compact text-body-compact text-primary-container hover:underline flex items-center gap-1" href="#">
+                            Source code (tar.gz)
+                          </a>
+</div>
+</td>
+<td class="py-2 px-space-md font-code-compact text-code-compact text-fg-subtle">
+                        Git Tag Mirror
+                      </td>
+<td class="py-2 px-space-md text-right font-code-compact text-code-compact text-fg-muted">
+                        8.7 MB
+                      </td>
+<td class="py-2 px-space-md text-right font-code-compact text-code-compact text-fg-subtle">
+                        auto-archived
+                      </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</article>
+<!-- CARD 2: PREVIOUS COLLAPSED RELEASE (v2.3.9) -->
+<article class="bg-canvas-default rounded-lg border border-border-default shadow-sm transition-all">
+<div class="p-space-md flex items-center justify-between hover:bg-canvas-subtle cursor-pointer select-none">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-fg-muted text-[20px]" id="rel-v239-icon">expand_more</span>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline-md text-headline-md font-semibold text-fg-default">v2.3.9</span>
+<span class="px-2 py-0.2 rounded font-code-compact text-code-compact bg-canvas-inset text-fg-muted border border-border-default">
+                  Previous Release
+                </span>
+<span class="text-fg-subtle text-body-compact">·</span>
+<span class="font-body-compact text-body-compact text-fg-muted">
+                  SVN 디렉토리 재귀 잠금 상태 툴팁 표시 및 Diff 버퍼링 메모리 안정화
+                </span>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0 font-body-compact text-body-compact text-fg-muted">
+<div class="hidden sm:flex items-center gap-1 font-code-compact text-code-compact bg-canvas-inset px-1.5 py-0.5 rounded border border-border-default">
+<span>commit: 5a1c32d</span>
+</div>
+<span class="text-fg-subtle">2025-04-28 발행됨</span>
+<span class="px-1.5 py-0.2 rounded font-code-compact text-code-compact bg-diff-add-bg text-diff-add-text">
+                4개 아티팩트
+              </span>
+</div>
+</div>
+<!-- Collapsible content (Hidden by default) -->
+<div class="hidden p-space-lg border-t border-border-default bg-canvas-subtle/30 flex flex-col gap-space-md" id="rel-v239-body">
+<p class="font-body-compact text-body-compact text-fg-muted leading-relaxed">
+              v2.3.9 버전은 SVN 서버와의 고빈도 폴링 과정에서 발생하던 타임아웃 지연을 해소하고, 대규모 모노레포에서의 브랜치 전환 시 캐시 무효화 과정을 안정화한 마이너 패치입니다.
+            </p>
+<div class="flex items-center gap-2">
+<a class="h-7 px-2.5 bg-canvas-default hover:bg-canvas-inset border border-border-default rounded font-label-sm text-label-sm text-primary-container flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[14px]">download</span>
+<span>아티팩트 다운로드 (4개)</span>
+</a>
+<a class="h-7 px-2.5 bg-canvas-default hover:bg-canvas-inset border border-border-default rounded font-label-sm text-label-sm text-fg-default flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[14px]">history</span>
+<span>전체 체인지로그 보기</span>
+</a>
+</div>
+</div>
+</article>
+</div>
+</div>
+<!-- RIGHT SIDEBAR: VCS Sync Pipelines, Verification, Storage Governance (Fixed 340px) -->
+<aside class="w-full xl:w-80 shrink-0 flex flex-col gap-space-lg">
+<!-- Panel 1: SVN Mirror & Tag Synchronization Pipeline -->
+<div class="bg-canvas-default rounded-lg border border-border-default shadow-sm p-space-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs border-b border-border-default">
+<div class="flex items-center gap-1.5 font-headline-sm text-headline-sm font-semibold text-fg-default">
+<span class="material-symbols-outlined text-svn-accent text-[17px]">sync</span>
+<span>SVN 태그 미러 파이프라인</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-diff-add-text" title="정상 동작"></span>
+</div>
+<div class="flex flex-col gap-space-sm font-body-compact text-body-compact">
+<div class="flex justify-between items-center py-1 border-b border-border-muted">
+<span class="text-fg-muted">Git 대상 태그</span>
+<span class="font-code-compact text-code-compact font-semibold text-fg-default">refs/tags/v2.4.0</span>
+</div>
+<div class="flex justify-between items-center py-1 border-b border-border-muted">
+<span class="text-fg-muted">SVN 대상 경로</span>
+<span class="font-code-compact text-code-compact font-semibold text-svn-accent">^/tags/v2.4.0/</span>
+</div>
+<div class="flex justify-between items-center py-1 border-b border-border-muted">
+<span class="text-fg-muted">미러 커밋 리비전</span>
+<span class="font-code-compact text-code-compact text-fg-default">r10482 (Head)</span>
+</div>
+<div class="flex justify-between items-center py-1 border-b border-border-muted">
+<span class="text-fg-muted">동기화 지연 (Lag)</span>
+<span class="font-code-compact text-code-compact text-diff-add-text font-medium">0.24초 (실시간)</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-fg-muted">태그 디렉토리 무결성</span>
+<span class="px-1.5 py-0.2 rounded font-code-compact text-code-compact bg-diff-add-bg text-diff-add-text font-medium">
+              Verified Locked
+            </span>
+</div>
+</div>
+<button class="w-full h-7 bg-canvas-subtle hover:bg-canvas-inset border border-border-default rounded font-label-sm text-label-sm text-fg-default flex items-center justify-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px] text-fg-muted">refresh</span>
+<span>SVN 태그 무결성 재검증</span>
+</button>
+</div>
+<!-- Panel 2: GPG & Release Signature Authority -->
+<div class="bg-canvas-default rounded-lg border border-border-default shadow-sm p-space-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs border-b border-border-default">
+<div class="flex items-center gap-1.5 font-headline-sm text-headline-sm font-semibold text-fg-default">
+<span class="material-symbols-outlined text-primary-container text-[17px]">security</span>
+<span>GPG 서명 키 &amp; 보안 감사</span>
+</div>
+<span class="px-1.5 py-0.2 rounded font-code-compact text-code-compact bg-diff-add-bg text-diff-add-text font-semibold">
+            VALID
+          </span>
+</div>
+<div class="flex flex-col gap-2 font-body-compact text-body-compact">
+<div class="p-space-sm bg-canvas-subtle rounded border border-border-muted flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-section-title text-section-title text-fg-muted uppercase">Key Fingerprint</span>
+<span class="font-code-compact text-[10px] text-fg-subtle">RSA 4096</span>
+</div>
+<span class="font-code-compact text-code-compact text-fg-default font-mono break-all select-all">
+              4A8F C39B 1192 EE78 9401 D662 8FA1 33CC
+            </span>
+</div>
+<div class="space-y-1.5 text-fg-muted text-[11px] leading-tight">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-diff-add-text text-[14px]">check</span>
+<span>배포 봇(CI Release Bot) 권한 검증됨</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-diff-add-text text-[14px]">check</span>
+<span>Sigstore / Cosign 바이너리 증명서 첨부됨</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-diff-add-text text-[14px]">check</span>
+<span>SVN Auth Token 및 커밋 로그 무결성 일치</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Panel 3: Artifact Storage Quota & Lifecycle Policy -->
+<div class="bg-canvas-default rounded-lg border border-border-default shadow-sm p-space-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs border-b border-border-default">
+<div class="flex items-center gap-1.5 font-headline-sm text-headline-sm font-semibold text-fg-default">
+<span class="material-symbols-outlined text-fg-muted text-[17px]">storage</span>
+<span>스토리지 사용량 &amp; 보관 주기</span>
+</div>
+<span class="font-code-compact text-code-compact text-fg-muted">24%</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-baseline font-body-compact text-body-compact">
+<span class="text-fg-default font-semibold">1.2 GB <span class="text-fg-muted font-normal">사용 중</span></span>
+<span class="font-code-compact text-code-compact text-fg-muted">최대 5.0 GB</span>
+</div>
+<!-- Capacity Gauge Bar (Primer Style) -->
+<div class="w-full h-2 bg-canvas-inset rounded-full overflow-hidden flex">
+<div class="bg-primary-container h-full" style="width: 24%;"></div>
+</div>
+<div class="flex items-center justify-between font-code-compact text-code-compact text-fg-subtle pt-1">
+<span>릴리즈 18개 보관 중</span>
+<span>자동 정리 정책: 90일</span>
+</div>
+</div>
+<div class="p-space-xs bg-canvas-subtle rounded border border-border-muted text-[11px] font-body-compact text-fg-muted leading-tight">
+<p>
+            ※ 안정(Stable) 태그 아티팩트는 영구 보존되며, 임시 프리릴리즈(rc, beta) 바이너리는 생성 90일 후 자동 콜드 스토리지로 이관됩니다.
+          </p>
+</div>
+</div>
+</aside>
+</div>
+</div></main>

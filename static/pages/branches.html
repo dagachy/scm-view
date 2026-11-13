@@ -1,0 +1,510 @@
+<main class="relative pt-14 w-full px-8 bg-surface"><div class="flex flex-col w-full pb-12">
+<!-- Top Command & Filter Bar -->
+<div class="w-full bg-canvas-subtle p-space-md rounded-xl shadow-sm mb-space-lg flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<!-- Left: Filter & Search Controls -->
+<div class="flex items-center gap-space-sm flex-1 min-w-[300px]">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-fg-muted text-[18px]">filter_list</span>
+<input class="w-full h-8 pl-9 pr-space-md bg-canvas-default rounded text-fg-default font-body-compact text-body-compact placeholder-fg-subtle focus:outline-none focus:ring-1 focus:ring-primary shadow-sm" id="branch-search" placeholder="브랜치 또는 태그 필터... (Git / SVN 동기)" type="text"/>
+</div>
+<!-- Tab Selector Switcher -->
+<div class="flex items-center bg-canvas-inset p-space-xs rounded-lg shadow-sm">
+<button class="px-space-md py-1 rounded bg-canvas-default text-primary font-headline-sm text-headline-sm shadow-sm flex items-center gap-space-xs" type="button">
+<span>로컬 브랜치</span>
+<span class="px-space-xs bg-secondary-container text-fg-default rounded text-code-compact font-code-compact">8</span>
+</button>
+<button class="px-space-md py-1 rounded text-fg-muted hover:text-fg-default font-body-compact text-body-compact flex items-center gap-space-xs transition-colors" type="button">
+<span>원격 브랜치</span>
+<span class="px-space-xs bg-surface-container-high text-fg-subtle rounded text-code-compact font-code-compact">14</span>
+</button>
+<button class="px-space-md py-1 rounded text-fg-muted hover:text-fg-default font-body-compact text-body-compact flex items-center gap-space-xs transition-colors" type="button">
+<span>태그</span>
+<span class="px-space-xs bg-surface-container-high text-fg-subtle rounded text-code-compact font-code-compact">18</span>
+</button>
+</div>
+</div>
+<!-- Right: Action Triggers -->
+<div class="flex items-center gap-space-sm">
+<button class="h-8 px-space-md bg-canvas-default hover:bg-canvas-inset text-fg-default rounded font-headline-sm text-headline-sm shadow-sm flex items-center gap-space-xs transition-colors" type="button">
+<span class="material-symbols-outlined text-svn-accent text-[16px]">sync_alt</span>
+<span>SVN 트렁크와 브랜치 동기화</span>
+</button>
+<button class="h-8 px-space-md bg-primary-container hover:bg-primary text-on-primary rounded font-headline-sm text-headline-sm shadow-sm flex items-center gap-space-xs transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>새 브랜치 생성</span>
+</button>
+</div>
+</div>
+<!-- Micro Stats Ribbon -->
+<div class="flex items-center justify-between px-space-sm pt-space-xs text-code-compact font-code-compact text-fg-muted">
+<div class="flex items-center gap-space-lg">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-diff-add-text"></span>
+<span>Git 워킹 트리: 깨끗함 (Clean)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-svn-accent text-[14px]">cable</span>
+<span>SVN 양방향 브리지: 연결됨 (<span class="text-fg-default">svn://scm.corp/service-core/trunk</span>)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-fg-subtle text-[14px]">schedule</span>
+<span>마지막 폴링: 방금 전</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md text-fg-subtle">
+<span>정렬: <strong class="text-fg-default font-headline-sm">최근 커밋순</strong></span>
+<span>표시: <strong class="text-fg-default font-headline-sm">모든 브랜치 (Git &amp; SVN)</strong></span>
+</div>
+</div>
+</div>
+<!-- Main Content Grid (Two-Column Layout: Branches + Inspector) -->
+<div class="grid grid-cols-12 gap-space-lg items-start">
+<!-- Left Column: Categorized Branch List (8 cols) -->
+<div class="col-span-12 xl:col-span-8 flex flex-col gap-space-md">
+<!-- Group 1: Default Branch (main) -->
+<div class="bg-canvas-default rounded-xl shadow-sm overflow-hidden">
+<div class="px-space-lg py-space-sm bg-canvas-subtle flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-fg-muted text-[16px]">star</span>
+<span class="font-section-title text-section-title text-fg-muted uppercase">기본 브랜치 (DEFAULT)</span>
+</div>
+<span class="font-code-compact text-code-compact text-fg-subtle">규칙 2건 활성</span>
+</div>
+<div class="divide-y divide-transparent">
+<div class="p-space-md hover:bg-canvas-subtle transition-colors flex items-center justify-between group">
+<div class="flex items-start gap-space-md min-w-0">
+<span class="material-symbols-outlined text-primary-container text-[20px] mt-0.5 shrink-0">fork_right</span>
+<div class="flex flex-col min-w-0 gap-1">
+<div class="flex items-center gap-space-sm flex-wrap">
+<a class="font-headline-md text-headline-md text-primary hover:underline flex items-center gap-1" href="#">
+                    main
+                  </a>
+<span class="px-space-xs py-0.5 bg-diff-add-bg text-diff-add-text rounded font-code-compact text-code-compact flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">verified</span>
+                    Protected
+                  </span>
+<span class="px-space-xs py-0.5 bg-canvas-inset text-fg-muted rounded font-code-compact text-code-compact">
+                    origin/main
+                  </span>
+<span class="px-space-xs py-0.5 bg-svn-accent-subtle text-svn-accent rounded font-code-compact text-code-compact flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">sync</span>
+                    ^/trunk (r4291)
+                  </span>
+</div>
+<div class="flex items-center gap-space-sm text-body-compact font-body-compact text-fg-muted">
+<span class="font-code-compact text-code-compact bg-surface-container-high px-1 rounded text-fg-default">a78df21</span>
+<span class="truncate max-w-[320px] text-fg-default font-body-compact text-body-compact">Merge pull request #142 from feature/auth-jwt-refresh</span>
+<span class="text-fg-subtle">•</span>
+<span class="text-fg-default">김민준</span>
+<span class="text-fg-subtle">18분 전</span>
+</div>
+</div>
+</div>
+<!-- Branch Status & Quick Controls -->
+<div class="flex items-center gap-space-md shrink-0">
+<div class="flex items-center gap-1">
+<span class="px-space-xs py-0.5 bg-canvas-inset text-fg-subtle rounded font-code-compact text-code-compact font-medium" title="Origin 대비 앞섬">0 ahead</span>
+<span class="px-space-xs py-0.5 bg-canvas-inset text-fg-subtle rounded font-code-compact text-code-compact font-medium" title="Origin 대비 뒤처짐">0 behind</span>
+</div>
+<div class="flex items-center gap-space-xs opacity-90 group-hover:opacity-100 transition-opacity">
+<button class="h-7 px-space-sm bg-canvas-subtle hover:bg-canvas-inset text-fg-default rounded text-label-sm font-label-sm flex items-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[14px]">check</span>
+                  현재 활성
+                </button>
+<button class="h-7 w-7 flex items-center justify-center text-fg-muted hover:text-fg-default hover:bg-canvas-inset rounded shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Group 2: Feature Branches (feature/*) -->
+<div class="bg-canvas-default rounded-xl shadow-sm overflow-hidden">
+<div class="px-space-lg py-space-sm bg-canvas-subtle flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-fg-muted text-[16px]">auto_fix_high</span>
+<span class="font-section-title text-section-title text-fg-muted uppercase">기능 브랜치 (FEATURE/*)</span>
+</div>
+<span class="font-code-compact text-code-compact text-fg-subtle">4개 브랜치</span>
+</div>
+<div class="divide-y divide-transparent">
+<!-- Active Selected Branch Item: feature/svn-sync -->
+<div class="p-space-md bg-canvas-inset/60 shadow-sm flex items-center justify-between group relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-container rounded-l"></div>
+<div class="flex items-start gap-space-md min-w-0 pl-1">
+<span class="material-symbols-outlined text-svn-accent text-[20px] mt-0.5 shrink-0">merge</span>
+<div class="flex flex-col min-w-0 gap-1">
+<div class="flex items-center gap-space-sm flex-wrap">
+<a class="font-headline-md text-headline-md text-primary font-semibold flex items-center gap-1 hover:underline" href="#">
+                    feature/svn-sync
+                  </a>
+<span class="px-space-xs py-0.5 bg-svn-accent-subtle text-svn-accent rounded font-code-compact text-code-compact flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">share</span>
+                    SVN Mirror: ^/branches/v2-sync
+                  </span>
+<span class="px-space-xs py-0.5 bg-diff-modify-bg text-diff-modify-text rounded font-code-compact text-code-compact">
+                    Review In Progress
+                  </span>
+</div>
+<div class="flex items-center gap-space-sm text-body-compact font-body-compact text-fg-muted">
+<span class="font-code-compact text-code-compact bg-surface-container-high px-1 rounded text-fg-default">f10c8bc</span>
+<span class="truncate max-w-[340px] text-fg-default font-body-compact text-body-compact">feat(svn-bridge): implement lock check cache &amp; delta pack</span>
+<span class="text-fg-subtle">•</span>
+<span class="text-fg-default">박서연 수석</span>
+<span class="text-fg-subtle">42분 전</span>
+</div>
+</div>
+</div>
+<!-- Diff Pills & Actions -->
+<div class="flex items-center gap-space-md shrink-0">
+<div class="flex items-center gap-1">
+<span class="px-space-xs py-0.5 bg-diff-add-bg text-diff-add-text rounded font-code-compact text-code-compact font-medium" title="main 대비 커밋">4 ahead</span>
+<span class="px-space-xs py-0.5 bg-diff-delete-bg text-diff-delete-text rounded font-code-compact text-code-compact font-medium" title="main 대비 뒤처짐">1 behind</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="h-7 px-space-sm bg-canvas-default hover:bg-canvas-subtle text-fg-default rounded text-label-sm font-label-sm shadow-sm flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">swap_horiz</span>
+                  체크아웃
+                </button>
+<button class="h-7 px-space-sm bg-canvas-default hover:bg-canvas-subtle text-fg-default rounded text-label-sm font-label-sm shadow-sm flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">call_merge</span>
+                  머지
+                </button>
+<button class="h-7 px-space-sm bg-svn-accent-subtle hover:bg-canvas-default text-svn-accent rounded text-label-sm font-label-sm shadow-sm flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">publish</span>
+                  SVN 발행
+                </button>
+<button class="h-7 w-7 flex items-center justify-center text-fg-muted hover:text-fg-default hover:bg-canvas-subtle rounded shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="p-space-md hover:bg-canvas-subtle transition-colors flex items-center justify-between group">
+<div class="flex items-start gap-space-md min-w-0">
+<span class="material-symbols-outlined text-fg-muted text-[20px] mt-0.5 shrink-0">fork_right</span>
+<div class="flex flex-col min-w-0 gap-1">
+<div class="flex items-center gap-space-sm flex-wrap">
+<a class="font-headline-md text-headline-md text-fg-default hover:text-primary flex items-center gap-1" href="#">
+                    feature/pipeline-v3
+                  </a>
+<span class="px-space-xs py-0.5 bg-canvas-inset text-fg-muted rounded font-code-compact text-code-compact">
+                    origin/feature/pipeline-v3
+                  </span>
+</div>
+<div class="flex items-center gap-space-sm text-body-compact font-body-compact text-fg-muted">
+<span class="font-code-compact text-code-compact bg-surface-container-high px-1 rounded text-fg-default">39a1d40</span>
+<span class="truncate max-w-[340px] text-fg-default font-body-compact text-body-compact">ci(k8s): optimize buildkit cache layer for canary deployments</span>
+<span class="text-fg-subtle">•</span>
+<span class="text-fg-default">최영훈</span>
+<span class="text-fg-subtle">3시간 전</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<div class="flex items-center gap-1">
+<span class="px-space-xs py-0.5 bg-diff-add-bg text-diff-add-text rounded font-code-compact text-code-compact font-medium">8 ahead</span>
+<span class="px-space-xs py-0.5 bg-canvas-inset text-fg-subtle rounded font-code-compact text-code-compact font-medium">0 behind</span>
+</div>
+<div class="flex items-center gap-space-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="h-7 px-space-sm bg-canvas-subtle hover:bg-canvas-inset text-fg-default rounded text-label-sm font-label-sm shadow-sm" type="button">체크아웃</button>
+<button class="h-7 px-space-sm bg-canvas-subtle hover:bg-canvas-inset text-fg-default rounded text-label-sm font-label-sm shadow-sm" type="button">머지</button>
+<button class="h-7 w-7 flex items-center justify-center text-fg-muted hover:text-fg-default hover:bg-canvas-inset rounded shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="p-space-md hover:bg-canvas-subtle transition-colors flex items-center justify-between group">
+<div class="flex items-start gap-space-md min-w-0">
+<span class="material-symbols-outlined text-fg-muted text-[20px] mt-0.5 shrink-0">fork_right</span>
+<div class="flex flex-col min-w-0 gap-1">
+<div class="flex items-center gap-space-sm flex-wrap">
+<a class="font-headline-md text-headline-md text-fg-default hover:text-primary flex items-center gap-1" href="#">
+                    feature/ui-density-tokens
+                  </a>
+<span class="px-space-xs py-0.5 bg-canvas-inset text-fg-muted rounded font-code-compact text-code-compact">
+                    로컬 전용
+                  </span>
+</div>
+<div class="flex items-center gap-space-sm text-body-compact font-body-compact text-fg-muted">
+<span class="font-code-compact text-code-compact bg-surface-container-high px-1 rounded text-fg-default">9bb13ef</span>
+<span class="truncate max-w-[340px] text-fg-default font-body-compact text-body-compact">style: adopt primer 1px boundary system and compact gutters</span>
+<span class="text-fg-subtle">•</span>
+<span class="text-fg-default">이지안</span>
+<span class="text-fg-subtle">어제</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<div class="flex items-center gap-1">
+<span class="px-space-xs py-0.5 bg-diff-add-bg text-diff-add-text rounded font-code-compact text-code-compact font-medium">2 ahead</span>
+<span class="px-space-xs py-0.5 bg-diff-delete-bg text-diff-delete-text rounded font-code-compact text-code-compact font-medium">5 behind</span>
+</div>
+<div class="flex items-center gap-space-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="h-7 px-space-sm bg-canvas-subtle hover:bg-canvas-inset text-fg-default rounded text-label-sm font-label-sm shadow-sm" type="button">체크아웃</button>
+<button class="h-7 px-space-sm bg-canvas-subtle hover:bg-canvas-inset text-fg-default rounded text-label-sm font-label-sm shadow-sm" type="button">머지</button>
+<button class="h-7 w-7 flex items-center justify-center text-fg-muted hover:text-fg-default hover:bg-canvas-inset rounded shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Group 3: Bugfix Branches (fix/*) -->
+<div class="bg-canvas-default rounded-xl shadow-sm overflow-hidden">
+<div class="px-space-lg py-space-sm bg-canvas-subtle flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-fg-muted text-[16px]">bug_report</span>
+<span class="font-section-title text-section-title text-fg-muted uppercase">버그픽스 브랜치 (FIX/*)</span>
+</div>
+<span class="font-code-compact text-code-compact text-fg-subtle">2개 브랜치</span>
+</div>
+<div class="divide-y divide-transparent">
+<!-- Bugfix 1 -->
+<div class="p-space-md hover:bg-canvas-subtle transition-colors flex items-center justify-between group">
+<div class="flex items-start gap-space-md min-w-0">
+<span class="material-symbols-outlined text-error text-[20px] mt-0.5 shrink-0">healing</span>
+<div class="flex flex-col min-w-0 gap-1">
+<div class="flex items-center gap-space-sm flex-wrap">
+<a class="font-headline-md text-headline-md text-fg-default hover:text-primary flex items-center gap-1" href="#">
+                    fix/svn-lock-leak-r4289
+                  </a>
+<span class="px-space-xs py-0.5 bg-error-container text-error rounded font-code-compact text-code-compact flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">priority_high</span>
+                    Hotfix
+                  </span>
+<span class="px-space-xs py-0.5 bg-svn-accent-subtle text-svn-accent rounded font-code-compact text-code-compact">
+                    Mapped: ^/branches/hotfix-lock
+                  </span>
+</div>
+<div class="flex items-center gap-space-sm text-body-compact font-body-compact text-fg-muted">
+<span class="font-code-compact text-code-compact bg-surface-container-high px-1 rounded text-fg-default">6e84d2a</span>
+<span class="truncate max-w-[340px] text-fg-default font-body-compact text-body-compact">fix(lock-engine): release stale svn token on socket timeout</span>
+<span class="text-fg-subtle">•</span>
+<span class="text-fg-default">정수민</span>
+<span class="text-fg-subtle">5시간 전</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<div class="flex items-center gap-1">
+<span class="px-space-xs py-0.5 bg-diff-add-bg text-diff-add-text rounded font-code-compact text-code-compact font-medium">1 ahead</span>
+<span class="px-space-xs py-0.5 bg-canvas-inset text-fg-subtle rounded font-code-compact text-code-compact font-medium">0 behind</span>
+</div>
+<div class="flex items-center gap-space-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="h-7 px-space-sm bg-canvas-subtle hover:bg-canvas-inset text-fg-default rounded text-label-sm font-label-sm shadow-sm" type="button">체크아웃</button>
+<button class="h-7 px-space-sm bg-canvas-subtle hover:bg-canvas-inset text-fg-default rounded text-label-sm font-label-sm shadow-sm" type="button">머지</button>
+<button class="h-7 w-7 flex items-center justify-center text-fg-muted hover:text-fg-default hover:bg-canvas-inset rounded shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bugfix 2 -->
+<div class="p-space-md hover:bg-canvas-subtle transition-colors flex items-center justify-between group">
+<div class="flex items-start gap-space-md min-w-0">
+<span class="material-symbols-outlined text-fg-muted text-[20px] mt-0.5 shrink-0">fork_right</span>
+<div class="flex flex-col min-w-0 gap-1">
+<div class="flex items-center gap-space-sm flex-wrap">
+<a class="font-headline-md text-headline-md text-fg-default hover:text-primary flex items-center gap-1" href="#">
+                    fix/encoding-euc-kr-legacy
+                  </a>
+<span class="px-space-xs py-0.5 bg-canvas-inset text-fg-muted rounded font-code-compact text-code-compact">
+                    origin/fix/encoding-euc-kr-legacy
+                  </span>
+</div>
+<div class="flex items-center gap-space-sm text-body-compact font-body-compact text-fg-muted">
+<span class="font-code-compact text-code-compact bg-surface-container-high px-1 rounded text-fg-default">11cf890</span>
+<span class="truncate max-w-[340px] text-fg-default font-body-compact text-body-compact">chore(compat): add auto-fallback parser for legacy EUC-KR files</span>
+<span class="text-fg-subtle">•</span>
+<span class="text-fg-default">강태오</span>
+<span class="text-fg-subtle">2일 전</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<div class="flex items-center gap-1">
+<span class="px-space-xs py-0.5 bg-diff-add-bg text-diff-add-text rounded font-code-compact text-code-compact font-medium">3 ahead</span>
+<span class="px-space-xs py-0.5 bg-diff-delete-bg text-diff-delete-text rounded font-code-compact text-code-compact font-medium">12 behind</span>
+</div>
+<div class="flex items-center gap-space-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="h-7 px-space-sm bg-canvas-subtle hover:bg-canvas-inset text-fg-default rounded text-label-sm font-label-sm shadow-sm" type="button">체크아웃</button>
+<button class="h-7 px-space-sm bg-canvas-subtle hover:bg-canvas-inset text-fg-default rounded text-label-sm font-label-sm shadow-sm" type="button">머지</button>
+<button class="h-7 w-7 flex items-center justify-center text-fg-muted hover:text-fg-default hover:bg-canvas-inset rounded shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Selected Branch Inspector (4 cols) -->
+<div class="col-span-12 xl:col-span-4 flex flex-col gap-space-md">
+<!-- Primary Card: Selected Branch Details -->
+<div class="bg-canvas-default rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<!-- Header & Branch Metadata -->
+<div class="flex items-start justify-between pb-space-sm bg-surface-container-low p-space-md rounded-lg">
+<div class="flex flex-col min-w-0">
+<span class="font-section-title text-section-title text-fg-muted uppercase">선택된 브랜치 인스펙터</span>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="material-symbols-outlined text-svn-accent text-[20px]">fork_right</span>
+<span class="font-headline-lg text-headline-lg text-fg-default font-semibold truncate">feature/svn-sync</span>
+</div>
+<span class="font-code-compact text-code-compact text-fg-subtle mt-0.5">상태: 활성 작업 브랜치 (Git &amp; SVN)</span>
+</div>
+<span class="px-space-xs py-1 bg-svn-accent-subtle text-svn-accent rounded font-label-sm text-label-sm font-medium">
+            Bi-directional
+          </span>
+</div>
+<!-- Topology Mini-Graph Card (Inline SVG visualization) -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-body-compact font-body-compact text-fg-muted">
+<span class="font-section-title text-section-title uppercase">커밋 토폴로지 (Topology Graph)</span>
+<span class="font-code-compact text-code-compact text-primary">main..feature/svn-sync</span>
+</div>
+<div class="bg-canvas-subtle p-space-md rounded-lg shadow-sm overflow-hidden flex flex-col gap-2">
+<!-- Inline Mini Graph SVG -->
+<svg class="w-full h-24" fill="none" viewbox="0 0 320 90" xmlns="http://www.w3.org/2000/svg">
+<!-- Grid & Branch Lines -->
+<path d="M 10 30 L 310 30" stroke="#d0d7de" stroke-dasharray="3 3" stroke-width="2"></path>
+<path d="M 70 30 C 95 30, 110 65, 140 65 L 310 65" stroke="#8250df" stroke-width="2.5"></path>
+<path d="M 280 65 C 295 65, 300 45, 305 35" stroke="#8250df" stroke-dasharray="2 2" stroke-width="1.5"></path>
+<!-- Nodes for main branch -->
+<circle cx="30" cy="30" fill="#0969da" r="5"></circle>
+<text class="text-[9px] font-mono" fill="#656d76" x="24" y="20">a78d</text>
+<circle cx="70" cy="30" fill="#0969da" r="5"></circle>
+<text class="text-[9px] font-mono" fill="#656d76" x="64" y="20">b21c</text>
+<circle cx="210" cy="30" fill="#0969da" r="5"></circle>
+<text class="text-[9px] font-mono" fill="#656d76" x="204" y="20">c99a</text>
+<!-- Nodes for feature/svn-sync branch -->
+<circle cx="150" cy="65" fill="#8250df" r="5"></circle>
+<text class="text-[9px] font-mono font-bold" fill="#8250df" x="142" y="82">f10c</text>
+<circle cx="200" cy="65" fill="#8250df" r="5"></circle>
+<text class="text-[9px] font-mono font-bold" fill="#8250df" x="194" y="82">90ea</text>
+<circle cx="250" cy="65" fill="#8250df" r="5"></circle>
+<text class="text-[9px] font-mono font-bold" fill="#8250df" x="244" y="82">4289</text>
+<circle cx="290" cy="65" fill="#1a7f37" r="6" stroke="#ffffff" stroke-width="2"></circle>
+<text class="text-[9px] font-mono font-bold" fill="#1a7f37" x="282" y="82">HEAD</text>
+</svg>
+<div class="flex items-center justify-between text-code-compact font-code-compact px-1">
+<div class="flex items-center gap-2">
+<span class="flex items-center gap-1 text-fg-muted">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span> main
+                </span>
+<span class="flex items-center gap-1 text-svn-accent">
+<span class="w-2 h-2 rounded-full bg-svn-accent"></span> feature/svn-sync
+                </span>
+</div>
+<span class="text-diff-add-text bg-diff-add-bg px-1 rounded">Fast-Forward 가능</span>
+</div>
+</div>
+</div>
+<!-- Branch Comparison Pill Box -->
+<div class="p-space-md bg-canvas-subtle rounded-lg flex flex-col gap-space-xs shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-fg-default">브랜치 비교 (Compare with main)</span>
+<span class="font-code-compact text-code-compact text-fg-muted">차이 5 커밋</span>
+</div>
+<div class="flex items-center gap-space-md mt-1">
+<div class="flex-1 bg-canvas-default p-space-sm rounded shadow-sm text-center">
+<span class="block font-headline-lg text-headline-lg text-diff-add-text font-bold">+4</span>
+<span class="text-code-compact font-code-compact text-fg-muted">Commits Ahead</span>
+</div>
+<div class="flex-1 bg-canvas-default p-space-sm rounded shadow-sm text-center">
+<span class="block font-headline-lg text-headline-lg text-diff-delete-text font-bold">-1</span>
+<span class="text-code-compact font-code-compact text-fg-muted">Commit Behind</span>
+</div>
+<div class="flex-1 bg-canvas-default p-space-sm rounded shadow-sm text-center">
+<span class="block font-headline-lg text-headline-lg text-fg-default font-bold">12</span>
+<span class="text-code-compact font-code-compact text-fg-muted">수정된 파일</span>
+</div>
+</div>
+</div>
+<!-- SVN Bridge Mirror Status Details -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-section-title text-section-title text-fg-muted uppercase">SVN Bridge Mirror Status</span>
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<span class="text-body-compact font-body-compact text-fg-muted">SVN 원격 경로:</span>
+<span class="font-code-compact text-code-compact text-svn-accent font-semibold truncate max-w-[200px]" title="^/branches/v2-sync">^/branches/v2-sync</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-compact font-body-compact text-fg-muted">매핑된 리비전:</span>
+<span class="font-code-compact text-code-compact text-fg-default bg-canvas-default px-1.5 py-0.5 rounded shadow-sm">r4289 ~ r4291</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-compact font-body-compact text-fg-muted">자동 동기화 주기:</span>
+<span class="text-body-compact font-body-compact text-diff-add-text flex items-center gap-1 font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-diff-add-text"></span>
+                실시간 웹훅 (Subversion Post-commit)
+              </span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-compact font-body-compact text-fg-muted">마지막 동기화:</span>
+<span class="font-code-compact text-code-compact text-fg-default">3분 전 (정상 전송 완료)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-compact font-body-compact text-fg-muted">SVN 잠금 점유 (Locks):</span>
+<span class="px-space-xs bg-svn-accent-subtle text-svn-accent rounded font-code-compact text-code-compact">
+                0개 파일 잠김
+              </span>
+</div>
+</div>
+</div>
+<!-- Protected Rules Summary -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-section-title text-section-title text-fg-muted uppercase">보호 규칙 요약 (BRANCH RULES)</span>
+<div class="bg-canvas-subtle p-space-md rounded-lg flex flex-col gap-space-xs shadow-sm">
+<div class="flex items-center gap-space-sm text-body-compact font-body-compact text-fg-default">
+<span class="material-symbols-outlined text-diff-add-text text-[16px]">check_circle</span>
+<span>PR 승인 필수: 최소 1명 리뷰어 승인 완료</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-compact font-body-compact text-fg-default">
+<span class="material-symbols-outlined text-diff-add-text text-[16px]">check_circle</span>
+<span>CI 빌드 및 SVN 검증 통과 (3/3 Checks OK)</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-compact font-body-compact text-fg-muted">
+<span class="material-symbols-outlined text-fg-subtle text-[16px]">cancel</span>
+<span>강제 푸시(Force Push) 금지 정책 적용</span>
+</div>
+</div>
+</div>
+<!-- Inspector Bottom Actions -->
+<div class="pt-space-sm flex flex-col gap-space-xs">
+<button class="w-full h-8 bg-primary-container hover:bg-primary text-on-primary rounded font-headline-sm text-headline-sm shadow-sm flex items-center justify-center gap-space-xs transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">tap_and_play</span>
+<span>풀 리퀘스트 생성 (PR #143)</span>
+</button>
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="h-8 bg-canvas-subtle hover:bg-canvas-inset text-fg-default rounded font-body-compact text-body-compact shadow-sm flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+              규칙 설정
+            </button>
+<button class="h-8 bg-canvas-subtle hover:bg-diff-delete-bg text-diff-delete-text rounded font-body-compact text-body-compact shadow-sm flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">delete</span>
+              브랜치 삭제
+            </button>
+</div>
+</div>
+</div>
+<!-- Quick SVN Bridge Help Box -->
+<div class="bg-svn-accent-subtle/50 p-space-md rounded-xl shadow-sm flex items-start gap-space-md">
+<span class="material-symbols-outlined text-svn-accent text-[20px] mt-0.5 shrink-0">info</span>
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-headline-sm text-headline-sm text-fg-default font-semibold">SVN &amp; Git 브랜치 동기화 팁</span>
+<p class="font-body-compact text-body-compact text-fg-muted">
+            기능 브랜치는 SVN 원격지의 <code class="font-code-compact text-code-compact bg-canvas-default px-1 py-0.5 rounded shadow-sm text-svn-accent">^/branches/*</code> 디렉터리와 1:1로 실시간 양방향 매핑됩니다. 충돌 발생 시 콘솔 탭에서 SVN 트렁크 재배치(Rebase)를 우선 진행하세요.
+          </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>

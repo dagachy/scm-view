@@ -1,0 +1,364 @@
+<main class="relative pt-12 bg-canvas-default min-h-screen w-full"><div class="flex flex-col w-full">
+<!-- Sub-header Breadcrumb & Operational Strip -->
+<div class="bg-canvas-subtle px-space-xl py-space-sm flex flex-wrap items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-center gap-space-sm text-body-compact font-body-compact">
+<span class="text-fg-muted">workspaces</span>
+<span class="text-fg-subtle">/</span>
+<div class="flex items-center gap-1.5 font-semibold text-fg-default">
+<span class="material-symbols-outlined text-[16px] text-primary">deployed_code</span>
+<span>service-core</span>
+</div>
+<span class="text-fg-subtle">@</span>
+<span class="px-1.5 py-0.5 rounded bg-primary-fixed text-primary font-code-meta text-code-meta">main</span>
+<div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-diff-add-bg text-diff-add-text font-code-compact text-code-compact">
+<span class="w-1.5 h-1.5 rounded-full bg-diff-add-text animate-pulse"></span>
+<span>동기화됨 (Up-to-date)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm text-code-compact font-code-compact text-fg-muted">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check_circle</span>
+<span>Bridge v2.8.4-rc3</span>
+</div>
+<span class="text-fg-subtle">·</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-fg-default">PID: 38291 (Daemon)</span>
+</div>
+</div>
+<!-- Settings Layout Wrapper (Internal Navigation + Primary Canvas) -->
+<div class="p-space-xl grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Settings Inner Sidebar Tabs -->
+<aside class="lg:col-span-3 flex flex-col gap-1">
+<div class="px-space-md py-space-xs text-fg-muted font-section-title text-section-title uppercase tracking-wider">
+        저장소 환경 구성
+      </div>
+<button class="flex items-center justify-between px-space-md py-2 rounded-lg text-left text-body-compact font-body-compact text-fg-muted hover:bg-canvas-inset transition-colors" type="button">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[17px] text-fg-subtle">tune</span>
+<span>일반 설정</span>
+</div>
+</button>
+<button class="flex items-center justify-between px-space-md py-2 rounded-lg text-left text-body-compact font-body-compact bg-primary-fixed/40 text-primary-container font-semibold shadow-sm" type="button">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[17px] text-primary-container">sync_alt</span>
+<span>Git-SVN 양방향 브리지</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-diff-add-text"></span>
+</button>
+<button class="flex items-center justify-between px-space-md py-2 rounded-lg text-left text-body-compact font-body-compact text-fg-muted hover:bg-canvas-inset transition-colors" type="button">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[17px] text-fg-subtle">shield</span>
+<span>브랜치 &amp; 디렉토리 보호 규칙</span>
+</div>
+<span class="px-1.5 py-0.2 rounded text-[10px] font-code-compact text-code-compact bg-surface-container-high text-fg-muted">4</span>
+</button>
+<button class="flex items-center justify-between px-space-md py-2 rounded-lg text-left text-body-compact font-body-compact text-fg-muted hover:bg-canvas-inset transition-colors" type="button">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[17px] text-fg-subtle">webhook</span>
+<span>웹훅 &amp; CI/CD 연동</span>
+</div>
+</button>
+<button class="flex items-center justify-between px-space-md py-2 rounded-lg text-left text-body-compact font-body-compact text-fg-muted hover:bg-canvas-inset transition-colors" type="button">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[17px] text-fg-subtle">key</span>
+<span>접근 권한 &amp; SSH/GPG 인증</span>
+</div>
+</button>
+<!-- Subversion Health Summary Pill Card -->
+<div class="mt-space-lg p-space-md bg-canvas-subtle rounded-xl flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-fg-default">원격 데몬 헬스체크</span>
+<span class="px-1.5 py-0.5 rounded bg-diff-add-bg text-diff-add-text font-code-meta text-code-meta">99.98%</span>
+</div>
+<div class="w-full bg-canvas-inset rounded-full h-1.5 overflow-hidden">
+<div class="bg-diff-add-text h-full rounded-full" style="width: 98%"></div>
+</div>
+<p class="font-label-sm text-label-sm text-fg-muted">마지막 동기화 3초 전 (Git commit 8bf2e9 ↔ SVN r10482)</p>
+</div>
+<!-- Telemetry Graphic / Small Sparkline Representation -->
+<div class="p-space-md bg-canvas-subtle rounded-xl flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-fg-subtle">동기화 레이턴시 트렌드 (최근 1시간)</span>
+<svg class="w-full h-10 text-primary-container" fill="none" viewbox="0 0 240 40">
+<path d="M0,28 L30,26 L60,30 L90,14 L120,18 L150,12 L180,14 L210,10 L240,11" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+<circle class="fill-current text-primary-container" cx="210" cy="10" r="3"></circle>
+<circle class="fill-current text-tertiary-container" cx="240" cy="11" r="3"></circle>
+</svg>
+<div class="flex justify-between items-center text-code-compact font-code-compact text-fg-subtle">
+<span>Min: 0.12s</span>
+<span class="text-fg-default font-medium">Avg: 0.18s</span>
+<span>Max: 0.42s</span>
+</div>
+</div>
+</aside>
+<!-- Main Working Canvas -->
+<main class="lg:col-span-9 flex flex-col gap-space-lg">
+<!-- Section Header with Primary Controls -->
+<div class="bg-canvas-default p-space-lg rounded-xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<h1 class="font-headline-lg text-headline-lg text-fg-default tracking-tight">Git-SVN 양방향 브리지 설정</h1>
+<span class="px-2 py-0.5 rounded-full bg-diff-add-bg text-diff-add-text font-code-compact text-code-compact font-medium">데몬 활성 - 정상 가동 중</span>
+</div>
+<p class="text-body-compact font-body-compact text-fg-muted">
+            분산 Git 리포지토리와 중앙 집중식 Subversion(SVN) 간의 양방향 원자적 커밋 전파, 바이너리 락 상태 및 메타데이터 변환을 관장합니다.
+          </p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<!-- Active Toggle Component -->
+<label class="relative inline-flex items-center cursor-pointer select-none">
+<input checked="" class="sr-only peer" id="bridge-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-canvas-inset peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-canvas-default after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-canvas-default after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+<span class="ml-2 font-label-sm text-label-sm text-fg-default" id="bridge-status-text">데몬 실행 중</span>
+</label>
+<button class="h-8 px-space-md bg-canvas-subtle hover:bg-canvas-inset text-fg-default font-label-sm text-label-sm rounded-lg transition-colors shadow-sm" type="button">
+            상태 검사
+          </button>
+<button class="h-8 px-space-lg bg-primary-container hover:bg-primary text-on-primary font-headline-sm text-headline-sm rounded-lg transition-all shadow-sm flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">save</span>
+<span>변경 사항 저장</span>
+</button>
+</div>
+</div>
+<!-- Subversion Remote Binding Card -->
+<div class="bg-canvas-default rounded-xl shadow-sm overflow-hidden">
+<div class="bg-canvas-subtle px-space-lg py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-svn-accent">lan</span>
+<span class="font-headline-md text-headline-md text-fg-default">Subversion 원격 저장소 바인딩</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-svn-accent-subtle text-svn-accent font-code-meta text-code-meta font-medium">Protocol: SVN native over SASL</span>
+</div>
+<div class="p-space-lg grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div class="flex flex-col gap-1.5 md:col-span-2">
+<label class="font-label-sm text-label-sm text-fg-default font-medium">원격 SVN 저장소 엔드포인트 URL</label>
+<div class="flex items-center rounded-lg bg-canvas-subtle px-space-md py-1.5 focus-within:ring-2 focus-within:ring-primary-container">
+<span class="material-symbols-outlined text-fg-subtle text-[16px] mr-2">link</span>
+<input class="w-full bg-transparent font-code-body text-code-body text-fg-default outline-none" type="text" value="svn://scm.internal.corp/core-assets/trunk"/>
+<button class="px-2 py-1 bg-canvas-default hover:bg-canvas-inset rounded text-fg-muted font-label-sm text-label-sm shrink-0 shadow-sm ml-2" type="button">URL 검증</button>
+</div>
+<span class="text-label-sm font-label-sm text-fg-muted">SVN 원격 루트에 쓰기 권한이 부여된 전용 서비스 계정 엔드포인트여야 합니다.</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-fg-default font-medium">인증 및 보안 핸드셰이크</label>
+<div class="bg-canvas-subtle p-space-md rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-container text-[18px]">verified_user</span>
+<div>
+<div class="font-headline-sm text-headline-sm text-fg-default">Kerberos SASL + Dual GPG Key</div>
+<div class="text-label-sm font-label-sm text-fg-muted">Key ID: 0x89D2F411C6B9AA01 (만료: 2026.11)</div>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-diff-add-bg text-diff-add-text font-code-compact text-code-compact font-bold">200 OK</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-fg-default font-medium">동기화 파라미터 및 주기</label>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-canvas-subtle p-space-md rounded-lg flex flex-col justify-between">
+<span class="text-label-sm font-label-sm text-fg-muted">왕복 레이턴시</span>
+<span class="font-code-body text-code-body font-bold text-fg-default">0.18 ms</span>
+</div>
+<div class="bg-canvas-subtle p-space-md rounded-lg flex flex-col justify-between">
+<span class="text-label-sm font-label-sm text-fg-muted">리비전 폴링 간격</span>
+<div class="flex items-center gap-1 font-code-body text-code-body font-bold text-fg-default">
+<span>3 초</span>
+<span class="text-[10px] text-tertiary bg-diff-add-bg px-1 rounded">웹훅 병행</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Git Mapping Paths & Branch Rules -->
+<div class="bg-canvas-default rounded-xl shadow-sm overflow-hidden">
+<div class="bg-canvas-subtle px-space-lg py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">alt_route</span>
+<span class="font-headline-md text-headline-md text-fg-default">Git 매핑 경로 및 브랜치 규칙</span>
+</div>
+<button class="text-primary hover:text-primary-container font-label-sm text-label-sm flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[15px]">add</span>
+<span>규칙 추가</span>
+</button>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<!-- Mapping Item 1 -->
+<div class="bg-canvas-subtle p-space-md rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="flex items-center gap-1.5 bg-canvas-default px-2.5 py-1 rounded shadow-sm">
+<span class="px-1 py-0.2 rounded text-[10px] font-code-meta text-code-meta bg-primary-fixed text-primary font-bold">GIT</span>
+<span class="font-code-compact text-code-compact text-fg-default">refs/heads/main</span>
+</div>
+<span class="material-symbols-outlined text-fg-subtle text-[18px]">sync_alt</span>
+<div class="flex items-center gap-1.5 bg-canvas-default px-2.5 py-1 rounded shadow-sm">
+<span class="px-1 py-0.2 rounded text-[10px] font-code-meta text-code-meta bg-svn-accent-subtle text-svn-accent font-bold">SVN</span>
+<span class="font-code-compact text-code-compact text-fg-default">^/trunk</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="px-2 py-0.5 rounded bg-diff-add-bg text-diff-add-text font-label-sm text-label-sm">양방향 커밋 미러링</span>
+<span class="material-symbols-outlined text-fg-subtle text-[18px] cursor-pointer hover:text-fg-default">more_vert</span>
+</div>
+</div>
+<!-- Mapping Item 2 -->
+<div class="bg-canvas-subtle p-space-md rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="flex items-center gap-1.5 bg-canvas-default px-2.5 py-1 rounded shadow-sm">
+<span class="px-1 py-0.2 rounded text-[10px] font-code-meta text-code-meta bg-primary-fixed text-primary font-bold">GIT</span>
+<span class="font-code-compact text-code-compact text-fg-default">refs/heads/feature/*</span>
+</div>
+<span class="material-symbols-outlined text-fg-subtle text-[18px]">sync_alt</span>
+<div class="flex items-center gap-1.5 bg-canvas-default px-2.5 py-1 rounded shadow-sm">
+<span class="px-1 py-0.2 rounded text-[10px] font-code-meta text-code-meta bg-svn-accent-subtle text-svn-accent font-bold">SVN</span>
+<span class="font-code-compact text-code-compact text-fg-default">^/branches/*</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="px-2 py-0.5 rounded bg-diff-modify-bg text-diff-modify-text font-label-sm text-label-sm">선택적 동기화 (Prefix 매칭)</span>
+<span class="material-symbols-outlined text-fg-subtle text-[18px] cursor-pointer hover:text-fg-default">more_vert</span>
+</div>
+</div>
+<!-- Mapping Item 3 -->
+<div class="bg-canvas-subtle p-space-md rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="flex items-center gap-1.5 bg-canvas-default px-2.5 py-1 rounded shadow-sm">
+<span class="px-1 py-0.2 rounded text-[10px] font-code-meta text-code-meta bg-primary-fixed text-primary font-bold">GIT</span>
+<span class="font-code-compact text-code-compact text-fg-default">refs/tags/*</span>
+</div>
+<span class="material-symbols-outlined text-fg-subtle text-[18px]">arrow_forward</span>
+<div class="flex items-center gap-1.5 bg-canvas-default px-2.5 py-1 rounded shadow-sm">
+<span class="px-1 py-0.2 rounded text-[10px] font-code-meta text-code-meta bg-svn-accent-subtle text-svn-accent font-bold">SVN</span>
+<span class="font-code-compact text-code-compact text-fg-default">^/tags/*</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-fg-muted font-label-sm text-label-sm">단방향 태그 아카이빙</span>
+<span class="material-symbols-outlined text-fg-subtle text-[18px] cursor-pointer hover:text-fg-default">more_vert</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SVN Lock Automation & Conflict Safety (2-Column Grid) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- SVN Lock Automation Card -->
+<div class="bg-canvas-default rounded-xl shadow-sm overflow-hidden flex flex-col justify-between">
+<div>
+<div class="bg-canvas-subtle px-space-lg py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-svn-accent">lock</span>
+<span class="font-headline-md text-headline-md text-fg-default">파일 잠금 (SVN Locks) 자동화 방침</span>
+</div>
+<span class="px-1.5 py-0.5 rounded text-[11px] font-code-meta text-code-meta bg-svn-accent-subtle text-svn-accent font-semibold">Policy L-Auto</span>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-fg-default font-medium">대용량 바이너리 보호 확장자</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-1 rounded bg-canvas-subtle font-code-compact text-code-compact text-fg-default">.psd</span>
+<span class="px-2 py-1 rounded bg-canvas-subtle font-code-compact text-code-compact text-fg-default">.blend</span>
+<span class="px-2 py-1 rounded bg-canvas-subtle font-code-compact text-code-compact text-fg-default">.fbx</span>
+<span class="px-2 py-1 rounded bg-canvas-subtle font-code-compact text-code-compact text-fg-default">.xlsx</span>
+<span class="px-2 py-1 rounded bg-canvas-subtle font-code-compact text-code-compact text-fg-default">.dll</span>
+<span class="px-2 py-1 rounded bg-canvas-subtle font-code-compact text-code-compact text-fg-default">.so</span>
+<button class="px-2 py-1 rounded bg-surface-container-high text-fg-muted font-label-sm text-label-sm hover:text-fg-default" type="button">+ 추가</button>
+</div>
+<p class="font-label-sm text-label-sm text-fg-muted mt-1">지정된 확장자 수정 작업 감지 시, SVN 서버에서 독점 락(Exclusive Lock)을 즉시 획득합니다.</p>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-fg-default font-medium">최대 락 유지 및 해제 규칙</label>
+<div class="bg-canvas-subtle p-space-md rounded-lg flex items-center justify-between">
+<div>
+<div class="font-headline-sm text-headline-sm text-fg-default">24시간 자동 만료</div>
+<div class="text-label-sm font-label-sm text-fg-muted">만료 2시간 전 개발자에게 Slack 알림 전송</div>
+</div>
+<span class="text-diff-delete-text text-label-sm font-label-sm bg-diff-delete-bg px-2 py-0.5 rounded font-medium">Break Lock 허용</span>
+</div>
+</div>
+</div>
+</div>
+<div class="px-space-lg py-space-sm bg-canvas-subtle flex items-center justify-between text-label-sm font-label-sm text-fg-muted">
+<span>현재 활성 SVN 잠금 토큰: 2개</span>
+<a class="text-primary hover:underline" href="#">잠금 목록 열기 →</a>
+</div>
+</div>
+<!-- Conflict Prevention & Safety Rules Card -->
+<div class="bg-canvas-default rounded-xl shadow-sm overflow-hidden flex flex-col justify-between">
+<div>
+<div class="bg-canvas-subtle px-space-lg py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary-container">merge</span>
+<span class="font-headline-md text-headline-md text-fg-default">충돌 방지 및 안전 정책</span>
+</div>
+<span class="px-1.5 py-0.5 rounded text-[11px] font-code-meta text-code-meta bg-primary-fixed text-primary font-semibold">Strict Guard</span>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<label class="flex items-start gap-3 cursor-pointer">
+<input checked="" class="mt-0.5 w-4 h-4 text-primary-container rounded border-border-default focus:ring-0" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-fg-default">Fast-Forward 불가 시 자동 3-Way 병합 트리거</span>
+<span class="font-label-sm text-label-sm text-fg-muted">히스토리 불일치 발생 시 즉시 중단 후 원격 rebase 시도 또는 3방향 머지 제안</span>
+</div>
+</label>
+<label class="flex items-start gap-3 cursor-pointer">
+<input checked="" class="mt-0.5 w-4 h-4 text-primary-container rounded border-border-default focus:ring-0" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-fg-default">SVN 커밋 시 Git 메타데이터 강제 삽입</span>
+<span class="font-label-sm text-label-sm text-fg-muted">Author, GPG 서명 확인값, 원래 Git SHA-1 해시를 SVN svn:log 속성에 기록</span>
+</div>
+</label>
+<label class="flex items-start gap-3 cursor-pointer">
+<input checked="" class="mt-0.5 w-4 h-4 text-primary-container rounded border-border-default focus:ring-0" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-fg-default">SVN 리비전 → Git 태그 자동 링크 주석 생성</span>
+<span class="font-label-sm text-label-sm text-fg-muted">SVN r-번호 커밋 시 상응하는 Git 커밋에 lightweight tag 부여</span>
+</div>
+</label>
+</div>
+</div>
+<div class="px-space-lg py-space-sm bg-canvas-subtle flex items-center justify-between text-label-sm font-label-sm text-fg-muted">
+<span>충돌 해결자 기본값: <strong>KDiff3 / Git Merge-Tool</strong></span>
+<span class="material-symbols-outlined text-[16px] text-tertiary">check</span>
+</div>
+</div>
+</div>
+<!-- Daemon Diagnostics & Realtime Log Preview Console -->
+<div class="bg-canvas-default rounded-xl shadow-sm overflow-hidden">
+<div class="bg-canvas-subtle px-space-lg py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-fg-default">terminal</span>
+<span class="font-headline-md text-headline-md text-fg-default">데몬 진단 및 로그 미리보기</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-diff-add-text animate-pulse"></span>
+<span class="font-code-meta text-code-meta text-fg-muted">live stream: stdout / stderr</span>
+<button class="px-2 py-0.5 bg-canvas-default hover:bg-canvas-inset rounded text-[11px] font-label-sm text-fg-default shadow-sm ml-2" type="button">지우기</button>
+</div>
+</div>
+<div class="p-space-md bg-canvas-subtle">
+<div class="bg-canvas-default rounded-lg p-space-md font-code-compact text-code-compact text-fg-default flex flex-col gap-1.5 shadow-inner overflow-x-auto" id="log-window">
+<div class="flex items-center gap-2 text-fg-subtle">
+<span>[14:31:58]</span>
+<span class="text-primary font-bold">INFO</span>
+<span>BridgeDaemon: Polling SVN repository svn://scm.internal.corp/core-assets/trunk (HEAD: r10482)</span>
+</div>
+<div class="flex items-center gap-2 text-fg-subtle">
+<span>[14:32:01]</span>
+<span class="text-diff-add-text font-bold">SYNC</span>
+<span>BridgeDaemon: Matched commit on Git refs/heads/main (8bf2e9f) → propagating to SVN r10482 [Kerberos: valid]</span>
+</div>
+<div class="flex items-center gap-2 text-fg-subtle">
+<span>[14:32:02]</span>
+<span class="text-svn-accent font-bold">LOCK</span>
+<span>LockManager: Evaluated asset rules for 'assets/ui_hud_render.psd' - acquired SVN token 8a7f-99c0-lock</span>
+</div>
+<div class="flex items-center gap-2 text-fg-subtle">
+<span>[14:32:05]</span>
+<span class="text-tertiary-container font-bold">OK</span>
+<span>BridgeDaemon: Bidirectional synchronization settled. 0 pending, 0 conflicts, latency 0.18s.</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</main>
