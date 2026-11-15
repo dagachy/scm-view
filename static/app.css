@@ -53,6 +53,7 @@ textarea, input[type="text"], input:not([type]) { border: 1px solid rgb(var(--c-
 .hsplit-bar { display: none; }
 #log-split { --w: calc(var(--logSplit, 33.3%) - 4px); }
 #chg-split { --w: var(--chgSplit, 25%); }
+#rf-split { --w: var(--refSplit, 66.6%); }
 @media (min-width: 1280px) {
   .hsplit { flex-direction: row; }
   .hsplit.top { align-items: flex-start; gap: 0; }

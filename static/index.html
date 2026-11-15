@@ -73,7 +73,7 @@
     <div class="flex items-center gap-space-md min-w-0 flex-1">
       <button type="button" data-act="nav-toggle" title="메뉴 숨기기 / 보이기" class="p-1 text-fg-muted hover:text-fg-default hover:bg-canvas-inset rounded shrink-0"><span class="material-symbols-outlined text-[20px]">menu</span></button>
       <form id="open-form" class="flex items-center bg-canvas-default border border-border-default rounded px-2 py-1 min-w-0 flex-1 focus-within:border-primary-container">
-        <span class="material-symbols-outlined text-[16px] mr-1.5 text-fg-subtle">folder</span>
+        <button type="button" data-act="pick-folder" tabindex="-1" title="Finder에서 폴더 선택" class="recent-btn shrink-0 mr-1"><span class="material-symbols-outlined text-[16px]">folder_open</span></button>
         <input id="path" spellcheck="false" autocomplete="off" aria-label="작업 사본 경로"
                role="combobox" aria-expanded="false" aria-controls="recent-menu"
                placeholder="작업 사본 경로 (예: C:\works\project)"

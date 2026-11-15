@@ -1244,9 +1244,10 @@ function renderRefs() {
     </div>
     <div id="rf-ribbon" class="flex flex-wrap items-center justify-between gap-space-sm px-space-sm pt-space-xs text-code-compact font-code-compact text-fg-muted"></div>
   </div>
-  <div class="grid grid-cols-12 gap-space-lg items-start">
-    <div id="rf-list" class="col-span-12 xl:col-span-8 flex flex-col gap-space-md min-w-0"></div>
-    <div id="rf-detail" class="col-span-12 xl:col-span-4 flex flex-col gap-space-md min-w-0"></div>
+  <div id="rf-split" class="hsplit top items-start">
+    <div id="rf-list" class="hsplit-a flex flex-col gap-space-md min-w-0"></div>
+    <div class="hsplit-bar over" data-split="refSplit" data-min="30" data-max="80" role="separator" aria-orientation="vertical" title="끌어서 너비 조절 · 두 번 눌러 초기화"></div>
+    <div id="rf-detail" class="hsplit-b flex flex-col gap-space-md min-w-0"></div>
   </div>
 </div></main>`;
   updateRefs();
@@ -2463,6 +2464,12 @@ const ACTIONS = {
     else { $('#sidebar').classList.remove('-translate-x-full'); $('#nav-backdrop').classList.remove('hidden'); }
   },
   'nav-close': closeNav,
+  async 'pick-folder'() {
+    try {
+      const { path } = await api('pickdir', null, { path: S.path });
+      if (path) { $('#path').value = path; openPath(path); }
+    } catch (e) { toast(e.message, 'err'); }
+  },
   'recent-toggle'() {
     if ($('#recent-menu').classList.contains('hidden')) openRecent(); else closeRecent();
     $('#path').focus();
@@ -2630,7 +2637,7 @@ $('#recent-menu').addEventListener('mousedown', e => e.preventDefault());       
 document.addEventListener('pointerdown', e => { if (S.recent.open && !e.target.closest('#open-form')) closeRecent(); });
 // 분할 구분선([data-split]): 끌어서 비율 조절, 두 번 눌러 초기화. 값은 CSS 변수(--키)와 localStorage 에 둔다.
 // .vsplit-bar 는 위아래 칸 사이의 구분선(바로 위 칸의 높이), 나머지는 좌우 칸 사이의 구분선(왼쪽 칸의 너비)이다.
-const SPLIT_KEYS = ['logSplit', 'chgSplit', 'diffSplit', 'logMsgSplit', 'logFilesSplit'];
+const SPLIT_KEYS = ['logSplit', 'chgSplit', 'refSplit', 'diffSplit', 'logMsgSplit', 'logFilesSplit'];
 const setSplit = (key, pct) => {
   if (pct == null) document.documentElement.style.removeProperty('--' + key);
   else document.documentElement.style.setProperty('--' + key, pct + '%');

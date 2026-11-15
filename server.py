@@ -621,6 +621,8 @@ def git_stash_op(path, body):
 # ---------------------------------------------------------------- SVN
 
 def svn_info(path):
+    if not shutil.which("svn"):  # SVN 미설치 PC에서도 Git 상태는 보여야 한다
+        return None
     code, out, _ = svn(path, "info", "--xml", check=False)
     if code != 0:
         return None
@@ -1352,6 +1354,35 @@ def api_recent(body):
     return {"items": items}
 
 
+def api_pick_dir(body):
+    """OS 기본 폴더 선택 창(macOS 는 Finder)을 띄운다. 취소하면 path 는 None."""
+    start = body.get("path") if isinstance(body.get("path"), str) else ""
+    start = start if os.path.isdir(start) else str(Path.home())
+    if sys.platform == "darwin":
+        script = ('on run argv\n'
+                  'return POSIX path of (choose folder with prompt "작업 사본 폴더를 선택하세요" '
+                  'default location (POSIX file (item 1 of argv) as alias))\n'
+                  'end run')
+        code, out, err = run(["osascript", "-e", script, start], start, check=False, timeout=600)
+        if code != 0:
+            if "-128" in err:  # 사용자가 취소
+                return {"path": None}
+            raise ApiError(decode(err).strip() or "폴더 선택에 실패했습니다.")
+        return {"path": os.path.normpath(decode(out).strip()) if out.strip() else None}
+    if os.name == "nt":
+        q = start.replace("'", "''")
+        ps = ("Add-Type -AssemblyName System.Windows.Forms;"
+              "$d=New-Object System.Windows.Forms.FolderBrowserDialog;"
+              f"$d.SelectedPath='{q}';"
+              "if($d.ShowDialog() -eq 'OK'){[Console]::Out.Write($d.SelectedPath)}")
+        code, out, err = run(["powershell", "-NoProfile", "-STA", "-Command", ps], start,
+                             check=False, timeout=600)
+        if code != 0:
+            raise ApiError(decode(err).strip() or "폴더 선택에 실패했습니다.")
+        return {"path": os.path.normpath(decode(out).strip()) if out.strip() else None}
+    raise ApiError("이 OS에서는 폴더 선택 창을 지원하지 않습니다. 경로를 직접 입력하세요.")
+
+
 GET_ROUTES = {
     "status": api_status,
     "diff": lambda p: pick(p, git_diff, svn_diff)(repo_path(p), p),
@@ -1379,6 +1410,7 @@ POST_ROUTES = {
     "mergeop": lambda p: git_merge_op(repo_path(p), p),
     "clistop": cli_stop,
     "recent": api_recent,
+    "pickdir": api_pick_dir,
 }
 
 

@@ -31,6 +31,19 @@ def listen():
     return Server(("127.0.0.1", 0), server.Handler)
 
 
+def window_geometry():
+    """메인 화면 안에 창을 맞춘다. 화면보다 넓게 열리면 오른쪽 UI가 화면 밖으로 잘린다 (macOS)."""
+    try:
+        # 메뉴 바가 있는 메인 화면은 좌표 원점 (0, 0) 이다. 목록 순서는 믿을 수 없다.
+        scr = next(s for s in webview.screens if s.x == 0 and s.y == 0)
+    except Exception:  # 화면 정보를 못 읽으면 기본 크기
+        return {"width": 1280, "height": 800}
+    w = min(scr.width - 40, 1600)
+    h = min(scr.height - 90, 1000)  # 메뉴 바·독 자리를 남긴다
+    # x, y 는 지정한 화면 안의 좌표다 (화면 원점을 더하지 않는다)
+    return {"width": w, "height": h, "x": (scr.width - w) // 2, "y": 40, "screen": scr}
+
+
 def main():
     httpd = listen()
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
@@ -38,8 +51,7 @@ def main():
     webview.settings["ALLOW_DOWNLOADS"] = True  # 스태시를 패치 파일로 내보내기
     webview.create_window(
         "SCM View", f"http://127.0.0.1:{httpd.server_address[1]}/",
-        width=1280, height=800, min_size=(960, 600), maximized=True,
-        text_select=True, zoomable=True,
+        min_size=(960, 600), text_select=True, zoomable=True, **window_geometry(),
     )
     data = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "SCMView"
     webview.start(private_mode=False, storage_path=str(data), debug="--debug" in sys.argv)
