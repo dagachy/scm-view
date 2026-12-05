@@ -292,10 +292,17 @@ def git_op(path, op, body):
     return {"ok": True}
 
 
-def git_log(path, limit):
+def git_log(path, limit, ref=""):
+    """ref: 빈 값은 현재 HEAD, "--all" 은 모든 브랜치·태그, 그 밖에는 전체 ref 이름 (예: refs/heads/main)."""
     root = need_git(path)
+    if ref == "--all":
+        target = ["--all"]
+    elif ref:
+        target = [known_ref(root, ref)]
+    else:
+        target = []
     code, out, _ = git(root, "log", f"-n{limit}", "--date=iso-strict",
-                       "--pretty=format:%H%x1f%an%x1f%ad%x1f%D%x1f%B%x1e", check=False)
+                       "--pretty=format:%H%x1f%an%x1f%ad%x1f%D%x1f%B%x1e", *target, check=False)
     if code != 0:  # 커밋이 아직 없음
         return {"items": []}
     items = []
@@ -1428,7 +1435,8 @@ def api_pick_dir(body):
 GET_ROUTES = {
     "status": api_status,
     "diff": lambda p: pick(p, git_diff, svn_diff)(repo_path(p), p),
-    "log": lambda p: pick(p, git_log, svn_log)(repo_path(p), log_limit(p)),
+    "log": lambda p: pick(p, lambda path, lim: git_log(path, lim, p.get("ref") or ""), svn_log)(
+        repo_path(p), log_limit(p)),
     "commit": lambda p: pick(p, git_commit_files, svn_commit_files)(repo_path(p), p),
     "commitdiff": lambda p: pick(p, git_commit_diff, svn_commit_diff)(repo_path(p), p),
     "locks": lambda p: svn_locks(repo_path(p)),

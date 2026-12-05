@@ -45,7 +45,7 @@ const S = {
   locks: newLocks(), refs: newRefs(), stash: newStash(), merge: newMerge(), cli: newCli(),
 };
 
-function newLog() { return { items: null, limit: 100, sel: null, files: null, file: null, q: '', error: null }; }
+function newLog() { return { items: null, limit: 100, sel: null, files: null, file: null, q: '', error: null, ref: '', refs: null }; }  // ref: git 만 사용 (빈 값 = 현재 HEAD)
 
 // ------------------------------------------------------------------ 공통
 
@@ -702,6 +702,7 @@ function renderLog(scm) {
         ${icon('timeline', `text-[18px] ${scm === 'svn' ? 'text-svn-accent' : 'text-primary'}`)}
         <span class="font-headline-sm text-headline-sm font-semibold truncate">${meta.title}</span>
         <span id="log-count" class="px-1.5 rounded bg-canvas-inset text-fg-muted font-code-compact text-[11px] shrink-0"></span>
+        ${scm === 'git' ? `<select id="log-ref" title="이 브랜치·태그의 커밋 히스토리 보기" class="h-7 max-w-[220px] px-2 rounded bg-canvas-default text-fg-default font-code-compact text-[11px] border border-border-default focus:outline-none focus:ring-1 focus:ring-primary-container"></select>` : ''}
       </div>
       <button type="button" data-act="log-reload" title="새로고침" class="p-1 text-fg-muted hover:text-fg-default hover:bg-canvas-inset rounded">${icon('refresh', 'text-[16px]')}</button>
     </div>
@@ -719,6 +720,7 @@ function renderLog(scm) {
 </div></main>`;
   updateLogList(scm);
   updateLogDetail(scm);
+  if (scm === 'git') drawLogRef();
   if (!L.items && !L.error) loadLog(scm);
 }
 
@@ -728,7 +730,7 @@ async function loadLog(scm) {
   L.error = null; L.loading = true;
   updateLogList(scm);
   try {
-    L.items = (await api('log', { path: S.path, scm, limit: L.limit })).items;
+    L.items = (await api('log', { path: S.path, scm, limit: L.limit, ref: L.ref || '' })).items;
   } catch (e) {
     L.error = e.message;
   }
@@ -736,6 +738,38 @@ async function loadLog(scm) {
   if (S.page !== scm + 'log') return;
   updateLogList(scm);
   if (!L.sel && L.items?.length) selectCommit(scm, L.items[0].rev);
+  if (scm === 'git') loadLogRefs();
+}
+
+// 히스토리 화면의 브랜치 선택 목록: 서버의 refs 로 채운다
+async function loadLogRefs() {
+  const L = S.log.git;
+  try { L.refs = await api('refs', { path: S.path }); }
+  catch { L.refs = null; }
+  drawLogRef();
+}
+
+function drawLogRef() {
+  const sel = $('#log-ref');
+  if (!sel) return;
+  const L = S.log.git, refs = L.refs || { local: [], remote: [], tags: [] };
+  const all = [...refs.local, ...refs.remote, ...refs.tags];
+  const opt = (value, label) => `<option value="${esc(value)}"${L.ref === value ? ' selected' : ''}>${esc(label)}</option>`;
+  const group = (label, list) => list.length ? `<optgroup label="${label}">${list.map(r => opt(r.ref, r.name)).join('')}</optgroup>` : '';
+  // 목록에 없는 ref(방금 지워진 브랜치 등)도 선택된 채로 보이게 한다
+  const extra = L.ref && !['', '--all'].includes(L.ref) && !all.some(r => r.ref === L.ref)
+    ? opt(L.ref, L.ref.replace(/^refs\/[^/]+\//, '')) : '';
+  sel.innerHTML = opt('', '현재 HEAD') + opt('--all', '모든 브랜치 (--all)')
+    + group('로컬 브랜치', refs.local) + group('원격 브랜치', refs.remote) + group('태그', refs.tags) + extra;
+}
+
+// 브랜치를 바꾸면 선택·파일·diff 를 비우고 그 ref 의 로그를 다시 받는다
+function setLogRef(ref) {
+  const L = S.log.git;
+  Object.assign(L, { ref, items: null, sel: null, files: null, file: null, diff: null, error: null, limit: 100 });
+  updateLogList('git');
+  updateLogDetail('git');
+  loadLog('git');
 }
 
 function updateLogList(scm) {
@@ -1395,7 +1429,7 @@ function updateRefDetail() {
   const danger = 'bg-canvas-subtle hover:bg-diff-delete-bg text-diff-delete-text font-body-compact text-body-compact';
   const actions = [];
   if (kind !== 'tags' && !r.head) actions.push(btn('rf-checkout', 'swap_horiz', kind === 'remotes' ? '체크아웃 (로컬 추적 브랜치 생성)' : '이 브랜치로 체크아웃', primary));
-  const second = [btn('rf-new', 'add', '여기서 새 브랜치', plain), btn('rf-new-tag', 'sell', '여기에 태그', plain)];
+  const second = [btn('rf-history', 'timeline', '커밋 히스토리 보기', plain), btn('rf-new', 'add', '여기서 새 브랜치', plain), btn('rf-new-tag', 'sell', '여기에 태그', plain)];
   if (kind !== 'tags' && !r.head) second.push(btn('rf-merge', 'call_merge', `${esc(d.current || 'HEAD')} 에 머지`, plain));
   if (kind === 'tags' || (kind === 'heads' && !r.head)) second.push(btn('rf-delete', 'delete', kind === 'tags' ? '태그 삭제' : '브랜치 삭제', danger));
   box.innerHTML = `
@@ -2523,7 +2557,7 @@ const ACTIONS = {
   'log-select'(el) { selectCommit(S.page.replace('log', ''), el.dataset.rev); },
   'log-file'(el) { selectLogFile(S.page.replace('log', ''), el.dataset.file); },
   'log-more'() { const scm = S.page.replace('log', ''); S.log[scm].limit += 200; loadLog(scm); },
-  'log-reload'() { const scm = S.page.replace('log', ''); S.log[scm] = newLog(); renderLog(scm); },
+  'log-reload'() { const scm = S.page.replace('log', ''); S.log[scm] = { ...newLog(), ref: S.log[scm].ref }; renderLog(scm); },
 
   'lk-reload'() { loadLocks(); },
   'lk-tab'(el) { S.locks.tab = el.dataset.tab; updateLocks(); },
@@ -2551,6 +2585,10 @@ const ACTIONS = {
   'rf-new'(el) { refCreate(false, el.closest('[data-ref]')?.dataset.ref); },
   'rf-new-tag'(el) { refCreate(true, el.closest('[data-ref]')?.dataset.ref); },
   'rf-fetch'() { act(() => refOp('fetch'), res => lastLine(res.output) || '원격 저장소에서 가져왔습니다.'); },
+  'rf-history'(el) {
+    S.log.git = { ...newLog(), ref: el.closest('[data-ref]').dataset.ref };   // 그 ref 기준으로 히스토리 화면을 연다
+    location.hash = '#/gitlog';
+  },
   'rf-push'() {
     const cur = S.refs.data?.current;
     if (!cur) return toast('분리된 HEAD 에서는 푸시할 수 없습니다.', 'err');
@@ -2616,6 +2654,10 @@ document.addEventListener('click', e => {
   // 행 안의 버튼/체크박스를 누를 때 행 선택까지 일어나지 않도록, 가장 안쪽 data-act 만 처리
   if (el.tagName === 'INPUT' && el.type === 'checkbox' && el.dataset.act === 'stage') e.preventDefault();
   fn(el);
+});
+
+document.addEventListener('change', e => {
+  if (e.target.id === 'log-ref') setLogRef(e.target.value);
 });
 
 document.addEventListener('input', e => {
