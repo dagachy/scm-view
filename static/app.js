@@ -17,9 +17,9 @@ const store = {
 // 실데이터 페이지와, 시안을 그대로 보여주는 샘플 페이지
 const PAGES = {
   changes: { render: renderChanges },
-  gitlog: { render: () => renderLog('git') },
-  svnlog: { render: () => renderLog('svn') },
-  // reload: 조작(act) 뒤에 다시 불러올 페이지 데이터
+  gitlog: { render: () => renderLog('git'), reload: () => loadLog('git') },
+  svnlog: { render: () => renderLog('svn'), reload: () => loadLog('svn') },
+  // reload: 조작(act)과 새로 고침 뒤에 다시 불러올 페이지 데이터
   locks: { render: renderLocks, reload: loadLocks },
   branches: { render: renderRefs, reload: loadRefs },
   stash: { render: renderStash, reload: loadStashes },
@@ -88,8 +88,7 @@ async function act(fn, okMessage) {
   }
   // 화면이 새 상태를 다 읽을 때까지 busy 를 유지해 연속 클릭이 옛 목록에 대고 실행되지 않게 한다
   try {
-    await refresh();
-    await PAGES[S.page].reload?.();
+    await reloadPage();
   } finally {
     S.busy = false;
     document.body.style.cursor = '';
@@ -265,6 +264,12 @@ async function refresh() {
   else if (S.page === 'branches') updateRefs();   // 상단 띠의 작업 트리 상태
   else if (S.page === 'stash') updateStash();
   else if (S.page === 'cli') updateCli();       // 프롬프트의 브랜치·리비전
+}
+
+/** 작업 상태와 현재 화면의 데이터를 서버에서 다시 읽는다. 상단 새로 고침과 조작 뒤 갱신에 쓴다. */
+async function reloadPage() {
+  await refresh();
+  await PAGES[S.page].reload?.();
 }
 
 async function openPath(path) {
@@ -2512,7 +2517,7 @@ const ACTIONS = {
   'recent-open'(el) { pickRecent(el.dataset.path); },
   'recent-remove'(el) { recentApi({ remove: el.dataset.path }); },
   fold(el) { const k = el.dataset.key; if (S.fold[k]) delete S.fold[k]; else S.fold[k] = true; updateChanges(); },
-  refresh() { refresh().then(() => toast('새로 고쳤습니다.')); },
+  refresh() { reloadPage().then(() => toast('새로 고쳤습니다.'), e => toast(e.message, 'err')); },
   mode(el) {
     S.diffMode = el.dataset.mode;
     store.set('diffMode', S.diffMode);
@@ -2557,7 +2562,7 @@ const ACTIONS = {
   'log-select'(el) { selectCommit(S.page.replace('log', ''), el.dataset.rev); },
   'log-file'(el) { selectLogFile(S.page.replace('log', ''), el.dataset.file); },
   'log-more'() { const scm = S.page.replace('log', ''); S.log[scm].limit += 200; loadLog(scm); },
-  'log-reload'() { const scm = S.page.replace('log', ''); S.log[scm] = { ...newLog(), ref: S.log[scm].ref }; renderLog(scm); },
+  'log-reload'() { reloadPage().then(() => toast('새로 고쳤습니다.'), e => toast(e.message, 'err')); },
 
   'lk-reload'() { loadLocks(); },
   'lk-tab'(el) { S.locks.tab = el.dataset.tab; updateLocks(); },
