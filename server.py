@@ -26,6 +26,24 @@ NO_WINDOW = 0x08000000 if os.name == "nt" else 0
 META_DIRS = {".git", ".svn"}
 MAX_TEXT = 3 * 1024 * 1024  # diff/파일 표시 상한
 
+
+def extend_path():
+    """Finder 로 연 .app 은 PATH 가 /usr/bin:/bin 뿐이라 Homebrew·conda 로 깐 git/svn 을 못 찾는다.
+    /usr/bin/git 은 Xcode CLT 스텁이라 설치 창만 띄우므로, macOS 에서는 사용자 설치 경로를 앞에 붙인다."""
+    if sys.platform != "darwin":
+        return
+    extra = [os.path.expanduser("~/.local/bin"), "/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin"]
+    current = os.environ.get("PATH", "").split(os.pathsep)
+    add = [p for p in extra if os.path.isdir(p) and p not in current]
+    os.environ["PATH"] = os.pathsep.join(add + current)
+
+
+extend_path()
+
+
+def have(cmd):
+    return shutil.which(cmd) is not None
+
 MIME = {
     ".html": "text/html; charset=utf-8",
     ".js": "text/javascript; charset=utf-8",
@@ -88,7 +106,7 @@ def peg(path):
 
 
 def repo_path(params):
-    path = params.get("path") or ""
+    path = os.path.expanduser(params.get("path") or "")  # "~/works/..." 처럼 쓴 경로도 받는다
     if not os.path.isabs(path) or not os.path.isdir(path):
         raise ApiError("폴더를 찾을 수 없습니다: " + path, 404)
     return os.path.normpath(path)
@@ -178,6 +196,8 @@ CONFLICT = {"DD", "AU", "UD", "UA", "DU", "AA", "UU"}
 
 
 def git_status(path):
+    if not have("git"):  # 명령이 없으면 예외로 전체 상태 조회를 깨뜨리지 않는다
+        return {"available": False, "missing": "git"}
     root = git_root(path)
     if not root:
         return {"available": False}
@@ -682,6 +702,8 @@ def svn_changes(root, target=None):
 
 
 def svn_status(path):
+    if not have("svn"):  # svn 이 없는 PC 에서도 git 쪽 상태는 나와야 한다
+        return {"available": False, "missing": "svn"}
     info = svn_info(path)
     if not info:
         return {"available": False}
