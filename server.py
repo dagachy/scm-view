@@ -446,12 +446,34 @@ def git_ref_info(path, p):
     return res
 
 
+def git_push(root):
+    """현재 브랜치를 원격에 올린다. 강제 푸시는 하지 않는다.
+    업스트림이 없으면 origin(없으면 첫 원격)에 같은 이름으로 올리고 추적을 건다."""
+    code, out, _ = git(root, "symbolic-ref", "--short", "-q", "HEAD", check=False)
+    branch = decode(out).strip() if code == 0 else ""
+    if not branch:
+        raise ApiError("분리된 HEAD 에서는 푸시할 수 없습니다. 브랜치를 체크아웃한 뒤 다시 실행하세요.")
+    remotes = decode(git(root, "remote", check=False)[1]).split()
+    if not remotes:
+        raise ApiError("등록된 원격 저장소가 없습니다.")
+    has_upstream = git(root, "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}",
+                       check=False)[0] == 0
+    args = ["push"] if has_upstream else [
+        "push", "-u", "origin" if "origin" in remotes else remotes[0], branch]
+    res = git(root, *args, check=False, timeout=300)
+    if res[0] != 0:
+        raise ApiError(git_text(res) or "푸시 실패")
+    return git_text(res) or "푸시했습니다."
+
+
 def git_ref_op(path, body):
     root = need_git(path)
     op = body.get("op")
 
     if op == "fetch":
         return {"output": git_text(git(root, "fetch", "--all", "--prune", timeout=300))}
+    if op == "push":
+        return {"output": git_push(root)}
     if op in ("create", "tag"):
         name = new_ref_name(root, body.get("name"), "heads" if op == "create" else "tags")
         start = known_ref(root, body["start"]) if body.get("start") else "HEAD"

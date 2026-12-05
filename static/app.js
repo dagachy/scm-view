@@ -1238,6 +1238,7 @@ function renderRefs() {
       </div>
       <div class="flex items-center gap-space-sm flex-wrap">
         ${topBtn('rf-fetch', 'cloud_sync', '원격 가져오기 (Fetch)', 'bg-canvas-default hover:bg-canvas-inset text-fg-default')}
+        ${topBtn('rf-push', 'arrow_upward', '푸시 (Push)', 'bg-canvas-default hover:bg-canvas-inset text-fg-default')}
         ${topBtn('rf-new-tag', 'sell', '새 태그', 'bg-canvas-default hover:bg-canvas-inset text-fg-default')}
         ${topBtn('rf-new', 'add', '새 브랜치 생성', 'bg-primary-container hover:bg-primary text-on-primary')}
       </div>
@@ -2550,6 +2551,12 @@ const ACTIONS = {
   'rf-new'(el) { refCreate(false, el.closest('[data-ref]')?.dataset.ref); },
   'rf-new-tag'(el) { refCreate(true, el.closest('[data-ref]')?.dataset.ref); },
   'rf-fetch'() { act(() => refOp('fetch'), res => lastLine(res.output) || '원격 저장소에서 가져왔습니다.'); },
+  'rf-push'() {
+    const cur = S.refs.data?.current;
+    if (!cur) return toast('분리된 HEAD 에서는 푸시할 수 없습니다.', 'err');
+    if (!confirm(`현재 브랜치 '${cur}' 을(를) 원격에 푸시합니다.\n강제 푸시는 하지 않습니다.\n\n진행할까요?`)) return;
+    act(() => refOp('push'), res => lastLine(res.output) || '원격에 푸시했습니다.');
+  },
 
   'st-reload'() { loadStashes(); },
   'st-select'(el) { S.stash.sel = el.dataset.rev; updateStash(); loadStashFiles(); },
