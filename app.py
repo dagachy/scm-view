@@ -6,11 +6,9 @@
 
 서버를 따로 띄울 필요가 없고, 창을 닫으면 서버도 같이 끝난다.
 """
-import os
 import sys
 import threading
 from http.server import ThreadingHTTPServer
-from pathlib import Path
 
 import webview
 
@@ -41,7 +39,7 @@ def main():
         width=1280, height=800, min_size=(960, 600), maximized=True,
         text_select=True, zoomable=True,
     )
-    data = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "SCMView"
+    data = server.app_data_dir()
     webview.start(private_mode=False, storage_path=str(data), debug="--debug" in sys.argv)
 
     for proc in list(server.CLI_PROCS.values()):  # 콘솔에서 돌던 git/svn 을 남기지 않는다

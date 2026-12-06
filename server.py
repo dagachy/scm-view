@@ -1371,8 +1371,15 @@ def api_status(p):
     return {"path": path, "git": git_status(path), "svn": svn_status(path)}
 
 
+def app_data_dir():
+    """SCM View 데이터 폴더. Windows 는 %LOCALAPPDATA%\\SCMView, macOS 는 ~/Library/Application Support/SCMView."""
+    if sys.platform == "darwin":
+        return Path.home() / "Library" / "Application Support" / "SCMView"
+    return Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "SCMView"
+
+
 # 최근에 연 경로. 브라우저 저장소는 주소(포트)마다 따로라서, 포트가 바뀌어도 남도록 서버가 파일로 기억한다.
-RECENT_FILE = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "SCMView" / "recent.json"
+RECENT_FILE = app_data_dir() / "recent.json"
 RECENT_MAX = 15
 
 
