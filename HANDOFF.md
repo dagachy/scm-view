@@ -1,49 +1,44 @@
 # HANDOFF
 
 ## Goal
-SCM View 를 macOS(Finder 실행 `.app`)에서도 git/svn 이 정상 동작하게 하고, 앱 안에서 푸시·브랜치별 커밋 히스토리를 쓸 수 있게 한다. 최종 배포 대상은 Windows exe 이고, Mac 은 검증용 `.app` 을 쓴다. 옵시디언 `junh` vault 에 SCM View 프로젝트 문서(스크린샷 포함)를 남기는 작업도 진행했다.
+- 상단 GIT/SVN 라벨을 누르면 그 VCS 전용 메뉴만 보이게 한다 (구현·적용 완료).
+- 앱 데이터 폴더를 맥 표준 위치(`~/Library/Application Support/SCMView`)로 옮기고, 최신 맥 앱을 빌드한다 (완료).
 
-## Decisions
-- `tools/build_exe.py` 는 수정하지 않았다. Mac 빌드는 `/tmp/build_mac.py` (구분자 `os.pathsep`) 로 한다.
-- Mac 빌드: `PATH=/tmp/mactools:$PATH .venv/bin/python /tmp/build_mac.py`. `.venv/` 는 uv 의 Python 3.12.
-- git 은 `~/.local/bin/git`, svn 은 `~/.local/bin/svn` (micromamba). `/usr/bin/git` 은 CLT 스텁이라 쓰지 않는다.
-- 푸시는 강제 푸시 없이 현재 브랜치만 올린다. CLI 콘솔의 `git push` 는 여전히 차단한다.
-- 상단 새로 고침과 조작 뒤 갱신은 `reloadPage()` (상태 + 현재 화면 데이터) 를 쓴다. 창 포커스 갱신은 `refresh()` 만 쓴다 (잠금의 `svn status -u` 부담 회피).
-- `HANDOFF.md` 는 `.gitignore` 에서 뺐고 저장소에 추적한다 (사용자 요청).
-- 실수로 푸시된 커밋 `577666e` 은 그대로 둔다.
-- 프로젝트 문서는 vault 에 둔다 (저장소 밖). 스크린샷은 저장소가 아니라 vault 에 넣었다.
+## Decisions (다시 열지 않는다)
+- 메뉴 필터: 공용 메뉴(작업 변경 사항, 교차 병합, 패치·스태시, CLI, 배포, 통계, 설정)는 항상 보인다. 전용 메뉴만 가린다.
+  - git 전용: `branches`, `gitlog` (`data-vcs="git"`)
+  - svn 전용: `svnlog`, `locks` (`data-vcs="svn"`)
+- 필터 스타일은 `static/app.css` 에 둔다 (Tailwind 재빌드 불필요).
+- 데이터 폴더: 맥은 `~/Library/Application Support/SCMView`, Windows 는 `%LOCALAPPDATA%\SCMView`. 경로는 `server.app_data_dir()` 한 곳에서 정한다.
+- 기존 `~/SCMView` 는 자동 이전하지 않는다 (사용자가 나중에 직접 지우기로 함).
+- 맥 빌드는 repo 밖 `/tmp/build_mac.py` 래퍼로 한다. 이 맥의 CLT 가 불완전해서 `lipo` 가 멈추므로, 래퍼가 부트로더 arm64 슬라이스를 파이썬으로 잘라낸다. `/tmp/mactools` 방식은 더 이상 쓰지 않는다.
 
 ## Done
-- `577666e`: macOS git/svn PATH 보강, `available: False`, `~` 확장, `.gitignore` 에 `.venv/`.
-- `403f469`: 브랜치 화면 「푸시」 버튼 (`git_push()`, `rf-push`).
-- `21e1c2d`: 커밋 히스토리 브랜치별 보기 (`git_log(path, limit, ref)`, `#log-ref`).
-- `f4a24bc`, `139522f`: `HANDOFF.md` 추적 설정.
-- `5bb8e33`: 새로 고침 버그 수정. `static/app.js` 의 `reloadPage()`, `PAGES.gitlog/svnlog.reload`, `ACTIONS.refresh`, `ACTIONS['log-reload']`.
-- `dist/SCMView.app` 을 `5bb8e33` 코드로 빌드했다 (23:55). 번들 안 JS 는 압축돼 직접 확인 못 함.
-- vault 문서 생성: `/Users/m4/works/obsidians/junh/junh/01_프로젝트/SCM View/SCM View.md` + `attachments/` 스크린샷 9장 (작업 변경, 브랜치, 커밋 히스토리, 교차 병합, 스태시, CLI, 릴리즈, 통계, 환경 설정). vault 는 아직 커밋하지 않음 (untracked).
-- 테스트 서버 `server.py --port 5110` 으로 스크린샷 캡처 (Chrome for Testing, Playwright 캐시 `chromium-1255`). 종료 완료.
-- JS 문법은 tree-sitter 로 확인했다 (`/tmp/jscheck` venv).
+- `static/index.html`: GIT/SVN 라벨을 `<button data-act="vcs-filter">` 로 바꿈. 메뉴 항목에 `data-vcs` 추가.
+- `static/app.js`: `applyVcsFilter`, `setVcsFilter`, `isNavHidden`, `vcs-filter` 액션, 필터로 가려진 화면이면 `#/changes` 로 이동, 해당 VCS 가 없으면 필터 해제.
+- `static/app.css`: `.nav-item.vcs-off`, `.vcs-badge`, 선택된 라벨 색상.
+- `server.py`: `app_data_dir()` 추가, `RECENT_FILE` 이 이 경로를 씀.
+- `app.py`: `server.app_data_dir()` 사용, 안 쓰는 `os`, `Path` import 제거.
+- 빌드: `dist/SCMView.app` (arm64, codesign 검증 통과). 현재 `/Applications/SCMView.app` 으로 옮겨져 있음 (서명 OK).
+- `dist/SCMView` 폴더와 `build/` 는 삭제함.
+- 메모리: `observations/_inbox/2026-12-07-mac-build-clt-lipo-hang.md` 기록.
 
 ## Next
-1. 새로 고침 수정이 브라우저에서 동작하는지 확인: 상단 새로 고침 후 커밋 히스토리·잠금·브랜치 내용이 바뀌는지 (Playwright 로 `?path=/Users/m4/works/scm-view#/gitlog` 에서 커밋 후 확인 가능).
-2. 앱에서 푸시 버튼 확인 (인증 필요 시 GitHub 자격 증명).
-3. 메모리 `scmview-no-git-push.md` 가 푸시 미지원이라고 적혀 있다. 실제로는 `403f469` 로 푸시 버튼이 있으니 갱신한다.
-4. 여러 브랜치가 있는 저장소에서 `--all` 과 브랜치별 결과 차이 확인 (이 저장소는 `main` 만 있다).
-5. SVN 작업 사본에서 svn 상태/커밋 확인 (아직 안 함).
-6. Windows exe 는 Windows PC 에서 `python tools/build_exe.py` 로 빌드한다 (Mac 에서는 `;` 구분자 때문에 실패).
-7. 외부 배포 전 Mac 공증/서명, Windows 코드 서명 여부 결정.
-8. vault 문서 커밋 여부 사용자에게 확인 (`junh` vault 저장소).
+1. `/Applications/SCMView.app` 을 실행해 GIT/SVN 라벨 필터, 최근 경로(`recent.json`), 테마 저장이 새 위치에서 동작하는지 확인. GUI 는 아직 실제로 띄워 보지 않았다.
+2. 확인되면 `~/SCMView` 삭제 여부 결정.
+3. 변경 파일(app.py, server.py, static/*)을 커밋할지 결정. 커밋 메시지 스타일은 `git log --oneline` 참고.
+4. 이전 HANDOFF 의 vault 문서 작업, git push 정책 상태는 커밋 `ded5a51` 의 HANDOFF.md 에서 확인 가능.
 
 ## Key files
-- `static/app.js`: `reloadPage()`, `refresh()`, `act()`, `PAGES`, `ACTIONS` (`refresh`, `log-reload`, `rf-push`, `rf-history`), `loadLog()`, `drawLogRef()`.
-- `static/index.html`: 상단 새로 고침 버튼 (`data-act="refresh"`), 테마 버튼.
-- `server.py`: `extend_path()`, `have()`, `git_log()`, `git_push()`, `git_ref_op()`, `api_status()`. 모든 git/svn 호출.
-- `app.py`: 데스크톱 창 진입점 (포트 5103~5112 중 빈 포트).
-- `tools/build_exe.py`: Windows 빌드 원본 (`;` 구분자는 Windows 전용).
-- `static/sw.js`: 네트워크 우선 캐시. `app.js` 변경에 캐시 버전 올리기는 필요 없다.
-- `/tmp/build_mac.py`, `/tmp/mactools`, `.venv/`: Mac 빌드용 임시 파일 (저장소 밖이거나 gitignore).
-- vault `01_프로젝트/SCM View/SCM View.md`: 프로젝트 문서 (스크린샷은 `attachments/`).
+- `static/app.js`: 메뉴 필터 로직 (`applyVcsFilter` 근처, `route()` 가드, `ACTIONS['vcs-filter']`).
+- `static/index.html`: 상단 GIT/SVN 버튼과 사이드바 `data-vcs` 항목 (약 30~62행).
+- `static/app.css`: `.nav-item.vcs-off`, `.vcs-badge` 스타일 (약 7~25행).
+- `server.py`: `app_data_dir()` 과 `RECENT_FILE` (약 1375행 부근).
+- `app.py`: `webview.start(... storage_path=...)` 가 같은 데이터 폴더를 쓴다.
+- `/tmp/build_mac.py` (repo 밖): 맥 빌드 래퍼. 재빌드가 필요하면 `.venv/bin/python /tmp/build_mac.py` 실행 후 `dist/SCMView.app` 을 `/Applications` 로 옮긴다. 기존 번들은 먼저 지운다.
 
 ## Open questions
-- 여러 브랜치가 있는 테스트용 저장소를 따로 만들지.
-- Windows exe 배포와 Mac `.app` 배포 중 무엇을 우선할지.
+- 공용 메뉴도 필터에서 숨길지 (지금은 항상 보임).
+- 변경 사항 커밋 여부.
+- `~/SCMView` 삭제 여부.
+- 맥 CLT 재설치 여부 (재설치하면 래퍼의 lipo 우회는 필요 없지만 그대로 두어도 된다).
