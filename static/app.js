@@ -34,6 +34,7 @@ const S = {
   page: 'changes',
   sel: null,             // 변경 목록에서 선택한 파일 {scm, file, staged, untracked}
   diffMode: store.get('diffMode', 'split'),
+  vcs: store.get('vcs', null),   // 메뉴 필터: 'git' | 'svn' | null(전체). 상단 GIT/SVN 라벨로 고른다
   filter: '',
   svnPick: {},           // SVN 커밋 대상 선택 (파일 → bool). 기본값: 버전 관리 중인 파일만 선택
   fold: {},              // 변경 목록에서 접은 묶음·폴더 ('scm|group|폴더 경로' → true)
@@ -232,8 +233,29 @@ function applyTheme() {
   btn.title = dark ? '테마 전환: 라이트 모드로 변경' : '테마 전환: 다크 모드로 변경';
 }
 
+// 메뉴 필터: GIT/SVN 라벨을 누르면 그 VCS 전용 메뉴만 보인다. 공용 메뉴(작업 변경 사항 등)는 항상 보인다.
+function applyVcsFilter() {
+  document.querySelectorAll('.nav-item[data-vcs]').forEach(a => a.classList.toggle('vcs-off', !!S.vcs && a.dataset.vcs !== S.vcs));
+  for (const v of ['git', 'svn']) {
+    const b = $('#badge-' + v);
+    b.classList.toggle('vcs-on', S.vcs === v);
+    b.setAttribute('aria-pressed', String(S.vcs === v));
+  }
+}
+
+function isNavHidden(page) { return [...document.querySelectorAll('.nav-item.vcs-off')].some(a => a.dataset.page === page); }
+
+function setVcsFilter(vcs) {
+  S.vcs = S.vcs === vcs ? null : vcs;   // 같은 라벨을 다시 누르면 전체 메뉴로 돌아간다
+  store.set('vcs', S.vcs);
+  applyVcsFilter();
+  if (isNavHidden(location.hash.replace(/^#\//, ''))) location.hash = '#/changes';
+}
+
 function updateShell() {
   const st = S.status, git = st?.git, svn = st?.svn;
+  // 열어 둔 작업 사본에 해당 VCS 가 없으면 필터를 풀어, 빈 메뉴만 남지 않게 한다
+  if (st && S.vcs && !(S.vcs === 'git' ? git?.available : svn?.available)) { S.vcs = null; store.set('vcs', null); applyVcsFilter(); }
   $('#badge-git').classList.toggle('opacity-30', !git?.available);
   $('#badge-svn').classList.toggle('opacity-30', !svn?.available);
   $('#foot-git').textContent = git?.available ? `Git: ${git.branch || '(브랜치 없음)'}` : 'Git: -';
@@ -349,6 +371,7 @@ function pickRecent(path) {
 
 function route() {
   const name = location.hash.replace(/^#\//, '');
+  if (isNavHidden(name)) { location.hash = '#/changes'; return; }   // 필터로 가려진 메뉴 주소로 오면 작업 변경 사항으로
   S.page = PAGES[name] ? name : 'changes';
   document.querySelectorAll('.nav-item').forEach(a => a.classList.toggle('active', a.dataset.page === S.page));
   closeNav();
@@ -2498,6 +2521,12 @@ const ACTIONS = {
     try { localStorage.setItem('scmview.theme', dark ? 'dark' : 'light'); } catch { /* 무시 */ }
     applyTheme();
   },
+  // 상단 GIT/SVN 라벨: 작업 사본이 없는 VCS 는 고를 수 없다
+  'vcs-filter'(el) {
+    const v = el.dataset.vcs;
+    if (!S.status?.[v]?.available) return toast(v === 'git' ? 'Git 작업 사본이 아닙니다.' : 'SVN 작업 사본이 아닙니다.', 'err');
+    setVcsFilter(v);
+  },
   // 넓은 화면: 메뉴를 숨기거나 다시 보인다(기억함). 좁은 화면: 덮어 띄우는 메뉴를 연다
   'nav-toggle'() {
     if (matchMedia('(min-width: 768px)').matches) store.set('navOff', document.documentElement.classList.toggle('nav-off'));
@@ -2757,6 +2786,7 @@ applyTheme();
 const urlPath = new URLSearchParams(location.search).get('path');
 if (urlPath) { S.path = urlPath; store.set('path', urlPath); }
 $('#path').value = S.path;
+applyVcsFilter();
 route();
 refresh();
 // 예전 버전이 브라우저 저장소에 두던 최근 경로는 서버 목록으로 옮긴다

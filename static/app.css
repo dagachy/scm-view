@@ -14,6 +14,15 @@ body { overscroll-behavior: none; }
   background: rgb(var(--c-canvas-inset)); color: rgb(var(--c-fg-default)); font-weight: 600;
   border-left-color: rgb(var(--c-primary-container));
 }
+/* GIT/SVN 필터가 다른 쪽 VCS 메뉴를 숨긴다 (data-vcs 가 없는 메뉴는 항상 보인다) */
+.nav-item.vcs-off { display: none; }
+
+/* 상단 GIT/SVN 라벨: 누르면 그 VCS 메뉴만 보인다. 누른 상태는 채워서 표시 */
+.vcs-badge { cursor: pointer; transition: opacity .15s, background-color .15s, color .15s; }
+.vcs-badge.opacity-30 { cursor: not-allowed; }
+.vcs-badge:hover:not(.opacity-30) { filter: brightness(0.95); }
+#badge-git.vcs-on { background: rgb(var(--c-primary-container)); color: rgb(var(--c-canvas-default)); border-color: transparent; }
+#badge-svn.vcs-on { background: rgb(var(--c-svn-accent)); color: rgb(var(--c-canvas-default)); border-color: transparent; }
 
 /* 시안의 입력 요소가 브라우저 기본 테두리를 쓰지 않도록 */
 input[type="checkbox"] { accent-color: rgb(var(--c-primary-container)); cursor: pointer; }

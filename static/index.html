@@ -35,22 +35,22 @@
         <span class="font-headline-sm text-headline-sm font-semibold tracking-tight text-fg-default">SCM View</span>
       </div>
       <div class="flex items-center gap-space-xs">
-        <span id="badge-git" title="Git 작업 사본" class="px-1.5 py-0.5 rounded text-[10px] font-code-meta text-code-meta font-medium bg-git-accent-subtle text-primary-container border border-git-accent-border opacity-30">GIT</span>
-        <span id="badge-svn" title="SVN 작업 사본" class="px-1.5 py-0.5 rounded text-[10px] font-code-meta text-code-meta font-medium bg-svn-accent-subtle text-svn-accent border border-svn-accent-border opacity-30">SVN</span>
+        <button type="button" id="badge-git" data-act="vcs-filter" data-vcs="git" aria-pressed="false" class="vcs-badge px-1.5 py-0.5 rounded text-[10px] font-code-meta text-code-meta font-medium bg-git-accent-subtle text-primary-container border border-git-accent-border opacity-30" title="Git 작업 사본 (누르면 Git 메뉴만 보기)">GIT</button>
+        <button type="button" id="badge-svn" data-act="vcs-filter" data-vcs="svn" aria-pressed="false" class="vcs-badge px-1.5 py-0.5 rounded text-[10px] font-code-meta text-code-meta font-medium bg-svn-accent-subtle text-svn-accent border border-svn-accent-border opacity-30" title="SVN 작업 사본 (누르면 SVN 메뉴만 보기)">SVN</button>
       </div>
     </div>
     <div class="p-space-sm">
       <div class="px-space-sm pt-space-sm pb-space-xs text-fg-muted font-section-title text-section-title uppercase">작업 영역 리포지토리</div>
       <nav class="flex flex-col gap-0.5">
         <a class="nav-item" data-page="changes" href="#/changes"><span class="material-symbols-outlined text-[16px]">difference</span><span>작업 변경 사항</span><span id="nav-count" class="ml-auto px-1.5 rounded-full font-code-compact text-code-compact bg-diff-modify-bg text-diff-modify-text border border-diff-modify-border hidden"></span></a>
-        <a class="nav-item" data-page="branches" href="#/branches"><span class="material-symbols-outlined text-[16px]">call_split</span><span>Git 브랜치 &amp; 태그</span></a>
-        <a class="nav-item" data-page="svnlog" href="#/svnlog"><span class="material-symbols-outlined text-[16px]">history</span><span>SVN 리비전 로그</span></a>
-        <a class="nav-item" data-page="locks" href="#/locks"><span class="material-symbols-outlined text-[16px]">lock</span><span>SVN 잠금 검사기</span></a>
+        <a class="nav-item" data-page="branches" data-vcs="git" href="#/branches"><span class="material-symbols-outlined text-[16px]">call_split</span><span>Git 브랜치 &amp; 태그</span></a>
+        <a class="nav-item" data-page="svnlog" data-vcs="svn" href="#/svnlog"><span class="material-symbols-outlined text-[16px]">history</span><span>SVN 리비전 로그</span></a>
+        <a class="nav-item" data-page="locks" data-vcs="svn" href="#/locks"><span class="material-symbols-outlined text-[16px]">lock</span><span>SVN 잠금 검사기</span></a>
       </nav>
       <div class="px-space-sm pt-space-md pb-space-xs text-fg-muted font-section-title text-section-title uppercase">통합 도구</div>
       <nav class="flex flex-col gap-0.5">
         <a class="nav-item" data-page="merge" href="#/merge"><span class="material-symbols-outlined text-[16px]">merge</span><span>교차 병합 &amp; 충돌 해결</span><span id="nav-conflicts" title="충돌 파일" class="ml-auto px-1.5 rounded-full font-code-compact text-code-compact bg-diff-delete-bg text-diff-delete-text border border-diff-delete-border hidden"></span></a>
-        <a class="nav-item" data-page="gitlog" href="#/gitlog"><span class="material-symbols-outlined text-[16px]">timeline</span><span>Git 커밋 히스토리</span></a>
+        <a class="nav-item" data-page="gitlog" data-vcs="git" href="#/gitlog"><span class="material-symbols-outlined text-[16px]">timeline</span><span>Git 커밋 히스토리</span></a>
         <a class="nav-item" data-page="stash" href="#/stash"><span class="material-symbols-outlined text-[16px]">layers</span><span>패치 &amp; 스태시 관리자</span></a>
         <a class="nav-item" data-page="cli" href="#/cli"><span class="material-symbols-outlined text-[16px]">terminal</span><span>CLI 콘솔 &amp; 명령 팔레트</span></a>
       </nav>
